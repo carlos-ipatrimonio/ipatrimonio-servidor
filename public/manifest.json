@@ -1,0 +1,36 @@
+{
+ "name": "iPatrimonio",
+ "short_name": "iPatrimonio",
+ "description": "Ordene, proteja y planifique el patrimonio de familias y empresas: diagnóstico, estrategia, arquitectura legal, plan financiero y gobernanza.",
+ "lang": "es-PY",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0B1F3A",
+ "theme_color": "#0B1F3A",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/",
+ "dir": "ltr",
+ "categories": [
+  "finance",
+  "business",
+  "productivity"
+ ]
+}
