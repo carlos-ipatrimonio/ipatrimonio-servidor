@@ -43,3 +43,27 @@ Mientras está activo se ve el aviso **«Modo de ejemplo»** con el botón **«S
   (mismo contenido y versión), que el historial real no cambia y que **no sale ninguna escritura al servidor**,
   incluso pasado el guardado periódico de 15 s. Al salir, los cambios reales se siguen guardando normalmente.
 - `e2e_facil_flujo.py` 29/29, `e2e_seguridad_tab.py` 21/21, `npm test` 17/17. Todas con SQLite.
+
+## 3. Menú de la izquierda y guía detallada (16/12/2026, tarde)
+Pensado para personas de 50 o 60 años que no usan mucho la tecnología.
+
+### Botón ☰ Menú
+- Ahora está **también en la computadora**, arriba a la izquierda, con la palabra «Menú».
+- Dentro del menú, arriba, hay un botón **«Cerrar menú»** (en la computadora con menú fijo dice «Ocultar menú»).
+- **Computadora**: interruptor **«Mantener el menú abierto»**, encendido por defecto.
+  - Encendido: el menú queda fijo a la izquierda y no se cierra al entrar a un módulo. ☰ Menú lo oculta para usar todo el ancho y lo vuelve a mostrar. Se recuerda en esa computadora.
+  - Apagado: el menú se abre encima de la pantalla con ☰ y se cierra solo al elegir un módulo o al tocar afuera.
+- **Celular**: el menú se abre con ☰ y **se cierra siempre solo** al elegir un módulo, para aprovechar la pantalla.
+  También se cierra con «Cerrar menú» o tocando la parte oscura. El interruptor no aparece en el celular.
+
+### Guía de 21 pasos
+Cada paso tiene una explicación con palabras simples y una lista **«Cómo hacerlo»**. La guía marca con borde dorado
+lo que explica y **abre el menú sola** cuando habla de él (y lo vuelve a cerrar después).
+Pasos: bienvenida · botón ☰ Menú · mantener el menú abierto · las partes del menú · elegir el patrimonio · letra grande ·
+Panel de control · ¿Qué hago ahora? · flujo de activos y riesgos · el diagnóstico y cómo agregar un dato (Nuevo, casilleros, asterisco, Guardar) ·
+la estrategia · la arquitectura legal · el plan financiero · la gobernanza · Editar / Dar de baja / Borrar · el buscador ·
+los avisos (campana) · la moneda · informes · guardado automático y «Cerrar sesión» · ¡Listo!
+El recuadro tiene letra grande, botones de 48 px, ✕ para cerrar, barra de avance, y en el celular ocupa el ancho y se desplaza si el texto es largo.
+
+Pruebas: `python3 test/e2e_menu.py` 24/24 (computadora y celular, y la guía completa en el celular),
+`e2e_guia_ejemplo.py` 24/24, `desborde_celular.py` sin desbordes, `npm test` 20/20.

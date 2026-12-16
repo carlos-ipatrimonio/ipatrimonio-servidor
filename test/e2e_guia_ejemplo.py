@@ -112,14 +112,14 @@ try:
     while pg.locator('#tour [data-act=tournext]').count():
         pg.locator('#tour [data-act=tournext]').click(); pg.wait_for_timeout(450); steps += 1
         if pg.locator('.tour-hl').count(): hl += 1
-        if steps == 6: shot(pg, '14-guia-paso.png')
+        if steps == 3: shot(pg, '14-guia-paso.png')
         if steps > 30: break
     t = pg.locator('#tour').inner_text()
     check('¡Listo!' in t, 'la guía llega al último paso')
-    check(steps == 14, 'la guía tiene 14 pasos (%d)' % steps)
-    check(hl >= 11, 'la guía resalta en pantalla lo que explica (%d pasos resaltados)' % hl)
+    check(steps == 21, 'la guía tiene 21 pasos (%d)' % steps)
+    check(hl >= 17, 'la guía resalta en pantalla lo que explica (%d pasos resaltados)' % hl)
     pg.locator('#tour [data-act=tourprev]').click(); pg.wait_for_timeout(300)
-    check('Informes' in pg.locator('#tour').inner_text(), 'el botón «Anterior» vuelve un paso')
+    check('Cerrar sesión' in pg.locator('#tour').inner_text(), 'el botón «Anterior» vuelve un paso')
     pg.locator('#tour [data-act=tournext]').click(); pg.wait_for_timeout(300)
     pg.locator('#tour [data-act=tourexit]').click(); pg.wait_for_timeout(800)
 
@@ -133,7 +133,13 @@ try:
     pg.wait_for_timeout(1500)
     check(q("SELECT id, version, datos FROM patrimonios") == before, 'al salir no se envió nada del ejemplo a la base')
     pg.locator('.view [data-act=edit][data-k=a]').first.click(); pg.fill('#f-value', '550000000'); submit(pg); pg.wait_for_timeout(1500)
-    d = json.loads(q("SELECT datos FROM patrimonios")[0][0])
+    t0 = time.time()
+    for _ in range(25):
+        d = json.loads(q("SELECT datos FROM patrimonios")[0][0])
+        if d['assets'][0]['value'] == 550000000: break
+        time.sleep(0.2)
+    print('     guardado confirmado %.1f s después de la espera inicial' % (time.time() - t0))
+    if d['assets'][0]['value'] != 550000000: print('DBG valor en base', d['assets'][0]['value'], 'escrituras', writes[-5:], 'modal', pg.locator('#overlay').inner_text()[:200], 'vista', pg.locator('#view').inner_text()[:300])
     check(d['assets'][0]['value'] == 550000000 and len(d['assets']) == 1, 'después del ejemplo, los cambios reales se siguen guardando normalmente')
 
     print('7. Guía con mis datos y cierre')
@@ -141,7 +147,7 @@ try:
     pg.locator('.view [data-act=tourstart]').first.click(); pg.wait_for_timeout(300)
     pg.locator('#tour [data-act=tournext]').click(); pg.wait_for_timeout(300)
     check(pg.locator('.demo-bar').count() == 0 and 'paso 2' in pg.locator('#tour').inner_text().lower(), 'la guía también funciona con los datos propios')
-    pg.locator('#tour [data-act=tourend]').click(); pg.wait_for_timeout(200)
+    pg.locator('#tour .tour-x').click(); pg.wait_for_timeout(200)
     check(pg.locator('#tour').count() == 0, 'la guía se cierra con ✕')
 
     print('8. Celular')
