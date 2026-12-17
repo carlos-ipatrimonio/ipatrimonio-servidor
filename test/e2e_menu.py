@@ -90,7 +90,7 @@ try:
         if box[0] < 0 or box[1] > 845 or box[2] < 0 or box[3] > 391: check(False, 'el recuadro de la guía entra en la pantalla en «%s»' % t)
         if not mp.locator('#tour [data-act=tournext]').count(): break
         mp.locator('#tour [data-act=tournext]').tap(); mp.wait_for_timeout(350)
-    check(len(titles) == 21 and titles[-1] == '¡Listo!', 'la guía completa tiene 21 pasos y termina en «¡Listo!»')
+    check(len(titles) == 22 and titles[-1] == '¡Listo!', 'la guía completa tiene 22 pasos y termina en «¡Listo!»')
     check('El botón ☰ Menú' in titles and 'Mantener el menú abierto (computadora)' in titles, 'la guía explica el botón ☰ Menú y mantener el menú abierto')
     m.close(); ctx.close(); br.close()
     check(not errors, 'sin errores' + ('' if not errors else ': ' + '; '.join(errors[:3])))

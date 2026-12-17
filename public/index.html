@@ -16,7 +16,7 @@
   --fg:#2B2F36; --muted:#667085; --line:#E2E5EB;
   --side-bg:#0B1F3A; --side-fg:#C5D0E2; --side-active:#16315B;
   --good:#2C7A56; --good-bg:#E3F2EA; --warn:#A8700F; --warn-bg:#FBF0D9; --bad:#B03A3A; --bad-bg:#F8E4E4;
-  --c1:#16315B; --c2:#A8803F; --c3:#3D7A8A; --c4:#7A8BA6; --c5:#7B4F6B; --c6:#6E8F6E;
+  --c1:#16315B; --c2:#A8803F; --c3:#3D7A8A; --c4:#7A8BA6; --c5:#7B4F6B; --c6:#6E8F6E; --c7:#B5651D;
   --shadow:0 1px 2px rgba(11,31,58,.06),0 4px 14px rgba(11,31,58,.05);
   --r:10px;
 }
@@ -27,7 +27,7 @@
     --fg:#E7EBF3; --muted:#94A1B8; --line:#21324F;
     --side-bg:#060F1B; --side-fg:#B4C0D6; --side-active:#13233D;
     --good:#5CC796; --good-bg:#12291F; --warn:#E2B04F; --warn-bg:#2C2312; --bad:#EF8B8B; --bad-bg:#2D1717;
-    --c1:#6C94D6; --c2:#D4AF72; --c3:#5FB3C6; --c4:#93A3BE; --c5:#B98AA9; --c6:#8DBA8D;
+    --c1:#6C94D6; --c2:#D4AF72; --c3:#5FB3C6; --c4:#93A3BE; --c5:#B98AA9; --c6:#8DBA8D; --c7:#E0954F;
     --shadow:0 1px 2px rgba(0,0,0,.4);
     color-scheme:dark;
   }
@@ -38,7 +38,7 @@
   --fg:#E7EBF3; --muted:#94A1B8; --line:#21324F;
   --side-bg:#060F1B; --side-fg:#B4C0D6; --side-active:#13233D;
   --good:#5CC796; --good-bg:#12291F; --warn:#E2B04F; --warn-bg:#2C2312; --bad:#EF8B8B; --bad-bg:#2D1717;
-  --c1:#6C94D6; --c2:#D4AF72; --c3:#5FB3C6; --c4:#93A3BE; --c5:#B98AA9; --c6:#8DBA8D;
+  --c1:#6C94D6; --c2:#D4AF72; --c3:#5FB3C6; --c4:#93A3BE; --c5:#B98AA9; --c6:#8DBA8D; --c7:#E0954F;
   --shadow:0 1px 2px rgba(0,0,0,.4);
   color-scheme:dark;
 }
@@ -351,6 +351,46 @@ textarea.inp{min-height:90px;resize:vertical;font:inherit}
 .glos dd{margin:2px 0 0}
 details.glos-d summary{cursor:pointer;font-weight:600;font-size:16px;padding:6px 0}
 @media (max-width:560px){.guia-i{flex-wrap:wrap}.guia-i .btn{width:100%}:root.facil .top .facil-tg .tx{display:none}}
+/* Panel de control: «Su patrimonio, por secciones» (todo baja de línea, nada se sale) */
+.ps-wrap{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ps-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.ps-title h2{font-family:var(--font-display);font-size:26px;font-weight:600;margin:0}
+.ps-title span{color:var(--muted);font-size:14px}
+.ps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.ps-card{min-width:0;display:flex;flex-direction:column;gap:10px}
+.ps-card#ps-h{grid-row:span 2}
+.ps-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.ps-ic{flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold)}
+.ps-ic .ic{width:22px;height:22px}
+.ps-ht{flex:1 1 160px;min-width:0}
+.ps-ht h2{margin:0;font-size:18px;overflow-wrap:anywhere}
+.ps-sum{color:var(--muted);font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+.ps-sum b{color:var(--fg)}
+.ps-add{flex:none;margin-left:auto}
+.ps-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ps-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);min-width:0}
+.ps-row:first-child{border-top:0}
+.ps-main{min-width:0;display:flex;flex-direction:column;gap:3px}
+.ps-name{overflow-wrap:anywhere;word-break:break-word;line-height:1.35}
+.ps-main .pill{align-self:flex-start;margin:2px 4px 0 0;max-width:100%;white-space:normal}
+.ps-main .pill+.pill{margin-top:2px}
+.ps-sub{display:block;color:var(--muted);font-size:13px;line-height:1.45;overflow-wrap:anywhere;word-break:break-word}
+.ps-val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:16ch}
+.ps-val small{font-weight:400;color:var(--muted)}
+.ps-val .ps-sub{font-weight:400}
+.ps-acts{grid-column:1/-1}
+.ps-acts .acts{flex-wrap:wrap}
+.ps-bar{display:block;height:8px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden;max-width:260px}
+.ps-bar i{display:block;height:100%;background:var(--gold)}
+.ps-empty{color:var(--muted);font-size:14px;padding:6px 0;overflow-wrap:anywhere}
+.ps-foot{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;overflow-wrap:anywhere}
+.ps-warn{color:var(--bad);border:0;padding-top:0}
+.ps-more{align-self:flex-start}
+.ps-card .dh{margin:6px 0 0}
+:root.facil .ps-sub,:root.facil .ps-sum,:root.facil .ps-foot,:root.facil .ps-empty,:root.facil .ps-title span{font-size:15px}
+:root.facil .ps-ht h2{font-size:19px}
+@media (max-width:1100px){.ps-grid{grid-template-columns:minmax(0,1fr)}.ps-card#ps-h{grid-row:auto}}
+@media (max-width:560px){.ps-row{grid-template-columns:minmax(0,1fr)}.ps-val{text-align:left;max-width:none}.ps-add{margin-left:0;width:100%;justify-content:center}.ps-title h2{font-size:22px}}
 /* Modo de ejemplo y guía */
 .demo-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#FBF0D9;color:#5A3C05;border-bottom:2px solid #E2B04F;padding:10px max(24px,env(safe-area-inset-right,0px)) 10px max(24px,env(safe-area-inset-left,0px));font-size:15px}
 .demo-bar span{flex:1 1 260px}
@@ -405,9 +445,9 @@ details.glos-d summary{cursor:pointer;font-weight:600;font-size:16px;padding:6px
 var TODAY=(function(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())})();
 var CURS={PYG:{n:'Guaraní paraguayo',p:'guaraníes',s:'Gs.',r:1,b:1},USD:{n:'Dólar estadounidense',p:'dólares',s:'US$',r:7400},EUR:{n:'Euro',p:'euros',s:'€',r:8600},BRL:{n:'Real brasileño',p:'reales',s:'R$',r:1330},ARS:{n:'Peso argentino',p:'pesos argentinos',s:'AR$',r:5.3,b:1},UYU:{n:'Peso uruguayo',p:'pesos uruguayos',s:'$U',r:185},CLP:{n:'Peso chileno',p:'pesos chilenos',s:'CLP$',r:7.8,b:1},BOB:{n:'Boliviano',p:'bolivianos',s:'Bs.',r:1070},PEN:{n:'Sol peruano',p:'soles',s:'S/',r:2050},COP:{n:'Peso colombiano',p:'pesos colombianos',s:'COL$',r:1.85,b:1},MXN:{n:'Peso mexicano',p:'pesos mexicanos',s:'MX$',r:400},GBP:{n:'Libra esterlina',p:'libras',s:'£',r:9900},CHF:{n:'Franco suizo',p:'francos suizos',s:'CHF',r:8300},CAD:{n:'Dólar canadiense',p:'dólares canadienses',s:'CA$',r:5300},AUD:{n:'Dólar australiano',p:'dólares australianos',s:'AU$',r:4800},JPY:{n:'Yen japonés',p:'yenes',s:'¥',r:49,b:1},CNY:{n:'Yuan chino',p:'yuanes',s:'CN¥',r:1030},KRW:{n:'Won surcoreano',p:'wones',s:'₩',r:5.3,b:1},INR:{n:'Rupia india',p:'rupias',s:'₹',r:87},DOP:{n:'Peso dominicano',p:'pesos dominicanos',s:'RD$',r:120},CRC:{n:'Colón costarricense',p:'colones',s:'₡',r:14.6,b:1},GTQ:{n:'Quetzal guatemalteco',p:'quetzales',s:'Q',r:960},HNL:{n:'Lempira hondureño',p:'lempiras',s:'L',r:290},NIO:{n:'Córdoba nicaragüense',p:'córdobas',s:'C$',r:200},CUP:{n:'Peso cubano',p:'pesos cubanos',s:'$MN',r:62},VES:{n:'Bolívar venezolano',p:'bolívares',s:'Bs.S',r:150},AED:{n:'Dírham de Emiratos',p:'dírhams',s:'AED',r:2015},ILS:{n:'Séquel israelí',p:'séqueles',s:'₪',r:2000},ZAR:{n:'Rand sudafricano',p:'rands',s:'R',r:410},RUB:{n:'Rublo ruso',p:'rublos',s:'₽',r:80},TRY:{n:'Lira turca',p:'liras turcas',s:'₺',r:190},SEK:{n:'Corona sueca',p:'coronas suecas',s:'kr',r:700},NOK:{n:'Corona noruega',p:'coronas noruegas',s:'kr',r:680},DKK:{n:'Corona danesa',p:'coronas danesas',s:'kr',r:1150}};
 var MONTHS=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-var CATA={inmueble:{n:'Bienes inmuebles',c:'--c1'},vehiculo:{n:'Vehículos',c:'--c2'},cuenta:{n:'Cuentas bancarias',c:'--c3'},inversion:{n:'Inversiones',c:'--c4'},empresa:{n:'Empresas y participaciones',c:'--c5'},otro:{n:'Otros bienes',c:'--c6'}};
+var CATA={inmueble:{n:'Bienes inmuebles',c:'--c1'},vehiculo:{n:'Vehículos',c:'--c2'},cuenta:{n:'Cuentas bancarias',c:'--c3'},inversion:{n:'Inversiones',c:'--c4'},empresa:{n:'Empresas y participaciones',c:'--c5'},cripto:{n:'Criptomonedas',c:'--c7'},otro:{n:'Otros bienes',c:'--c6'}};
 var CATL={prestamo:'Préstamo',hipoteca:'Hipoteca',deuda:'Deuda',obligacion:'Obligación financiera'};
-var LIQ={cuenta:1,inversion:1};
+var LIQ={cuenta:1,inversion:1,cripto:1};
 var VIEWS={
   dashboard:{n:'Panel de control',ic:'dashboard'},
   diagnostico:{n:'El diagnóstico',ic:'activos',num:1,col:'#8CC63F'},
@@ -447,6 +487,9 @@ function fdate(s){var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
 function dpill(l){var d=days(l);if(d<0)return '<span class="pill p-bad">Vencido</span>';if(d<=120)return '<span class="pill p-warn">Vence en '+d+' días</span>';return '<span class="pill p-good">Al día</span>'}
 function ic(n){
   var p={
+   coin:'<circle cx="12" cy="12" r="9"/><path d="M9.5 8h4a2 2 0 0 1 0 4h-4m0 0h4.5a2 2 0 0 1 0 4H9.5M9.5 8v8M11 6v2m0 8v2"/>',
+   coinb:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+   people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c.5-.1 1-.2 1.5-.2 2.8 0 5 2.2 5 5"/>',
    dashboard:'<rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>',
    activos:'<path d="M4 21V6l8-3 8 3v15M9 21v-5h6v5M8 9h2M14 9h2M8 12h2M14 12h2"/>',
    pasivos:'<path d="M3 7h18v12H3zM3 11h18M7 15h4"/>',
@@ -768,6 +811,7 @@ function vDash(){
    '<div class="card kpi"><div class="lbl">Total de pasivos'+(S.facil!==false?' · lo que debe':'')+'</div><div class="val num">'+kpi(t.L)+'</div><div class="sub">'+pl(P().liabs.length,'obligación vigente','obligaciones vigentes')+'</div></div>'+
    '<div class="card kpi"><div class="lbl">Patrimonio líquido'+(S.facil!==false?' · dinero disponible':'')+'</div><div class="val num">'+kpi(t.Q)+'</div><div class="sub">'+nf(sh,1)+' % de los activos</div></div></div>';
   h+=facilGuide();
+  h+=vSecciones();
   h+=farCardDash();
   h+=pathCard();
   h+='<div class="grid g2"><div class="card"><h2>Evolución patrimonial, últimos 12 meses</h2><div class="legend"><span><i style="background:var(--c1)"></i>Activos</span><span><i style="background:var(--c5)"></i>Pasivos</span><span><i style="background:var(--gold)"></i>Patrimonio neto</span></div><div class="chart-box" id="evo"></div><div class="sub" style="font-size:12px;color:var(--muted);margin-top:6px">Un punto por mes, guardado automáticamente. MM = miles de millones, M = millones, k = miles.</div></div>'+
@@ -1265,9 +1309,9 @@ function mname(g){return g.metric==='cus'?(g.cname||'Indicador propio'):MET[g.me
 function rentPct(){var r=0,v=0;P().assets.forEach(function(a){if(rentab(a)!=null){r+=cv(a.renta*12*a.pct/100,a.cur);v+=aval(a)}});return v?r/v*100:0}
 function plusvPct(){var r=0,v=0;P().assets.forEach(function(a){var g=a.cat==='inmueble'?plusv(a):null;if(g!=null){r+=aval(a)*g;v+=aval(a)}});return v?r/v*100:0}
 var RT=['Escritura','Registro público','Notificación a bancos','Contrato','Otro'];
-var LBL={a:'el activo',l:'el pasivo',h:'al beneficiario',g:'la meta',m:'el flujo de efectivo',v:'el elemento de gobernanza',f:'el movimiento de caja',r:'el riesgo',t:'la operación',n:'la propuesta',e:'la entidad',x:'la figura jurídica',c:'el objetivo propio',j:'el modelo de persona jurídica',s:'el seguro o acción',o:'la obligación'};
+var LBL={y:'la regalía',a:'el activo',l:'el pasivo',h:'al beneficiario',g:'la meta',m:'el flujo de efectivo',v:'el elemento de gobernanza',f:'el movimiento de caja',r:'el riesgo',t:'la operación',n:'la propuesta',e:'la entidad',x:'la figura jurídica',c:'el objetivo propio',j:'el modelo de persona jurídica',s:'el seguro o acción',o:'la obligación'};
 var ROLES=['Administrador','Analista','Lector','Auditor'];
-var WR={newflowa:1,newriska:1,facil:0,titedit:1,stageclose:1,stagereopen:1,figpreset:1,cvsave:1,restore:1,new:1,edit:1,del:1,newlink:1,dellink:1,mstat:1,applyflow:1,newch:1,ebaja:1,ereac:1,patnew:1,patedit:1,patbaja:1,patreac:1,patdel:1,patdelok:1,ratereset:1,baja:1,reac:1,bdel:1,bdelok:1,newgasto:1,editlink:1,negodel:1,titdel:1,titdelok:1};
+var WR={psnew:1,psacc:1,newflowa:1,newriska:1,facil:0,titedit:1,stageclose:1,stagereopen:1,figpreset:1,cvsave:1,restore:1,new:1,edit:1,del:1,newlink:1,dellink:1,mstat:1,applyflow:1,newch:1,ebaja:1,ereac:1,patnew:1,patedit:1,patbaja:1,patreac:1,patdel:1,patdelok:1,ratereset:1,baja:1,reac:1,bdel:1,bdelok:1,newgasto:1,editlink:1,negodel:1,titdel:1,titdelok:1};
 function canW(){return !!S.user&&(!!S.demo||S.user.role==='Administrador'||S.user.role==='Analista')}
 function canHist(){return !!S.user&&(S.user.role==='Administrador'||S.user.role==='Auditor')}
 function applyLocks(){
@@ -1277,8 +1321,8 @@ function applyLocks(){
 function goals(){return P().goals||(P().goals=[])}
 function road(){return P().road||(P().road=[])}
 function govs(){return P().gov||(P().gov=[])}
-function listFor(k){return k==='a'?P().assets:k==='l'?P().liabs:k==='h'?heirs():k==='g'?goals():k==='m'?road():k==='f'?flows():k==='r'?risks():k==='t'?taxops():k==='n'?nego():k==='e'?elist():k==='x'?figs():k==='c'?cobjs():k==='j'?pjs():k==='s'?segs():k==='o'?obls():govs()}
-function openByKind(k,id){if(k==='h')openHeir(id);else if(k==='g')openGoal(id);else if(k==='m')openMile(id);else if(k==='v')openGov(id);else if(k==='f')openFlow(id);else if(k==='r')openRisk(id);else if(k==='t')openTax(id);else if(k==='n')openNego(id);else if(k==='e')openEnt(id);else if(k==='x')openFig(id);else if(k==='c')openObjC(id);else if(k==='j')openPJ(id);else if(k==='s')openSeg(id);else if(k==='o')openObl(id);else openForm(k,id)}
+function listFor(k){return k==='y'?regs():k==='a'?P().assets:k==='l'?P().liabs:k==='h'?heirs():k==='g'?goals():k==='m'?road():k==='f'?flows():k==='r'?risks():k==='t'?taxops():k==='n'?nego():k==='e'?elist():k==='x'?figs():k==='c'?cobjs():k==='j'?pjs():k==='s'?segs():k==='o'?obls():govs()}
+function openByKind(k,id){if(k==='y')openReg(id);else if(k==='h')openHeir(id);else if(k==='g')openGoal(id);else if(k==='m')openMile(id);else if(k==='v')openGov(id);else if(k==='f')openFlow(id);else if(k==='r')openRisk(id);else if(k==='t')openTax(id);else if(k==='n')openNego(id);else if(k==='e')openEnt(id);else if(k==='x')openFig(id);else if(k==='c')openObjC(id);else if(k==='j')openPJ(id);else if(k==='s')openSeg(id);else if(k==='o')openObl(id);else openForm(k,id)}
 function cobjs(){return P().cobj||(P().cobj=[])}
 function objs(){var c=P().caso,b=c==='Empresarial'?OBJ_E:c==='Familiar'?OBJ_F:OBJ_E.concat(OBJ_F);return b.concat(cobjs().filter(function(x){return x.caso==='Ambos'||c==='Mixto'||x.caso===c}).map(function(x){return [x.id,x.name]}))}
 function openObjC(id,setMain){
@@ -1329,6 +1373,8 @@ function notifs(){
   dueList().forEach(function(l){var d=days(l);o.push({t:l.name,s:(d<0?'Deuda vencida':'Vence en '+d+' días')+' · '+fdate(l.end)+' · '+l.creditor,v:'pasivos'})});
   road().forEach(function(m){if(m.status!=='hecho'){var d=dleft(m.date);if(d<=30)o.push({t:m.name,s:(d<0?'Flujo de efectivo atrasado '+(-d)+' días':'Flujo de efectivo en '+d+' días')+' · '+fdate(m.date),v:'gobernanza'})}});
   segs().forEach(function(x){if(x.tipo!=='acc'&&x.ven){var d=dleft(x.ven);if(d<=60)o.push({t:x.name,s:(d<0?'Póliza vencida':'Póliza vence en '+d+' días')+' · '+fdate(x.ven),v:'seguridad'})}});
+  regs().forEach(function(r){if(r.ven){var d=dleft(r.ven);if(d<=60)o.push({t:'Regalía: '+r.name,s:(d<0?'Contrato vencido':'Contrato vence en '+d+' días')+' · '+fdate(r.ven),v:'dashboard'})}});
+  P().assets.forEach(function(a){if(a.cat==='cripto'&&!(a.cri&&a.cri.acceso))o.push({t:'Cripto sin plan de acceso: '+a.name,s:'Anote quién sabe cómo acceder si usted falta',v:'dashboard'})});
   var hs=0;heirs().forEach(function(h){hs+=h.pct});
   if(heirs().length&&Math.abs(hs-100)>0.001)o.push({t:'Beneficiarios sin asignar al 100 %',s:'Suma actual '+nf(hs,1)+' %',v:'sucesion'});
   return o;
@@ -2437,9 +2483,10 @@ addManifest();
 loadData();
 
 /* ---------- Formularios ---------- */
-function openForm(kind,id){
+var CUSTO=['Exchange (plataforma de compra y venta)','Billetera propia en un dispositivo (fría)','Billetera propia en el celular o la computadora','Otra'];
+function openForm(kind,id,pre){
   var isA=kind==='a',list=isA?P().assets:P().liabs,it=id?list.find(function(x){return x.id===id}):null;
-  var d=it||(isA?{name:'',cat:'inmueble',cur:P().moneda||'PYG',value:'',owner:'',pct:100,country:'Paraguay'}:{name:'',cat:'prestamo',cur:P().moneda||'PYG',balance:'',rate:'',end:'',creditor:'',guarantee:''});
+  var d=it||(isA?Object.assign({name:'',cat:'inmueble',cur:P().moneda||'PYG',value:'',owner:'',pct:100,country:'Paraguay'},pre||{}):{name:'',cat:'prestamo',cur:P().moneda||'PYG',balance:'',rate:'',end:'',creditor:'',guarantee:''});
   function opt(map,sel){return Object.keys(map).map(function(k){var n=typeof map[k]==='string'?map[k]:map[k].n;return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+esc(n)+'</option>'}).join('')}
   function fld(id,lab,inner,cls){return '<div class="field '+(cls||'')+'"><label for="f-'+id+'">'+lab+'</label>'+inner+'<div class="err" id="e-'+id+'"></div></div>'}
   function inp(id,type,val,extra){return '<input class="inp" id="f-'+id+'" type="'+type+'" value="'+esc(val)+'" '+(extra||'')+'>'}
@@ -2449,6 +2496,13 @@ function openForm(kind,id){
    '<div class="full dh" style="margin-bottom:0">Compra y renta, para calcular plusvalía y rentabilidad en La estrategia</div>'+
    fld('compra','Valor de compra (misma moneda)',inp('compra','number',d.compra==null?'':d.compra,'min="0" step="any"'))+fld('anio','Año de compra',inp('anio','number',d.anio||'','min="1900" max="'+TODAY.getFullYear()+'" step="1"'))+
    fld('renta','Renta neta mensual del bien (alquiler, dividendos, intereses)',inp('renta','number',d.renta==null?'':d.renta,'min="0" step="any"'),'full')+
+   '<div class="full" id="cribox"><div class="dh" style="margin-top:4px">Datos de la criptomoneda</div>'+
+   '<div class="note" style="margin:6px 0 10px"><b>Por seguridad, nunca escriba aquí contraseñas, claves privadas ni las palabras de recuperación (frase semilla).</b> Solo anote qué tiene y dónde está guardado.</div><div class="frm">'+
+   fld('csym','Moneda (ej. BTC, ETH, USDT)',inp('csym','text',(d.cri&&d.cri.sym)||'','maxlength="12"'))+fld('cqty','Cantidad que tiene',inp('cqty','number',d.cri&&d.cri.qty!=null?d.cri.qty:'','min="0" step="any"'))+
+   fld('cprc','Precio de 1 unidad (en la moneda de arriba)',inp('cprc','number',d.cri&&d.cri.precio!=null?d.cri.precio:'','min="0" step="any"'),'full')+
+   '<div class="full" style="margin-top:-4px"><button type="button" class="btn btn-sm" id="f-ccalc">Calcular el valor total (cantidad × precio)</button> <small class="mut" id="f-ccalcmsg"></small></div>'+
+   fld('ccust','¿Dónde está guardada?',fsel('ccust',CUSTO,(d.cri&&d.cri.cust)||CUSTO[0]))+fld('cdonde','Nombre del exchange o de la billetera',inp('cdonde','text',(d.cri&&d.cri.donde)||'','maxlength="80"'))+
+   fld('cacc','¿Quién más sabe cómo acceder si usted falta?',inp('cacc','text',(d.cri&&d.cri.acceso)||'','maxlength="160" placeholder="Ej.: mi hija Ana tiene las instrucciones en un sobre cerrado"'),'full')+'</div></div>'+
    '<div class="full" id="titbox"><div class="dh" style="margin-top:4px">Título de propiedad</div><div class="field"><label for="f-tittxt">Pegar el texto del título (opcional)</label><textarea class="inp" id="f-tittxt" placeholder="Copie el texto del título o de la foto (las cámaras de iPhone y Android permiten copiar texto de una foto) y péguelo aquí."></textarea><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn btn-sm" id="f-parse">Leer datos del texto</button><span class="sub" id="f-parsemsg" style="font-size:12px;color:var(--muted)"></span></div></div>'+
    '<div class="frm" style="margin-top:12px">'+fld('finca','Finca N°',inp('finca','text',T.finca||'','maxlength="40"'))+fld('cta','Cuentas corrientes catastrales (si son varias, sepárelas con coma)',inp('cta','text',T.cta||'','maxlength="200"'))+
    fld('distrito','Distrito',inp('distrito','text',T.distrito||'','maxlength="60"'))+fld('sup','Superficie (m²)',inp('sup','text',T.sup||'','maxlength="20"'))+
@@ -2459,7 +2513,8 @@ function openForm(kind,id){
   $('#overlay').innerHTML='<div class="modal-bg" data-act="mclose"><form class="modal" id="mf" novalidate role="dialog" aria-modal="true" aria-label="'+(it?'Editar':'Nuevo')+'"><h2>'+(it?'Editar ':'Nuevo ')+(isA?'activo':'pasivo')+'</h2><div class="frm">'+f+'</div><div class="m-acts"><button type="button" class="btn" data-act="mclose2">Cancelar</button><button type="submit" class="btn btn-pri">Guardar</button></div></form></div>';
   var fm=$('#mf');setTimeout(function(){var i=$('#f-name');if(i)i.focus()},30);
   if(isA){
-    var tb=function(){$('#titbox').hidden=$('#f-cat').value!=='inmueble'};$('#f-cat').addEventListener('change',tb);tb();
+    var tb=function(){$('#titbox').hidden=$('#f-cat').value!=='inmueble';$('#cribox').hidden=$('#f-cat').value!=='cripto'};$('#f-cat').addEventListener('change',tb);tb();
+    $('#f-ccalc').addEventListener('click',function(){var q=parseFloat($('#f-cqty').value),pr=parseFloat($('#f-cprc').value);if(q>0&&pr>0){$('#f-value').value=Math.round(q*pr*100)/100;$('#f-ccalcmsg').textContent='Listo: valor total '+nf(q*pr,2)+'.'}else $('#f-ccalcmsg').textContent='Escriba la cantidad y el precio.'});
     $('#mf').style.maxWidth='640px';
     $('#f-parse').addEventListener('click',function(){
       var got=parseTitle($('#f-tittxt').value),n=0;
@@ -2485,6 +2540,8 @@ function openForm(kind,id){
       if(o.anio!==null&&!(o.anio>=1900&&o.anio<=TODAY.getFullYear()))bad('anio','Ingrese un año entre 1900 y '+TODAY.getFullYear()+'.');
       if(o.renta!==null&&!(o.renta>=0))bad('renta','Ingrese un monto válido o deje vacío.');
       var rucv=g('run').replace(/\./g,'').replace(/\s/g,'');if(o.cat==='inmueble'&&rucv&&!/^\d{3,9}-\d$/.test(rucv))bad('run','Escriba el RUC con su dígito verificador, por ejemplo 80009735-1.');
+      if(o.cat==='cripto'){var cq=g('cqty'),cpr=g('cprc');o.cri={sym:g('csym').toUpperCase(),qty:cq===''?null:parseFloat(cq),precio:cpr===''?null:parseFloat(cpr),cust:g('ccust'),donde:g('cdonde'),acceso:g('cacc')};
+        if(o.cri.qty!==null&&!(o.cri.qty>0))bad('cqty','Ingrese una cantidad mayor que cero o deje vacío.');}
       if(o.cat==='inmueble'){var df=$('#f-doc').files[0];o.tit={finca:g('finca'),cta:g('cta'),distrito:g('distrito'),sup:g('sup'),reg:g('reg'),run:rucv,fecha:g('fecha'),escr:g('escr'),doc:df?df.name:(T.doc||'')}}
     }else{
       o.balance=parseFloat(g('balance'));o.rate=parseFloat(g('rate'));o.end=g('end');o.creditor=g('creditor');o.guarantee=g('guarantee')||'Sin garantía';
@@ -2603,8 +2660,8 @@ function openPJ(id){
     log((it?'Modificó':'Registró')+' el modelo de persona jurídica «'+nm+'»');closeModal();toast('Modelo guardado'+(rc&&!rucOk(rc)?'. Atención: el dígito verificador del RUC no coincide.':''));renderView();
   });
 }
-function openSeg(id){
-  var it=id?segs().find(function(x){return x.id===id}):null,d=it||{tipo:'conv',name:'',titular:'',ini:'',ven:'',capital:'',prima:'',peri:'mensual',cur:P().moneda||'PYG',cobra:'',benef:'',cant:''};
+function openSeg(id,pre){
+  var it=id?segs().find(function(x){return x.id===id}):null,d=it||Object.assign({tipo:'conv',name:'',titular:'',ini:'',ven:'',capital:'',prima:'',peri:'mensual',cur:P().moneda||'PYG',cobra:'',benef:'',cant:''},pre||{});
   showModal((it?'Editar':'Nuevo')+' seguro o acción','<div class="frm">'+
    ffld('tipo','Tipo',fsel('tipo',Object.keys(SEGT).map(function(k){return [k,SEGT[k]]}),d.tipo),'full')+
    '<div class="field full"><label for="f-name" id="l-name">Aseguradora y número de póliza</label>'+finp('name','text',d.name,'maxlength="120"')+'<div class="err" id="e-name"></div></div>'+
@@ -2664,8 +2721,9 @@ function patFlow(){
   flows().forEach(function(f){var v=cv(f.amount,f.cur);if(f.type==='ingreso')ing+=v;else gas+=v});
   P().assets.forEach(function(a){if(a.renta>0)ren+=cv(a.renta*a.pct/100,a.cur)});
   segs().forEach(function(s){pri+=primaMes(s)});
+  var rg=0;regs().forEach(function(r){rg+=regMes(r)});ing+=rg;
   var deu=dsvc().t/12;
-  return {ing:ing,gas:gas,deu:deu,pri:pri,ren:ren,net:ing-gas-deu-pri,gt:gas+deu+pri};
+  return {ing:ing,gas:gas,deu:deu,pri:pri,ren:ren,reg:rg,net:ing-gas-deu-pri,gt:gas+deu+pri};
 }
 function vPatG(){
   var F=patFlow(),inm=P().assets.filter(function(a){return a.cat==='inmueble'}),sP=0,sV=0,sR=0,sRV=0;
@@ -2703,6 +2761,111 @@ function vPatG(){
 }
 
 
+/* ---------- Regalías ----------
+   Ingresos que se cobran por permitir que otro use algo suyo: una marca, una franquicia, una licencia,
+   derechos de autor, una patente o la explotación de un recurso de su tierra. Suman al flujo de efectivo. */
+var REGT=['Marca, franquicia o licencia','Derechos de autor','Patente o invento','Recursos naturales (cantera, minería, forestal)','Otra'];
+var REGP=[['mensual','Por mes'],['trimestral','Cada 3 meses'],['semestral','Cada 6 meses'],['anual','Por año']];
+var REGD={mensual:1,trimestral:3,semestral:6,anual:12};
+function regs(){return P().reg||(P().reg=[])}
+function regMes(r){return r.amount>0?cv(r.amount,r.cur)/(REGD[r.peri]||1):0}
+function openReg(id,pre){
+  var it=id?regs().find(function(x){return x.id===id}):null,d=it||Object.assign({name:'',tipo:REGT[0],pagador:'',benef:'',aid:'',modo:'fijo',pct:'',amount:'',cur:P().moneda||'PYG',peri:'mensual',ini:'',ven:'',nota:''},pre||{});
+  showModal((it?'Editar':'Nueva')+' regalía','<div class="note" style="margin-bottom:12px">Una regalía es el dinero que usted cobra porque otro usa algo suyo: una marca, una franquicia, un libro, una patente o un recurso de su tierra. Se suma solo al flujo de efectivo; no la cargue también como movimiento de caja.</div><div class="frm">'+
+   ffld('name','¿Qué regalía es?',finp('name','text',d.name,'maxlength="120" placeholder="Ej.: Uso de la marca «Sabor Guaraní»"'),'full')+
+   ffld('tipo','Tipo',fsel('tipo',REGT,d.tipo),'full')+
+   ffld('pagador','¿Quién le paga?',finp('pagador','text',d.pagador,'maxlength="120"'))+ffld('benef','¿Quién cobra?',finp('benef','text',d.benef,'maxlength="120"'))+
+   ffld('modo','¿Cómo se calcula?',fsel('modo',[['fijo','Monto fijo'],['pct','Porcentaje sobre las ventas']],d.modo))+
+   '<div class="field" id="w-pct"><label for="f-pct">Porcentaje (%)</label>'+finp('pct','number',d.pct,'min="0" max="100" step="any"')+'<div class="err" id="e-pct"></div></div>'+
+   '<div class="field"><label for="f-amount" id="l-amount">Monto que cobra</label>'+finp('amount','number',d.amount,'min="0" step="any"')+'<div class="err" id="e-amount"></div></div>'+
+   ffld('peri','¿Cada cuánto cobra?',fsel('peri',REGP,d.peri))+ffld('cur','Moneda',fsel('cur',curOpts(),d.cur))+
+   ffld('aid','¿De qué bien sale? (opcional)',fsel('aid',assetOpts(),d.aid||''))+
+   ffld('ini','Inicio del contrato',finp('ini','date',d.ini))+ffld('ven','Fin del contrato (opcional)',finp('ven','date',d.ven))+
+   ffld('nota','Notas',finp('nota','text',d.nota,'maxlength="200"'),'full')+'</div>','Regalía');
+  function sw(){var p=$('#f-modo').value==='pct';$('#w-pct').hidden=!p;$('#l-amount').textContent=p?'Monto que cobra en promedio (estimado)':'Monto que cobra'}
+  $('#f-modo').addEventListener('change',sw);sw();
+  $('#mf').addEventListener('submit',function(e){
+    e.preventDefault();clearErr();var ok=true,nm=gv('name'),am=parseFloat(gv('amount')),md=gv('modo'),pc=gv('pct'),ini=gv('ini'),ven=gv('ven');
+    if(!nm)ok=bad('name','Escriba qué regalía es.');
+    if(!(am>0))ok=bad('amount','Ingrese un monto mayor que cero.');
+    if(md==='pct'&&!(parseFloat(pc)>0&&parseFloat(pc)<=100))ok=bad('pct','Ingrese un porcentaje entre 0 y 100.');
+    if(ini&&ven&&ven<ini)ok=bad('ven','El fin no puede ser anterior al inicio.');
+    if(!ok)return;
+    var o={id:it?it.id:'y'+Date.now(),name:nm,tipo:gv('tipo'),pagador:gv('pagador'),benef:gv('benef'),aid:gv('aid')||'',modo:md,pct:md==='pct'?parseFloat(pc):null,amount:am,cur:gv('cur'),peri:gv('peri'),ini:ini,ven:ven,nota:gv('nota')};
+    if(it)regs()[regs().indexOf(it)]=o;else regs().push(o);
+    log((it?'Modificó':'Registró')+' la regalía «'+nm+'»');closeModal();toast('Regalía guardada');renderView();
+  });
+}
+
+/* ---------- Panel de control: «Su patrimonio, por secciones» ----------
+   Regalías, propiedades, acciones, herederos y beneficiarios, y criptomonedas, cada una en su tarjeta.
+   Los textos largos bajan de línea; en cada tarjeta se ven 5 filas y «Ver todos» muestra el resto. */
+function psMore(k,n,lim){return n>lim?'<button class="btn btn-sm ps-more" data-act="psmore" data-v="'+k+'">'+(S.psx&&S.psx[k]?'Ver menos':'Ver todos ('+n+')')+'</button>':''}
+function psCut(k,arr,lim){return S.psx&&S.psx[k]?arr:arr.slice(0,lim)}
+function psRow(o){
+  return '<li class="ps-row"><div class="ps-main"><b class="ps-name">'+esc(o.name)+'</b>'+(o.tags||'')+(o.sub?'<span class="ps-sub">'+o.sub+'</span>':'')+'</div>'+
+    (o.val!=null?'<div class="ps-val">'+o.val+(o.val2?'<span class="ps-sub">'+o.val2+'</span>':'')+'</div>':'')+
+    (o.acts?'<div class="ps-acts">'+o.acts+'</div>':'')+'</li>';
+}
+function psCard(k,ic0,title,sum,add,body,foot){
+  return '<section class="card ps-card" id="ps-'+k+'" aria-labelledby="psh-'+k+'"><div class="ps-head"><span class="ps-ic" aria-hidden="true">'+ic0+'</span><div class="ps-ht"><h2 id="psh-'+k+'">'+title+'</h2>'+(sum?'<div class="ps-sum">'+sum+'</div>':'')+'</div>'+add+'</div>'+body+(foot||'')+'</section>';
+}
+function psEmpty(t,btn){return '<div class="ps-empty">'+t+(btn?'<br>'+btn:'')+'</div>'}
+function vSecciones(){
+  var lim=5,w=canW(),h='';
+  function addB(act,k,txt,extra){return w?'<button class="btn btn-sm ps-add" data-act="'+act+'"'+(k?' data-k="'+k+'"':'')+(extra||'')+'>'+ic('plus')+' '+txt+'</button>':''}
+  // 1. Regalías
+  var R=regs(),rt=0;R.forEach(function(r){rt+=regMes(r)});
+  var rr=psCut('y',R.slice().sort(function(a,b){return regMes(b)-regMes(a)}),lim).map(function(r){
+    var d=r.ven?dleft(r.ven):null,tg=d!=null&&d<=60?pillh(d<0?'bad':'warn',d<0?'Contrato vencido':'Vence en '+d+' días'):'';
+    var per=(REGP.find(function(x){return x[0]===r.peri})||['',''])[1].toLowerCase();
+    return psRow({name:r.name,tags:tg,sub:esc(r.tipo)+(r.pagador?' · Paga: '+esc(r.pagador):'')+(r.benef?' · Cobra: '+esc(r.benef):'')+(r.modo==='pct'&&r.pct?' · '+nf(r.pct,2)+' % sobre ventas':'')+(r.ven?' · Hasta '+fdate(r.ven):''),
+      val:full(cv(r.amount,r.cur))+' <small>'+esc(per)+'</small>',val2:r.peri!=='mensual'?'≈ '+full(regMes(r))+' por mes':'',acts:actBtns('y',r.id,r.name)})}).join('');
+  h+=psCard('y',ic('coinb'),'Regalías',R.length?'<b>'+full(rt)+'</b> por mes · '+pl(R.length,'regalía','regalías'):'',addB('new','y','Agregar regalía'),
+    R.length?'<ul class="ps-list">'+rr+'</ul>':psEmpty('Todavía no anotó regalías. Una regalía es el dinero que cobra porque otro usa algo suyo: una marca, una franquicia, un libro o un recurso de su tierra.',''),psMore('y',R.length,lim));
+  // 2. Propiedades
+  var IM=P().assets.filter(function(a){return a.cat==='inmueble'}),it2=0;IM.forEach(function(a){it2+=aval(a)});
+  var ir=psCut('p',IM.slice().sort(function(a,b){return aval(b)-aval(a)}),lim).map(function(a){var T=a.tit||{},g=plusv(a),rn=rentab(a);
+    return psRow({name:a.name,sub:'Titular: '+esc(a.owner)+(a.pct<100?' ('+nf(a.pct,0)+' %)':'')+(T.finca?' · Finca N° '+esc(T.finca):'')+(T.distrito?' · '+esc(T.distrito):'')+(T.sup?' · '+esc(T.sup):''),
+      tags:(g!=null?pillh('good','Plusvalía '+pctx(g)+' por año'):'')+(rn!=null?pillh('good','Renta '+pctx(rn)+' por año'):''),val:full(aval(a)),acts:actBtns('a',a.id,a.name)})}).join('');
+  h+=psCard('p',ic('activos'),'Propiedades',IM.length?'<b>'+full(it2)+'</b> · '+pl(IM.length,'propiedad','propiedades'):'',addB('psnew','a','Agregar propiedad',' data-v="inmueble"'),
+    IM.length?'<ul class="ps-list">'+ir+'</ul>':psEmpty('Todavía no anotó propiedades: casas, departamentos, terrenos, campos o locales.',''),psMore('p',IM.length,lim));
+  // 3. Acciones y participaciones
+  var AC=segs().filter(function(x){return x.tipo==='acc'}),EM=P().assets.filter(function(a){return a.cat==='empresa'}),et=0;EM.forEach(function(a){et+=aval(a)});
+  var all=AC.map(function(x){return {t:'acc',x:x}}).concat(EM.map(function(a){return {t:'emp',x:a}}));
+  var ar=psCut('a',all,lim).map(function(z){var x=z.x;
+    return z.t==='acc'?psRow({name:x.name,tags:pillh('mute','Acciones'),sub:'Titular: '+esc(x.titular||'—')+(x.cant?' · '+nf(x.cant,0)+' acciones':'')+(x.benef?' · Si falta el titular: '+esc(x.benef):''),val:full(cv(x.capital,x.cur)),val2:'valor declarado',acts:actBtns('s',x.id,x.name)})
+      :psRow({name:x.name,tags:pillh('mute','Participación'),sub:'Titular: '+esc(x.owner)+' · '+nf(x.pct,x.pct%1?2:0)+' % de la empresa',val:full(aval(x)),val2:'cuenta en su patrimonio',acts:actBtns('a',x.id,x.name)})}).join('');
+  h+=psCard('a',ic('estructura'),'Acciones y participaciones',all.length?[EM.length?'<b>'+full(et)+'</b> en '+pl(EM.length,'empresa','empresas'):'',AC.length?'<b>'+full(AC.reduce(function(t,x){return t+cv(x.capital,x.cur)},0))+'</b> en '+pl(AC.length,'registro de acciones','registros de acciones'):''].filter(Boolean).join(' · '):'',addB('psacc','','Agregar acciones'),
+    all.length?'<ul class="ps-list">'+ar+'</ul>':psEmpty('Todavía no anotó acciones ni participaciones en empresas.',''),psMore('a',all.length,lim)+
+    (AC.length&&EM.length?'<div class="ps-foot">Las acciones se registran en La arquitectura legal → Seguridad jurídica. Las participaciones son bienes y cuentan en el patrimonio; el valor declarado de las acciones es informativo, para no contar dos veces lo mismo.</div>':''));
+  // 4. Herederos y beneficiarios
+  var H=heirs(),hs=0;H.forEach(function(x){hs+=x.pct||0});
+  var hr=psCut('h',H.slice().sort(function(a,b){return (b.pct||0)-(a.pct||0)}),lim).map(function(x){
+    return psRow({name:x.name,tags:x.forz?pillh('mute','Heredero forzoso'):'',sub:esc(x.rel||'')+'<span class="ps-bar" aria-hidden="true"><i style="width:'+Math.max(0,Math.min(100,x.pct||0))+'%"></i></span>',val:nf(x.pct||0,x.pct%1?1:0)+' %',acts:actBtns('h',x.id,x.name)})}).join('');
+  var BE=[];
+  segs().forEach(function(x){if(x.benef)BE.push({q:x.benef,en:(SEGT[x.tipo]||'Seguro')+': '+x.name,v:'seguridad'})});
+  figs().forEach(function(x){var c=x.partes&&x.partes.c;if(c)BE.push({q:c,en:(x.tipo||'Figura jurídica')+': '+x.name,v:'objetivos'})});
+  obls().forEach(function(x){if(x.benef)BE.push({q:x.benef,en:(x.figura||'Obligación')+': '+(x.name||''),v:'seguridad'})});
+  regs().forEach(function(x){if(x.benef)BE.push({q:x.benef,en:'Regalía: '+x.name,v:'dashboard'})});
+  var bl=psCut('b',BE,lim).map(function(b){return '<li class="ps-row ps-ben"><div class="ps-main"><b class="ps-name">'+esc(b.q)+'</b><span class="ps-sub">en '+esc(b.en)+'</span></div><div class="ps-acts"><button class="btn btn-sm" data-act="nav" data-v="'+b.v+'">Ver</button></div></li>'}).join('');
+  var hsOk=Math.abs(hs-100)<0.001;
+  h+=psCard('h',ic('people'),'Herederos y beneficiarios',H.length?'Asignado: <b class="'+(hsOk?'up':'dn')+'">'+nf(hs,hs%1?1:0)+' %</b> de 100 % · '+pl(H.length,'persona','personas'):'',addB('new','h','Agregar heredero'),
+    (H.length?'<div class="dh">Herederos</div><ul class="ps-list">'+hr+'</ul>'+psMore('h',H.length,lim)+(hsOk?'':'<div class="ps-foot ps-warn">La suma debería dar 100 %. Revise los porcentajes con «Editar».</div>'):psEmpty('Todavía no anotó herederos ni beneficiarios.',''))+
+    (BE.length?'<div class="dh">Beneficiarios en seguros, acciones y contratos</div><ul class="ps-list">'+bl+'</ul>'+psMore('b',BE.length,lim):''),
+    '<div class="ps-foot">Los porcentajes y los herederos forzosos son orientativos: confírmelos con su abogado o escribano.</div>');
+  // 5. Criptomonedas
+  var CR=P().assets.filter(function(a){return a.cat==='cripto'}),ct=0;CR.forEach(function(a){ct+=aval(a)});
+  var cr=psCut('c',CR.slice().sort(function(a,b){return aval(b)-aval(a)}),lim).map(function(a){var c=a.cri||{};
+    return psRow({name:a.name,tags:(c.sym?pillh('mute',esc(c.sym)):'')+(c.acceso?'':pillh('warn','Falta plan de acceso')),
+      sub:(c.qty!=null?'Cantidad: '+(c.qty%1?nf(c.qty,8).replace(/0+$/,'').replace(/,$/,''):nf(c.qty,0))+' · ':'')+'Guardada en: '+esc(c.cust?c.cust.split(' (')[0]:'—')+(c.donde?' ('+esc(c.donde)+')':'')+' · Titular: '+esc(a.owner)+(c.acceso?'<br>Sabe cómo acceder: '+esc(c.acceso):''),
+      val:full(aval(a)),acts:actBtns('a',a.id,a.name)})}).join('');
+  h+=psCard('c',ic('coin'),'Criptomonedas',CR.length?'<b>'+full(ct)+'</b> · '+pl(CR.length,'moneda','monedas'):'',addB('psnew','a','Agregar criptomoneda',' data-v="cripto"'),
+    CR.length?'<ul class="ps-list">'+cr+'</ul>':psEmpty('Todavía no anotó criptomonedas (Bitcoin, Ethereum, USDT u otras).',''),psMore('c',CR.length,lim)+
+    '<div class="ps-foot"><b>Importante:</b> nunca escriba en la app contraseñas, claves privadas ni palabras de recuperación. Anote solo quién sabe cómo acceder si usted falta. El precio de las criptomonedas cambia mucho: actualice el valor seguido.</div>');
+  return '<div class="ps-wrap" id="ps-secc"><div class="ps-title"><h2>Su patrimonio, por secciones</h2><span>Regalías, propiedades, acciones, herederos y beneficiarios, y criptomonedas</span></div><div class="ps-grid">'+h+'</div></div>';
+}
+
 /* ---------- Flujo de activos y riesgos (Panel de control y El plan financiero) ---------- */
 function assetOpts(){return [['','Ninguno: es un ingreso o gasto general']].concat(P().assets.map(function(a){return [a.id,a.name]}))}
 var SEVO={good:0,warn:1,bad:2};
@@ -2710,6 +2873,7 @@ function afl(a){
   var lk=flows().filter(function(f){return f.aid===a.id}),ing=0,gas=0,fromR=false;
   lk.forEach(function(f){var v=cv(f.amount,f.cur);if(f.type==='ingreso')ing+=v;else gas+=v});
   if(!lk.some(function(f){return f.type==='ingreso'})&&a.renta>0){ing+=cv(a.renta*a.pct/100,a.cur);fromR=true}
+  regs().forEach(function(r){if(r.aid===a.id)ing+=regMes(r)});
   var rk=rsk().filter(function(r){return r.aid===a.id&&r.status==='abierto'}),w=null;
   rk.forEach(function(r){var s=sev(r.prob,r.impact);if(w===null||SEVO[s]>SEVO[w])w=s});
   var net=ing-gas,v=aval(a);
@@ -2718,6 +2882,7 @@ function afl(a){
 function farData(){
   var rows=P().assets.map(afl),ids={};P().assets.forEach(function(a){ids[a.id]=1});
   var gi=0,gg=0;flows().forEach(function(f){if(f.aid&&ids[f.aid])return;var v=cv(f.amount,f.cur);if(f.type==='ingreso')gi+=v;else gg+=v});
+  regs().forEach(function(r){if(!(r.aid&&ids[r.aid]))gi+=regMes(r)});
   var all=rsk(),open=all.filter(function(r){return r.status==='abierto'}),crit=open.filter(function(r){return sev(r.prob,r.impact)==='bad'}),exp=0;
   open.forEach(function(r){if(r.amount)exp+=r.amount});
   var sn=0;rows.forEach(function(r){sn+=r.net});
@@ -2779,8 +2944,8 @@ function vFAR(){
 }
 
 /* ---------- Altas, bajas y modificaciones en cada módulo ---------- */
-var KN={e:['Entidades del grupo (multiempresa)','Nueva entidad'],c:['Objetivos propios','Nuevo objetivo'],a:['Activos','Nuevo activo'],l:['Pasivos','Nuevo pasivo'],f:['Movimientos de caja','Nuevo movimiento'],r:['Riesgos','Nuevo riesgo'],g:['Metas','Nueva meta'],x:['Figuras jurídicas','Nueva figura'],j:['Modelos de persona jurídica','Nuevo modelo'],s:['Seguros y acciones','Nuevo seguro o acción'],o:['Obligaciones sobre el patrimonio','Nueva obligación'],h:['Beneficiarios y herederos','Nuevo beneficiario'],t:['Operaciones con costo fiscal','Nueva operación'],m:['Flujos de efectivo de la hoja de ruta','Nuevo flujo de efectivo'],v:['Roles y reglas','Nuevo elemento']};
-var MODK={diagnostico:['a','l','f','r'],objetivos:['c','g','x'],estructuracion:['e','j','s','o','h','t'],financiero:['l','f','r'],gobernanza:['m','v','f']};
+var KN={y:['Regalías','Nueva regalía'],e:['Entidades del grupo (multiempresa)','Nueva entidad'],c:['Objetivos propios','Nuevo objetivo'],a:['Activos','Nuevo activo'],l:['Pasivos','Nuevo pasivo'],f:['Movimientos de caja','Nuevo movimiento'],r:['Riesgos','Nuevo riesgo'],g:['Metas','Nueva meta'],x:['Figuras jurídicas','Nueva figura'],j:['Modelos de persona jurídica','Nuevo modelo'],s:['Seguros y acciones','Nuevo seguro o acción'],o:['Obligaciones sobre el patrimonio','Nueva obligación'],h:['Beneficiarios y herederos','Nuevo beneficiario'],t:['Operaciones con costo fiscal','Nueva operación'],m:['Flujos de efectivo de la hoja de ruta','Nuevo flujo de efectivo'],v:['Roles y reglas','Nuevo elemento']};
+var MODK={diagnostico:['a','l','f','y','r'],objetivos:['c','g','x'],estructuracion:['e','j','s','o','h','t'],financiero:['l','f','y','r'],gobernanza:['m','v','f']};
 var NOBAJA={e:1,n:1};
 function bajas(){return P().bajas||(P().bajas=[])}
 function nameOf(x){return x.name||x.nombre||'(sin nombre)'}
@@ -2916,6 +3081,9 @@ document.addEventListener('click',function(e){
   if(a==='tourdemo'){enterDemo();tourGo(1);return}
   if(a==='tourexit'){tourEnd();exitDemo();return}
   if(a==='facil'){S.facil=S.facil===false;applyFacil();savePrefs();toast(S.facil?'Letra grande y explicaciones simples activadas':'Vista compacta activada');renderView();return}
+  if(a==='psnew'){openForm('a',null,{cat:v});return}
+  if(a==='psacc'){openSeg(null,{tipo:'acc'});return}
+  if(a==='psmore'){S.psx=S.psx||{};S.psx[v]=!S.psx[v];renderView();return}
   if(a==='newflowa'){openFlow(null,id);return}
   if(a==='newriska'){openRisk(null,id);return}
   if(a==='new'){openByKind(k);return}
@@ -3048,7 +3216,14 @@ function demoDB(){
   a[1].compra=380000000;a[1].anio=2017;a[1].tit=tit('3.876','27-0112-15','Luque','1.200 m²','Matrícula L02/0981','','2017-08-02','Escritura N° 88');
   a[2].compra=140000;a[2].anio=2019;a[2].renta=900;a[2].tit=tit('9.102','','Encarnación','85 m²','Matrícula E07/2210','','2019-03-15','Escritura N° 312');
   a[3].compra=330000000;a[3].anio=2023;
+  a.push(A('a11','Bitcoin','cripto','USD',58500,'Carlos Benítez',100,'Paraguay'),A('a12','Ethereum','cripto','USD',9600,'Carlos Benítez',100,'Paraguay'),A('a13','Dólares digitales (USDT)','cripto','USD',12000,'María Ortega',100,'Paraguay'));
+  a[10].cri={sym:'BTC',qty:0.65,precio:90000,cust:CUSTO[1],donde:'Billetera Ledger',acceso:'Ana Benítez tiene las instrucciones en un sobre cerrado en la escribanía'};
+  a[11].cri={sym:'ETH',qty:3.2,precio:3000,cust:CUSTO[0],donde:'Exchange Ejemplo',acceso:''};
+  a[12].cri={sym:'USDT',qty:12000,precio:1,cust:CUSTO[0],donde:'Exchange Ejemplo',acceso:'María Ortega'};
   p1.assets=a;
+  p1.reg=[{id:'y1',name:'Uso de la marca «Sabor Guaraní» en la franquicia de Encarnación',tipo:REGT[0],pagador:'Franquicias del Sur S.A.',benef:'Benítez Holding S.A.',aid:'a9',modo:'pct',pct:4,amount:9500000,cur:'PYG',peri:'mensual',ini:'2022-03-01',ven:d(45),nota:'Renovación automática salvo aviso con 60 días'},
+    {id:'y2',name:'Derechos de autor del libro «Cocina de la abuela Rosa»',tipo:REGT[1],pagador:'Editorial Ejemplo',benef:'María Ortega',aid:'',modo:'pct',pct:10,amount:6000000,cur:'PYG',peri:'semestral',ini:'2019-05-01',ven:'',nota:''},
+    {id:'y3',name:'Extracción de piedra en el terreno de Luque',tipo:REGT[3],pagador:'Canteras Ejemplo S.R.L.',benef:'Carlos Benítez',aid:'a2',modo:'fijo',pct:null,amount:350,cur:'USD',peri:'mensual',ini:d(-400),ven:d(330),nota:''}];
   p1.liabs=[L('l1','Hipoteca Casa Villa Morra','hipoteca','PYG',780000000,9.5,d(2380),'Banco Ejemplo','Casa Villa Morra'),L('l2','Préstamo de capital de trabajo','prestamo','PYG',450000000,11.2,d(90),'Financiera Demo','Aval personal'),L('l3','Tarjeta de crédito','deuda','PYG',38000000,28,d(12),'Banco Ejemplo','Sin garantía'),L('l4','Leasing camioneta','obligacion','USD',22000,8.4,d(640),'Leasing Demo','Camioneta Hilux 2023')];
   p1.flows=[{id:'f1',name:'Honorarios profesionales de Carlos',type:'ingreso',cat:'Honorarios o salario',amount:25000000,cur:'PYG',proof:'Documentado',aid:''},{id:'f2',name:'Dividendos de la Distribuidora',type:'ingreso',cat:'Dividendos y distribuciones',amount:18000000,cur:'PYG',proof:'Documentado',aid:'a9'},{id:'f3',name:'Alquiler del departamento',type:'ingreso',cat:'Alquileres',amount:900,cur:'USD',proof:'Documentado',aid:'a3'},{id:'f4',name:'Intereses del certificado de depósito',type:'ingreso',cat:'Intereses y rendimientos',amount:7500000,cur:'PYG',proof:'Documentado',aid:'a7'},{id:'f5',name:'Gastos de la casa y la familia',type:'gasto',cat:'Gastos familiares',amount:14000000,cur:'PYG',proof:'Estimado',aid:''},{id:'f6',name:'Mantenimiento de la casa',type:'gasto',cat:'Mantenimiento y seguros',amount:2500000,cur:'PYG',proof:'Estimado',aid:'a1'},{id:'f7',name:'Combustible y service de la camioneta',type:'gasto',cat:'Mantenimiento y seguros',amount:2200000,cur:'PYG',proof:'Estimado',aid:'a4'},{id:'f8',name:'Impuesto inmobiliario del terreno',type:'gasto',cat:'Impuestos y tasas',amount:1200000,cur:'PYG',proof:'Documentado',aid:'a2'},{id:'f9',name:'Colegio de los hijos',type:'gasto',cat:'Gastos familiares',amount:6000000,cur:'PYG',proof:'Documentado',aid:''},{id:'f10',name:'Expensas del departamento',type:'gasto',cat:'Mantenimiento y seguros',amount:120,cur:'USD',proof:'Documentado',aid:'a3'}];
   p1.risks=[{id:'k1',type:'Aval personal',name:'Garantía personal del préstamo de la Distribuidora',detail:'Carlos firmó como garante solidario',amount:450000000,cur:'PYG',prob:'Media',impact:'Alto',status:'abierto',aid:'a9'},{id:'k2',type:'Litigio pendiente',name:'Juicio laboral de un ex empleado',detail:'Primera instancia, Distribuidora Guaraní',amount:120000000,cur:'PYG',prob:'Media',impact:'Medio',status:'abierto',aid:'a9'},{id:'k3',type:'Riesgo sucesorio',name:'Testamento sin actualizar',detail:'No incluye el departamento de Encarnación',amount:null,cur:'PYG',prob:'Alta',impact:'Alto',status:'abierto',aid:''},{id:'k4',type:'Otro',name:'Terreno sin uso ni cerco',detail:'Riesgo de ocupación',amount:null,cur:'PYG',prob:'Baja',impact:'Medio',status:'abierto',aid:'a2'},{id:'k5',type:'Vencimiento crítico',name:'Seguro de la casa vencido el año pasado',detail:'Se renovó en marzo',amount:null,cur:'PYG',prob:'Baja',impact:'Bajo',status:'mitigado',aid:'a1'}];
@@ -3074,6 +3249,8 @@ function demoDB(){
   var p2=blankPat({name:'Grupo Agro Guaraní (ejemplo)',caso:'Empresarial',objetivo:'acreedores',proposito:'Aliviar la caja de corto plazo renegociando plazos con los bancos y ordenar la estructura de las unidades de negocio.',pais:'Paraguay',moneda:'PYG'});
   p2.assets=[A('b1','Silos y planta de acopio','inmueble','PYG',5800000000,'Agro Guaraní S.A.',100,'Paraguay'),A('b2','Maquinaria agrícola','otro','PYG',2300000000,'Agro Guaraní S.A.',100,'Paraguay'),A('b3','Flota de camiones','vehiculo','PYG',1450000000,'Transportes del Sur S.R.L.',100,'Paraguay'),A('b4','Caja operativa','cuenta','PYG',650000000,'Agro Guaraní S.A.',100,'Paraguay'),A('b5','Cuenta de exportaciones','cuenta','USD',420000,'Agro Guaraní S.A.',100,'Paraguay'),A('b6','Bonos corporativos','inversion','USD',300000,'Agro Guaraní S.A.',100,'Brasil'),A('b7','Participación en Cooperativa Ejemplo','empresa','PYG',900000000,'Agro Guaraní S.A.',30,'Paraguay'),A('b8','Inventario de granos','otro','PYG',1900000000,'Agro Guaraní S.A.',100,'Paraguay')];
   p2.assets[0].compra=3900000000;p2.assets[0].anio=2012;p2.assets[0].tit=tit('5.501','44-0098-02','Santa Rosa del Aguaray','4,5 ha','Matrícula S03/1122',ruc('80076543'),'2012-09-12','Escritura N° 77');
+  p2.assets.push(A('b9','Bitcoin de la empresa','cripto','USD',27000,'Agro Guaraní S.A.',100,'Paraguay'));p2.assets[8].cri={sym:'BTC',qty:0.3,precio:90000,cust:CUSTO[0],donde:'Exchange Ejemplo',acceso:'Directorio: Roberto y Lucía Giménez'};
+  p2.reg=[{id:'y21',name:'Licencia de la variedad de semilla «Guaraní 7»',tipo:REGT[2],pagador:'Cooperativa Ejemplo',benef:'Agro Guaraní S.A.',aid:'b7',modo:'pct',pct:2.5,amount:85000000,cur:'PYG',peri:'trimestral',ini:'2021-01-01',ven:d(700),nota:''}];
   p2.liabs=[L('n1','Préstamo sindicado','prestamo','USD',1200000,7.8,d(1260),'Consorcio Bancario Ejemplo','Maquinaria agrícola'),L('n2','Línea de crédito rotativa','deuda','PYG',1100000000,12.5,d(55),'Banco Ejemplo','Aval de socios'),L('n3','Hipoteca planta de acopio','hipoteca','PYG',1600000000,10.1,d(1780),'Banco Ejemplo','Silos y planta de acopio'),L('n4','Proveedores de insumos','deuda','PYG',780000000,0,d(35),'Varios','Sin garantía'),L('n5','Obligación fiscal diferida','obligacion','PYG',240000000,0,d(117),'Administración tributaria','Plan de pagos')];
   p2.flows=[{id:'f21',name:'Venta de granos',type:'ingreso',cat:'Ventas y operación',amount:620000000,cur:'PYG',proof:'Documentado',aid:'b8'},{id:'f22',name:'Servicio de acopio a terceros',type:'ingreso',cat:'Ventas y operación',amount:95000000,cur:'PYG',proof:'Documentado',aid:'b1'},{id:'f23',name:'Fletes',type:'ingreso',cat:'Ventas y operación',amount:70000000,cur:'PYG',proof:'Estimado',aid:'b3'},{id:'f24',name:'Insumos y semillas',type:'gasto',cat:'Costos operativos',amount:380000000,cur:'PYG',proof:'Documentado',aid:'b8'},{id:'f25',name:'Sueldos y cargas sociales',type:'gasto',cat:'Personal',amount:160000000,cur:'PYG',proof:'Documentado',aid:''},{id:'f26',name:'Combustible y mantenimiento de camiones',type:'gasto',cat:'Mantenimiento y seguros',amount:58000000,cur:'PYG',proof:'Estimado',aid:'b3'},{id:'f27',name:'Energía de la planta',type:'gasto',cat:'Costos operativos',amount:42000000,cur:'PYG',proof:'Documentado',aid:'b1'}];
   p2.risks=[{id:'k21',type:'Vencimiento crítico',name:'Sequía en la próxima cosecha',detail:'Reduce la venta de granos',amount:900000000,cur:'PYG',prob:'Media',impact:'Alto',status:'abierto',aid:'b8'},{id:'k22',type:'Aval personal',name:'Socios avalan la línea rotativa',detail:'Roberto y Lucía Giménez',amount:1100000000,cur:'PYG',prob:'Media',impact:'Alto',status:'abierto',aid:''},{id:'k23',type:'Otro',name:'Baja del precio internacional de la soja',detail:'',amount:400000000,cur:'PYG',prob:'Alta',impact:'Medio',status:'abierto',aid:'b8'}];
@@ -3145,6 +3322,9 @@ var TOUR=[
  {v:'dashboard',sel:'.view .grid.g4',t:'Panel de control: lo más importante',
   x:'Es la pantalla principal. Arriba hay cuatro números que resumen su situación.',
   how:['Patrimonio neto: lo que tiene menos lo que debe. Es lo que realmente le pertenece.','Total de activos: todo lo que tiene (casas, autos, cuentas, empresas).','Total de pasivos: todo lo que debe (préstamos, hipotecas, tarjetas).','Patrimonio líquido: el dinero que puede usar enseguida.']},
+ {v:'dashboard',sel:'#ps-secc .ps-title',t:'Su patrimonio, por secciones',
+  x:'Más abajo, en el Panel de control, su patrimonio está ordenado en cinco tarjetas: Regalías, Propiedades, Acciones y participaciones, Herederos y beneficiarios, y Criptomonedas.',
+  how:['Cada tarjeta muestra arriba el total y cuántos datos hay.','Para agregar uno, toque el botón «Agregar…» de esa tarjeta.','Si hay más de 5 datos, toque «Ver todos» para verlos completos.','Debajo de cada dato están «Editar», «Dar de baja» y «Borrar».','En Criptomonedas nunca escriba contraseñas ni claves: anote solo quién sabe cómo acceder si usted falta.']},
  {v:'dashboard',sel:'.guia',t:'¿Qué hago ahora?',
   x:'Esta tarjeta le dice qué hacer, paso a paso. El paso que sigue está resaltado en dorado y tiene su propio botón.',
   how:['Toque el botón del paso resaltado y complete los datos.','Cuando termina un paso aparece una tilde ✓ y la palabra «hecho».','Abajo, en «¿Qué quiere decir cada palabra?», están explicadas las palabras difíciles.']},
