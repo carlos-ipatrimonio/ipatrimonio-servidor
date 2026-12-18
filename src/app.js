@@ -202,6 +202,41 @@ function createApp(cfg, db, log = console) {
   function needWrite(u) { if (!WRITE_ROLES.has(u.role)) fail(403, 'Su rol no permite modificar datos.'); }
   function needAdmin(u) { if (u.role !== 'Administrador') fail(403, 'Solo un administrador puede hacer esto.'); }
 
+  // ---------- Tipos de cambio de la organización ----------
+  const TC_FUENTES = ['BCP', 'Banco', 'Casa de cambios', 'Manual', 'Otra', 'Valor anterior'];
+  const TC_AVISO = 7; // días por defecto para avisar que un tipo de cambio quedó viejo
+  const isoDay = d => d.toISOString().slice(0, 10);
+  const tcRow = r => ({ moneda: r.moneda, valor: Number(r.valor), fecha: String(r.fecha).slice(0, 10), fuente: r.fuente,
+    actualizado: parseTs(r.actualizado).toISOString(), por: r.actualizado_por || '' });
+  async function orgAjustes(org) {
+    const r = await db.get('SELECT datos FROM org_ajustes WHERE org_id=?', [org]);
+    let d = {}; try { d = r ? JSON.parse(r.datos) : {}; } catch (e) { d = {}; }
+    return { tcAviso: Number.isInteger(d.tcAviso) && d.tcAviso >= 1 && d.tcAviso <= 90 ? d.tcAviso : TC_AVISO };
+  }
+  // La primera vez que una organización abre la app con esta versión, los tipos de cambio que cada usuario
+  // tenía guardados en sus preferencias pasan a ser los de la organización (se toma el administrador más antiguo
+  // que los tenga; si ninguno, el primer usuario que los tenga). Solo se pasan los valores distintos de los de ejemplo.
+  async function migrarTiposCambio(org, ejemplo) {
+    const ya = await db.get('SELECT COUNT(*) AS n FROM tipos_cambio WHERE org_id=?', [org]);
+    if (Number(ya.n) > 0) return;
+    const prefs = await db.all('SELECT p.datos, p.actualizado, u.nombre, u.rol FROM preferencias p JOIN usuarios u ON u.id=p.usuario_id WHERE u.org_id=? ORDER BY CASE WHEN u.rol=\'Administrador\' THEN 0 ELSE 1 END, u.alta', [org]);
+    for (const p of prefs) {
+      let d; try { d = JSON.parse(p.datos); } catch (e) { continue; }
+      const r = d && d.rates; if (!r || typeof r !== 'object') continue;
+      const dia = String(p.actualizado).slice(0, 10), now = ts(), quien = p.nombre + ' (valores anteriores)';
+      let n = 0;
+      for (const [m, v] of Object.entries(r)) {
+        if (!/^[A-Z]{3}$/.test(m) || m === 'PYG' || !(Number(v) > 0) || Number(v) >= 1e9) continue;
+        if (ejemplo && ejemplo[m] !== undefined && Number(ejemplo[m]) === Number(v)) continue;
+        await db.run('INSERT INTO tipos_cambio (org_id, moneda, valor, fecha, fuente, actualizado, actualizado_por) VALUES (?,?,?,?,?,?,?)', [org, m, Number(v), dia, 'Valor anterior', now, quien]);
+        await db.run('INSERT INTO tipos_cambio_hist (org_id, moneda, valor, fecha, fuente, registrado, usuario_txt) VALUES (?,?,?,?,?,?,?)', [org, m, Number(v), dia, 'Valor anterior', now, quien]);
+        n++;
+      }
+      if (n) return;
+    }
+  }
+  async function tiposCambio(org) { return (await db.all('SELECT * FROM tipos_cambio WHERE org_id=? ORDER BY moneda', [org])).map(tcRow); }
+
   async function payload(u) {
     const pats = await db.all('SELECT id, version, datos FROM patrimonios WHERE org_id=? ORDER BY creado', [u.org]);
     const hist = await db.all('SELECT usuario_txt, fecha, texto, patrimonio FROM historial WHERE org_id=? ORDER BY fecha DESC, id DESC LIMIT 1000', [u.org]);
@@ -212,7 +247,9 @@ function createApp(cfg, db, log = console) {
       patrimonios: pats.map(p => ({ id: p.id, version: Number(p.version), datos: JSON.parse(p.datos) })),
       historial: hist.map(h => ({ fecha: parseTs(h.fecha).toISOString(), u: h.usuario_txt, x: h.texto, p: h.patrimonio })),
       preferencias: pref ? JSON.parse(pref.datos) : null,
-      usuarios: users.map(rowUser)
+      usuarios: users.map(rowUser),
+      tiposCambio: await tiposCambio(u.org),
+      ajustes: await orgAjustes(u.org)
     };
   }
 
@@ -257,6 +294,65 @@ function createApp(cfg, db, log = console) {
     'GET /api/auth/me': async (req, res, b, u) => u ? { usuario: pubUser(u) } : fail(401, 'Sin sesión.'),
 
     'GET /api/datos': async (req, res, b, u) => payload(u),
+
+    // El cliente manda los valores de ejemplo para no migrar los que nunca se cambiaron.
+    'POST /api/tipos-cambio/migrar': async (req, res, b, u) => {
+      const ej = b && typeof b.ejemplo === 'object' ? b.ejemplo : null;
+      await migrarTiposCambio(u.org, ej);
+      return { tiposCambio: await tiposCambio(u.org) };
+    },
+
+    'PUT /api/tipos-cambio': async (req, res, b, u) => {
+      needWrite(u);
+      const lista = Array.isArray(b.cambios) ? b.cambios : [];
+      if (lista.length > 60) fail(400, 'Demasiados cambios a la vez.');
+      const hoy = new Date(), manana = isoDay(new Date(hoy.getTime() + DAY)), who = u.name + ' · ' + u.role, now = ts();
+      const limpios = [];
+      for (const c of lista) {
+        const m = String(c && c.moneda || '').toUpperCase(), v = Number(c && c.valor), f = String(c && c.fecha || ''), fu = String(c && c.fuente || '');
+        if (!/^[A-Z]{3}$/.test(m) || m === 'PYG') fail(400, 'Moneda inválida: ' + m, { moneda: m });
+        if (!(v > 0) || v >= 1e9 || !isFinite(v)) fail(400, 'El tipo de cambio de ' + m + ' debe ser mayor que cero.', { moneda: m, campo: 'valor' });
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(f) || isNaN(Date.parse(f + 'T00:00:00Z')) || f > manana || f < '2000-01-01') fail(400, 'Fecha inválida para ' + m + '.', { moneda: m, campo: 'fecha' });
+        if (!TC_FUENTES.includes(fu)) fail(400, 'Fuente inválida para ' + m + '.', { moneda: m, campo: 'fuente' });
+        limpios.push({ m, v: Math.round(v * 1e6) / 1e6, f, fu });
+      }
+      let aviso;
+      if (b.tcAviso !== undefined) {
+        aviso = Number(b.tcAviso);
+        if (!Number.isInteger(aviso) || aviso < 1 || aviso > 90) fail(400, 'Los días para avisar deben estar entre 1 y 90.', { campo: 'aviso' });
+      }
+      // Todo validado: recién ahora se guarda.
+      const textos = [];
+      for (const c of limpios) {
+        const prev = await db.get('SELECT valor, fecha, fuente FROM tipos_cambio WHERE org_id=? AND moneda=?', [u.org, c.m]);
+        if (prev && Number(prev.valor) === c.v && String(prev.fecha).slice(0, 10) === c.f && prev.fuente === c.fu) continue;
+        if (prev) await db.run('UPDATE tipos_cambio SET valor=?, fecha=?, fuente=?, actualizado=?, actualizado_por=? WHERE org_id=? AND moneda=?', [c.v, c.f, c.fu, now, who, u.org, c.m]);
+        else await db.run('INSERT INTO tipos_cambio (org_id, moneda, valor, fecha, fuente, actualizado, actualizado_por) VALUES (?,?,?,?,?,?,?)', [u.org, c.m, c.v, c.f, c.fu, now, who]);
+        await db.run('INSERT INTO tipos_cambio_hist (org_id, moneda, valor, fecha, fuente, registrado, usuario_txt) VALUES (?,?,?,?,?,?,?)', [u.org, c.m, c.v, c.f, c.fu, now, who]);
+        textos.push(c.m + ' = Gs. ' + c.v.toLocaleString('es-PY') + (prev ? ' (antes ' + Number(prev.valor).toLocaleString('es-PY') + ')' : '') + ', ' + c.fu + ', ' + c.f.split('-').reverse().join('/'));
+      }
+      if (aviso !== undefined) {
+        const d = aviso;
+        const cur = await orgAjustes(u.org);
+        if (cur.tcAviso !== d) {
+          const t = JSON.stringify(Object.assign({}, cur, { tcAviso: d }));
+          const r = await db.run('UPDATE org_ajustes SET datos=?, actualizado=? WHERE org_id=?', [t, now, u.org]);
+          if (!r.changes) await db.run('INSERT INTO org_ajustes (org_id, datos, actualizado) VALUES (?,?,?)', [u.org, t, now]);
+          textos.push('aviso a los ' + d + ' días');
+        }
+      }
+      if (textos.length) await db.run('INSERT INTO historial (org_id, usuario_id, usuario_txt, fecha, texto, patrimonio) VALUES (?,?,?,?,?,?)',
+        [u.org, u.id, who, now, ('Actualizó los tipos de cambio: ' + textos.join('; ')).slice(0, 1000), null]);
+      return { tiposCambio: await tiposCambio(u.org), ajustes: await orgAjustes(u.org), cambiados: textos.length };
+    },
+
+    'GET /api/tipos-cambio/historial': async (req, res, b, u, id, url) => {
+      const m = String(url && url.searchParams.get('moneda') || '').toUpperCase();
+      const rows = /^[A-Z]{3}$/.test(m)
+        ? await db.all('SELECT * FROM tipos_cambio_hist WHERE org_id=? AND moneda=? ORDER BY registrado DESC, id DESC LIMIT 200', [u.org, m])
+        : await db.all('SELECT * FROM tipos_cambio_hist WHERE org_id=? ORDER BY registrado DESC, id DESC LIMIT 200', [u.org]);
+      return rows.map(r => ({ moneda: r.moneda, valor: Number(r.valor), fecha: String(r.fecha).slice(0, 10), fuente: r.fuente, registrado: parseTs(r.registrado).toISOString(), por: r.usuario_txt }));
+    },
 
     'PUT /api/patrimonios/:id': async (req, res, b, u, id) => {
       needWrite(u);
@@ -389,7 +485,7 @@ function createApp(cfg, db, log = console) {
       const body = req.method === 'GET' ? {} : await readBody(req);
       const u = await currentUser(req, res);
       if (!u && !PUBLIC.has(key)) fail(401, 'Su sesión terminó. Vuelva a iniciar sesión.');
-      const out = await fn(req, res, body, u, id);
+      const out = await fn(req, res, body, u, id, url);
       json(res, 200, out);
     } catch (e) {
       if (e instanceof HttpError) return json(res, e.status, Object.assign({ error: e.message }, e.extra || {}));

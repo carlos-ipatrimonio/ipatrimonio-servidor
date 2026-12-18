@@ -56,7 +56,7 @@ try:
     pg.locator('#ps-p [data-act=psnew]').click()
     check(pg.locator('#f-cat').input_value() == 'inmueble', '«Agregar propiedad» ya elige la categoría inmueble')
     pg.fill('#f-name', PEGADO[:80]); pg.fill('#f-value', '1500000000'); pg.fill('#f-owner', 'Rosa Benítez de Ortega y Herederos Sucesores')
-    pg.fill('#f-compra', '900000000'); pg.fill('#f-anio', '2015'); pg.fill('#f-finca', '12.345'); pg.fill('#f-distrito', 'San Juan Bautista de las Misiones')
+    pg.check('#f-prodon'); pg.fill('#f-compra', '900000000'); pg.fill('#f-anio', '2015'); pg.fill('#f-finca', '12.345'); pg.fill('#f-distrito', 'San Juan Bautista de las Misiones')
     submit(pg)
     d = wait_doc(lambda d: d.get('assets'))
     check(d['assets'][0]['cat'] == 'inmueble' and d['assets'][0]['tit']['finca'] == '12.345', 'propiedad guardada en la base con sus datos del título')

@@ -116,7 +116,7 @@ try:
         if steps > 30: break
     t = pg.locator('#tour').inner_text()
     check('¡Listo!' in t, 'la guía llega al último paso')
-    check(steps == 22, 'la guía tiene 22 pasos (%d)' % steps)
+    check(steps == 23, 'la guía tiene 23 pasos (%d)' % steps)
     check(hl >= 17, 'la guía resalta en pantalla lo que explica (%d pasos resaltados)' % hl)
     pg.locator('#tour [data-act=tourprev]').click(); pg.wait_for_timeout(300)
     check('Cerrar sesión' in pg.locator('#tour').inner_text(), 'el botón «Anterior» vuelve un paso')

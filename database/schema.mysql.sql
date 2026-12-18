@@ -78,3 +78,39 @@ CREATE TABLE IF NOT EXISTS preferencias (
   actualizado   DATETIME(3)  NOT NULL,
   CONSTRAINT fk_preferencias_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Tipos de cambio compartidos por toda la organización (antes eran de cada usuario).
+-- valor: cuántos guaraníes vale 1 unidad de la moneda. fecha: día de la cotización. fuente: de dónde salió.
+CREATE TABLE IF NOT EXISTS tipos_cambio (
+  org_id          VARCHAR(40)   NOT NULL,
+  moneda          CHAR(3)       NOT NULL,
+  valor           DECIMAL(20,6) NOT NULL,
+  fecha           DATE          NOT NULL,
+  fuente          VARCHAR(40)   NOT NULL,
+  actualizado     DATETIME(3)   NOT NULL,
+  actualizado_por VARCHAR(200)  NULL,
+  PRIMARY KEY (org_id, moneda),
+  CONSTRAINT fk_tc_org FOREIGN KEY (org_id) REFERENCES organizaciones(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Historial de cada cambio de tipo de cambio (no se borra al modificar).
+CREATE TABLE IF NOT EXISTS tipos_cambio_hist (
+  id            BIGINT        NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  org_id        VARCHAR(40)   NOT NULL,
+  moneda        CHAR(3)       NOT NULL,
+  valor         DECIMAL(20,6) NOT NULL,
+  fecha         DATE          NOT NULL,
+  fuente        VARCHAR(40)   NOT NULL,
+  registrado    DATETIME(3)   NOT NULL,
+  usuario_txt   VARCHAR(200)  NOT NULL,
+  KEY ix_tch_org_moneda (org_id, moneda, registrado),
+  CONSTRAINT fk_tch_org FOREIGN KEY (org_id) REFERENCES organizaciones(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Ajustes de la organización (JSON). Por ahora: días para avisar que un tipo de cambio quedó viejo.
+CREATE TABLE IF NOT EXISTS org_ajustes (
+  org_id        VARCHAR(40)   NOT NULL PRIMARY KEY,
+  datos         TEXT          NOT NULL,
+  actualizado   DATETIME(3)   NOT NULL,
+  CONSTRAINT fk_oa_org FOREIGN KEY (org_id) REFERENCES organizaciones(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -202,7 +202,7 @@ tfoot td{font-weight:600;background:var(--surface-2)}
 .frm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .frm .full{grid-column:1/-1}
 .m-acts{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;z-index:80;box-shadow:var(--shadow);max-width:90vw}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;z-index:80;box-shadow:var(--shadow);max-width:min(92vw,560px);width:max-content;text-align:center}
 .sbox{overflow-x:auto;padding-bottom:6px}
 .sn:focus{outline:none}
 .sn:focus-visible rect:first-child{stroke:var(--gold);stroke-width:3}
@@ -351,6 +351,43 @@ textarea.inp{min-height:90px;resize:vertical;font:inherit}
 .glos dd{margin:2px 0 0}
 details.glos-d summary{cursor:pointer;font-weight:600;font-size:16px;padding:6px 0}
 @media (max-width:560px){.guia-i{flex-wrap:wrap}.guia-i .btn{width:100%}:root.facil .top .facil-tg .tx{display:none}}
+/* Lo que produce un bien */
+.prod-tog label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:2px dashed var(--line);border-radius:10px;cursor:pointer;font-weight:400;text-transform:none;letter-spacing:0;font-size:15px;color:var(--fg)}
+.prod-tog input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--gold)}
+.prod-tog small{color:var(--muted);font-size:13px}
+.prod-ayuda{margin:2px 0 8px;font-size:14px}
+.prod-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.prod-c{border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;margin:0;min-width:0;background:var(--surface-2)}
+.prod-c legend{font-weight:700;font-size:16px;padding:0 6px}
+.prod-c>small{display:block;color:var(--muted);margin-bottom:8px;font-size:13px}
+.prod-c .frm{gap:8px 10px}
+.prod-ot{grid-column:1/-1}
+.ot-r,.fe-r{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:var(--surface)}
+.prod-c:not(.prod-ot) .frm{grid-template-columns:minmax(0,1fr)}
+.ot-n{font-weight:700;margin-bottom:4px}
+.ot-r .frm,.fe-r .frm{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ot-del{margin-top:6px}
+.prod-res{font-size:14px;color:var(--fg)}
+.prod-tot{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--gold-soft);font-size:15px}
+.prod-tot:empty{display:none}
+.prod-l{color:var(--fg)!important}
+:root.facil .prod-tog label,:root.facil .prod-c>small,:root.facil .prod-res{font-size:16px}:root.facil .prod-tog small,:root.facil .prod-ayuda{font-size:15px}
+@media (max-width:700px){.prod-g{grid-template-columns:minmax(0,1fr)}.ot-r .frm,.fe-r .frm,.prod-c .frm{grid-template-columns:minmax(0,1fr)}}
+/* Tipos de cambio */
+.tc-sec{font-weight:700;margin:4px 0 6px}
+.tc-r{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;background:var(--surface);min-width:0}
+.tc-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:8px}
+.tc-h span{color:var(--muted)}
+.tc-h .pill{margin-left:auto}
+.tc-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tc-f .field{margin:0;min-width:0}
+.tc-m{font-size:13px;color:var(--muted);margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;overflow-wrap:anywhere}
+.tc-m .btn{margin-left:auto}
+.tc-otras{margin-top:10px}.tc-otras summary{cursor:pointer;font-weight:600;padding:8px 0;min-height:44px;display:flex;align-items:center}
+.tch{list-style:none;margin:0;padding:0}.tch li{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:2px}.tch li:first-child{border-top:0}.tch span{color:var(--muted);font-size:14px}
+.rep-tc{font-size:12px;color:var(--muted);margin:-4px 0 12px}
+:root.facil .tc-m,:root.facil .tch span{font-size:15px}:root.facil .rep-tc{font-size:14px}
+@media (max-width:560px){.tc-f{grid-template-columns:minmax(0,1fr)}.tc-h .pill{margin-left:0}.tc-m .btn{margin-left:0}}
 /* Panel de control: «Su patrimonio, por secciones» (todo baja de línea, nada se sale) */
 .ps-wrap{display:flex;flex-direction:column;gap:14px;min-width:0}
 .ps-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
@@ -580,8 +617,10 @@ function applyServer(d){
   (d.patrimonios||[]).forEach(function(p){DB[p.id]=p.datos;VER[p.id]=p.version;LAST[p.id]=JSON.stringify(p.datos)});
   (d.historial||[]).forEach(function(h){var e={t:fmtT(h.fecha),u:h.u,x:h.x,p:h.p||'—',f:h.fecha};LOG.push(e);LOGSENT.add(e)});
   USERS=d.usuarios||[];
-  Object.keys(RATES0).forEach(function(k){CURS[k].r=RATES0[k]});
   loadPrefs(d.preferencias||undefined);
+  applyTC(d.tiposCambio,d.ajustes);
+  // Primera vez con tipos de cambio compartidos: pasar a la organización los valores que el usuario tenía guardados.
+  if(!(d.tiposCambio||[]).length&&d.preferencias&&d.preferencias.rates&&!S.demo)api('POST','/api/tipos-cambio/migrar',{ejemplo:RATES0}).then(function(r){if(r.tiposCambio&&r.tiposCambio.length){applyTC(r.tiposCambio,d.ajustes);if(S.pid)renderView()}},function(){});
   LOADED=Date.now();
 }
 function boot(){
@@ -748,7 +787,7 @@ function renderShell(){
   '<div class="search"><span aria-hidden="true">'+ic('search')+'</span><input class="inp" id="gs" type="search" placeholder="Buscar activos, pasivos y módulos" autocomplete="off" aria-label="Buscador global"><div class="drop" id="sdrop" hidden></div></div>'+
   '<span class="spacer"></span>'+
   '<button class="btn btn-pri" data-act="nav" data-v="dashboard" title="Ir al panel de control" aria-label="Ir al panel de control">'+ic('dashboard')+' Panel de control</button>'+
-  curSelHtml()+'<button class="btn btn-icon" data-act="curset" aria-label="Moneda y país" title="Moneda y país">'+ic('gobierno')+'</button>'+
+  curSelHtml()+'<button class="btn btn-icon" id="tcbtn" data-act="curset" aria-label="Moneda y tipos de cambio" title="Moneda y tipos de cambio">'+ic('gobierno')+'<span class="fl">Tipo de cambio</span></button>'+
   '<button class="btn btn-sm facil-tg" id="facilbtn" data-act="facil" aria-pressed="'+(S.facil!==false)+'" title="Agranda la letra y los botones, y muestra explicaciones simples"><span style="font-weight:700">Aa</span> <span class="tx">'+(S.facil!==false?'Letra grande: sí':'Letra grande: no')+'</span></button>'+
   '<button class="btn btn-icon" data-act="theme" aria-label="Cambiar tema claro u oscuro">'+ic('sun')+'</button>'+
   '<div class="bell" style="position:relative"><button class="btn btn-icon bell" data-act="bell" aria-label="Notificaciones">'+ic('bell')+'<span class="badge" id="nb"></span></button><div class="drop right" id="ndrop" hidden></div></div>'+
@@ -892,7 +931,7 @@ function vAssets(){
   var chips='<button data-act="acat" data-v="todos" class="'+(S.acat==='todos'?'on':'')+'">Todos ('+counts.todos+')</button>'+Object.keys(CATA).map(function(k){return '<button data-act="acat" data-v="'+k+'" class="'+(S.acat===k?'on':'')+'">'+CATA[k].n+' ('+(counts[k]||0)+')</button>'}).join('');
   var rows=as.filter(function(a){return (S.acat==='todos'||a.cat===S.acat)&&(!q||(a.name+' '+a.owner+' '+a.country).toLowerCase().indexOf(q)>-1)});
   var sum=0;
-  var body=rows.map(function(a){var v=aval(a);sum+=v;return '<tr><td>'+esc(a.name)+'<span class="t2">'+esc(a.country)+(a.tit&&a.tit.finca?' · Finca N° '+esc(a.tit.finca)+(a.tit.cta?' · Cta. cte. ctral. '+esc(a.tit.cta):''):'')+'</span></td><td>'+esc(CATA[a.cat].n)+'</td><td>'+esc(a.owner)+'</td><td class="r num">'+nf(a.pct)+' %</td><td class="r num">'+sym(a.cur)+' '+nf(a.value)+'</td><td class="r num"><b>'+full(v)+'</b></td><td><div class="acts"><button class="btn-icon btn" data-act="edit" data-k="a" data-id="'+a.id+'" aria-label="Editar '+esc(a.name)+'">'+ic('edit')+'</button>'+bajaBtn('a',a.id,'')+'<button class="btn-icon btn" data-act="del" data-k="a" data-id="'+a.id+'" aria-label="Eliminar '+esc(a.name)+'">'+ic('trash')+'</button></div></td></tr>'}).join('');
+  var body=rows.map(function(a){var v=aval(a);sum+=v;var prs=prodResumen(a);return '<tr><td>'+esc(a.name)+'<span class="t2">'+esc(a.country)+(a.tit&&a.tit.finca?' · Finca N° '+esc(a.tit.finca)+(a.tit.cta?' · Cta. cte. ctral. '+esc(a.tit.cta):''):'')+'</span>'+(prs?'<span class="t2 prod-l">'+esc(prs)+'</span>':'')+'</td><td>'+esc(CATA[a.cat].n)+'</td><td>'+esc(a.owner)+'</td><td class="r num">'+nf(a.pct)+' %</td><td class="r num">'+sym(a.cur)+' '+nf(a.value)+'</td><td class="r num"><b>'+full(v)+'</b></td><td><div class="acts"><button class="btn-icon btn" data-act="edit" data-k="a" data-id="'+a.id+'" aria-label="Editar '+esc(a.name)+'">'+ic('edit')+'</button>'+bajaBtn('a',a.id,'')+'<button class="btn-icon btn" data-act="del" data-k="a" data-id="'+a.id+'" aria-label="Eliminar '+esc(a.name)+'">'+ic('trash')+'</button></div></td></tr>'}).join('');
   var h=toolbar(addBtn('a','Nuevo activo'));
   h+=kpiStrip();
   h+='<div class="card"><div class="tools" style="margin-bottom:14px"><div class="chips">'+chips+'</div><span class="spacer"></span><input class="inp" id="aq" style="max-width:240px" type="search" placeholder="Filtrar por nombre o titular" value="'+esc(S.aq)+'" aria-label="Filtrar activos"></div>'+
@@ -1259,7 +1298,7 @@ function repTable(rep){
      return '<tr class="tr-'+r.t+'">'+r.c.map(function(c,i){return '<td'+(rep.num[i]?' class="r num"':'')+'>'+cf(c)+'</td>'}).join('')+'</tr>';
    }).join('')+'</tbody></table></div>';
 }
-function repHead(title){return '<div class="rep-h"><b>'+esc(title)+'</b><span>'+esc(P().name)+' · al '+hoyTxt()+' · en '+CURS[S.cur].p+'</span></div>'}
+function repHead(title){return '<div class="rep-h"><b>'+esc(title)+'</b><span>'+esc(P().name)+' · al '+hoyTxt()+' · en '+CURS[S.cur].p+'</span></div>'+tcNota()}
 function vReports(){
   var bk=(VT.prev&&VT.prev!=='informes'&&VIEWS[VT.prev])?VT.prev:(S.lastPart||'diagnostico');
   var h=head('Informes',sub(),'<div class="tools"><button class="btn" data-act="nav" data-v="'+bk+'" title="Volver a '+esc(VIEWS[bk].n)+'">← Volver</button><button class="btn" data-act="copy">Copiar tabla</button><button class="btn btn-pri" data-act="export">Exportar PDF y Excel</button></div>');
@@ -1371,10 +1410,13 @@ function mstatus(m){
 function notifs(){
   var o=[];
   dueList().forEach(function(l){var d=days(l);o.push({t:l.name,s:(d<0?'Deuda vencida':'Vence en '+d+' días')+' · '+fdate(l.end)+' · '+l.creditor,v:'pasivos'})});
-  road().forEach(function(m){if(m.status!=='hecho'){var d=dleft(m.date);if(d<=30)o.push({t:m.name,s:(d<0?'Flujo de efectivo atrasado '+(-d)+' días':'Flujo de efectivo en '+d+' días')+' · '+fdate(m.date),v:'gobernanza'})}});
+  road().forEach(function(m){if(m.status!=='hecho'){var d=dleft(m.date);if(d<=30)o.push({t:m.name,s:(d<0?'Hito atrasado '+(-d)+' días':'Hito en '+d+' días')+' · '+fdate(m.date),v:'gobernanza'})}});
   segs().forEach(function(x){if(x.tipo!=='acc'&&x.ven){var d=dleft(x.ven);if(d<=60)o.push({t:x.name,s:(d<0?'Póliza vencida':'Póliza vence en '+d+' días')+' · '+fdate(x.ven),v:'seguridad'})}});
   regs().forEach(function(r){if(r.ven){var d=dleft(r.ven);if(d<=60)o.push({t:'Regalía: '+r.name,s:(d<0?'Contrato vencido':'Contrato vence en '+d+' días')+' · '+fdate(r.ven),v:'dashboard'})}});
   P().assets.forEach(function(a){if(a.cat==='cripto'&&!(a.cri&&a.cri.acceso))o.push({t:'Cripto sin plan de acceso: '+a.name,s:'Anote quién sabe cómo acceder si usted falta',v:'dashboard'})});
+  tcEnUso().forEach(function(k){var t=TC[k],d=tcDias(k);
+    if(!t)o.push({t:'Tipo de cambio de ejemplo: '+CURS[k].n,s:'Cargue el valor real de 1 '+CURS[k].s+' con su fecha',v:'tipocambio'});
+    else if(d>AJ.tcAviso)o.push({t:'Tipo de cambio desactualizado: '+CURS[k].n,s:'Es del '+fdate(t.fecha)+' (hace '+d+' días) · '+t.fuente,v:'tipocambio'})});
   var hs=0;heirs().forEach(function(h){hs+=h.pct});
   if(heirs().length&&Math.abs(hs-100)>0.001)o.push({t:'Beneficiarios sin asignar al 100 %',s:'Suma actual '+nf(hs,1)+' %',v:'sucesion'});
   return o;
@@ -1964,40 +2006,111 @@ function loadPrefs(sv){
   if(sv===undefined){sv=null;try{sv=JSON.parse(localStorage.getItem('ipatrimonio.prefs')||'null')}catch(e){}}
   if(sv&&sv.pais){
     PREF.pais=sv.pais;PREF.auto=sv.auto!==false;if(sv.modo)S.modo=sv.modo;if(sv.facil!=null)S.facil=!!sv.facil;
-    if(sv.rates)Object.keys(sv.rates).forEach(function(k){if(CURS[k]&&k!=='PYG'&&sv.rates[k]>0)CURS[k].r=sv.rates[k]});
   }else PREF.pais=detectPais()||'Paraguay';
   if(PREF.auto)S.cur=cOf(PREF.pais);
   applyFacil();
 }
-function savePrefs(){try{var r={};Object.keys(CURS).forEach(function(k){r[k]=CURS[k].r});var pv={pais:PREF.pais,auto:PREF.auto,rates:r,modo:S.demo&&REAL?REAL.modo:S.modo,facil:S.facil!==false};localStorage.setItem('ipatrimonio.prefs',JSON.stringify(pv));if(S.user)api('PUT','/api/preferencias',{datos:pv}).catch(function(){})}catch(e){}}
+function savePrefs(){try{var pv={pais:PREF.pais,auto:PREF.auto,modo:S.demo&&REAL?REAL.modo:S.modo,facil:S.facil!==false};localStorage.setItem('ipatrimonio.prefs',JSON.stringify(pv));if(S.user)api('PUT','/api/preferencias',{datos:pv}).catch(function(){})}catch(e){}}
 function curSelHtml(){
   var home=cOf(PREF.pais);
   return '<select class="sel" id="cursel" aria-label="Moneda de visualización" style="min-width:172px;max-width:210px">'+Object.keys(CURS).map(function(k){return '<option value="'+k+'"'+(k===S.cur?' selected':'')+'>'+esc(CURS[k].s)+' · '+k+(k===home?' (mi país)':'')+'</option>'}).join('')+'</select>';
 }
+/* ---------- Tipos de cambio de la organización ----------
+   Una sola tabla para todo el equipo (se guarda en el servidor, tabla tipos_cambio), con la fecha de la cotización,
+   la fuente, quién la cargó y su historial. Solo el Administrador y el Analista pueden cambiarla.
+   Si una moneda nunca se cargó, se usa el valor de ejemplo y la app lo dice. */
+var TC={},AJ={tcAviso:7};
+var TCF=['BCP','Banco','Casa de cambios','Manual','Otra'];
+function applyTC(list,aj){
+  TC={};Object.keys(RATES0).forEach(function(k){CURS[k].r=RATES0[k]});
+  (list||[]).forEach(function(t){if(CURS[t.moneda]&&t.moneda!=='PYG'&&t.valor>0){CURS[t.moneda].r=t.valor;TC[t.moneda]=t}});
+  if(aj&&aj.tcAviso)AJ.tcAviso=aj.tcAviso;
+}
+function tcDias(k){var t=TC[k];if(!t)return null;var f=new Date(t.fecha+'T00:00:00'),h=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate());return Math.max(0,Math.round((h-f)/864e5))}
+function tcEstado(k){
+  var t=TC[k];if(!t)return {c:'warn',x:'Valor de ejemplo, sin fecha'};
+  var d=tcDias(k);
+  if(d>AJ.tcAviso)return {c:'warn',x:'Desactualizado: hace '+pl(d,'día','días')};
+  return {c:'good',x:d===0?'Al día: es de hoy':'Al día: hace '+pl(d,'día','días')};
+}
+// Monedas que de verdad se usan en los patrimonios (y la que se está mostrando), sin el guaraní.
+function tcEnUso(){
+  var m={},txt='';try{txt=JSON.stringify(DB)}catch(e){}
+  var re=/"cur":"([A-Z]{3})"/g,x;while((x=re.exec(txt)))m[x[1]]=1;
+  if(S.cur)m[S.cur]=1;delete m.PYG;
+  return Object.keys(m).filter(function(k){return CURS[k]}).sort();
+}
+function tcTexto(k){var t=TC[k];return '1 '+CURS[k].s+' = Gs. '+nf(CURS[k].r,CURS[k].r%1?2:0)+(t?' ('+t.fuente+', '+fdate(t.fecha)+')':' (valor de ejemplo)')}
+// Para informes: qué tipos de cambio se usaron.
+function tcNota(){
+  var u=tcEnUso();if(!u.length)return '';
+  return '<div class="rep-tc">Tipos de cambio usados: '+u.map(function(k){return esc(tcTexto(k))}).join(' · ')+'</div>';
+}
+function tcRow(k,w){
+  var t=TC[k]||{},e=tcEstado(k),dis=w?'':' disabled',val=CURS[k].r;
+  return '<div class="tc-r" data-m="'+k+'"><div class="tc-h"><b>1 '+esc(CURS[k].s)+'</b> <span>'+esc(CURS[k].n)+'</span>'+pillh(e.c,e.x)+'</div>'+
+    '<div class="tc-f"><div class="field"><label for="tc-v-'+k+'">Vale en guaraníes</label><input class="inp" id="tc-v-'+k+'" type="number" min="0" step="any" inputmode="decimal" value="'+val+'"'+dis+'><div class="err" id="e-tc-v-'+k+'"></div></div>'+
+    '<div class="field"><label for="tc-d-'+k+'">Fecha de la cotización</label><input class="inp" id="tc-d-'+k+'" type="date" value="'+(t.fecha||'')+'" max="'+iso(TODAY)+'"'+dis+'><div class="err" id="e-tc-d-'+k+'"></div></div>'+
+    '<div class="field"><label for="tc-s-'+k+'">Fuente</label><select class="sel" id="tc-s-'+k+'"'+dis+'>'+TCF.concat(t.fuente&&TCF.indexOf(t.fuente)<0?[t.fuente]:[]).map(function(f){return '<option'+((t.fuente||'Manual')===f?' selected':'')+'>'+esc(f)+'</option>'}).join('')+'</select></div></div>'+
+    '<div class="tc-m">'+(t.por?'Cargado por '+esc(t.por)+' · '+fdate(t.actualizado.slice(0,10)):'Nunca se cargó: se usa un valor de ejemplo.')+
+    ' <button type="button" class="btn btn-sm" data-act="tchist" data-v="'+k+'">Ver historial</button></div></div>';
+}
+function openTcHist(k){
+  showModal('Historial del tipo de cambio: '+CURS[k].n,'<div id="tch-b" class="mut">Cargando…</div>','Historial del tipo de cambio');
+  var ac=$('#mf .m-acts');if(ac)ac.innerHTML='<button type="button" class="btn btn-pri" data-act="tcvolver">Volver</button>';
+  $('#mf').addEventListener('submit',function(e){e.preventDefault()});
+  api('GET','/api/tipos-cambio/historial?moneda='+k).then(function(rows){
+    var b=$('#tch-b');if(!b)return;
+    b.className='';
+    b.innerHTML=rows.length?'<ul class="tch">'+rows.map(function(r){return '<li><b>1 '+esc(CURS[k].s)+' = Gs. '+nf(r.valor,r.valor%1?2:0)+'</b><span>Cotización del '+fdate(r.fecha)+' · Fuente: '+esc(r.fuente)+'</span><span>Cargado por '+esc(r.por)+' el '+fdate(r.registrado.slice(0,10))+'</span></li>'}).join('')+'</ul>'
+      :'<p>Todavía no se cargó ningún valor para esta moneda. Se usa el valor de ejemplo.</p>';
+  },function(e){var b=$('#tch-b');if(b)b.textContent=S.demo?'En el modo de ejemplo no hay historial.':e.message});
+}
 function openCurSet(){
-  var home=cOf(PREF.pais),w=canW();
-  var rows=Object.keys(CURS).filter(function(k){return k!=='PYG'}).map(function(k){return '<div class="rate-r"><label for="cr-'+k+'">1 '+esc(CURS[k].s)+' <small>'+esc(CURS[k].n)+'</small></label><span class="num">= Gs.</span><input class="inp" id="cr-'+k+'" type="number" min="0" step="any" value="'+CURS[k].r+'"'+(w?'':' disabled')+'></div>'}).join('');
-  showModal('Moneda y país',
-   '<div class="frm">'+ffld('pais','Su país',fsel('pais',COUNTRIES.map(function(c){return c[0]}),PREF.pais))+
+  var home=cOf(PREF.pais),w=canW()&&!S.demo,uso=tcEnUso(),otras=Object.keys(CURS).filter(function(k){return k!=='PYG'&&uso.indexOf(k)<0});
+  showModal('Moneda y tipos de cambio',
+   '<div class="dh" style="margin-top:0">Su país y su moneda</div><div class="frm">'+ffld('pais','Su país',fsel('pais',COUNTRIES.map(function(c){return c[0]}),PREF.pais))+
    '<div class="field"><label>&nbsp;</label><button type="button" class="btn" data-act="detpais">Detectar mi país</button></div></div>'+
-   '<div class="field" style="margin-top:6px"><label style="display:flex;gap:8px;align-items:center;font-weight:500;text-transform:none;letter-spacing:0;font-size:14px;color:inherit"><input type="checkbox" id="f-auto"'+(PREF.auto?' checked':'')+'> Usar siempre la moneda de mi país al iniciar</label><div class="sub" id="cs-home" style="font-size:12px;color:var(--muted);margin-top:4px">Moneda de su país: '+esc(CURS[home].n)+' ('+esc(CURS[home].s)+').</div></div>'+
-   '<div class="dh" style="margin-top:14px">Tipos de cambio de referencia</div><div class="sub" style="font-size:12px;color:var(--muted);margin-bottom:8px">Valores de ejemplo, no oficiales. '+(w?'Reemplácelos por los que use su equipo.':'Su rol no permite modificarlos.')+'</div><div class="rates">'+rows+'</div>'+
-   (w?'<div style="margin-top:8px"><button type="button" class="btn btn-sm" data-act="ratereset">Restablecer tipos de ejemplo</button></div>':''),'Moneda y país');
-  $('#f-pais').addEventListener('change',function(){var h=cOf(this.value);$('#cs-home').textContent='Moneda de su país: '+CURS[h].n+' ('+CURS[h].s+').'});
+   '<div class="field" style="margin-top:6px"><label style="display:flex;gap:8px;align-items:center;font-weight:500;text-transform:none;letter-spacing:0;font-size:14px;color:inherit"><input type="checkbox" id="f-auto"'+(PREF.auto?' checked':'')+'> Usar siempre la moneda de mi país al iniciar</label><div class="sub" id="cs-home" style="font-size:12px;color:var(--muted);margin-top:4px">Moneda de su país: '+esc(CURS[home].n)+' ('+esc(CURS[home].s)+'). Esto es solo para usted.</div></div>'+
+   '<div class="dh" style="margin-top:16px">Tipos de cambio de su organización</div>'+
+   '<div class="note" style="margin-bottom:10px">Son los mismos para todo su equipo. Indique cuántos guaraníes vale 1 unidad de cada moneda, de qué día es la cotización y de dónde la sacó. '+
+   (S.demo?'En el modo de ejemplo no se pueden cambiar.':w?'Al cambiar un valor, la fecha se pone sola en hoy.':'Su rol puede verlos pero no cambiarlos.')+'</div>'+
+   (uso.length?'<div class="tc-sec">Monedas que usa en sus patrimonios</div>'+uso.map(function(k){return tcRow(k,w)}).join(''):'<p class="mut">Sus patrimonios solo usan guaraníes.</p>')+
+   '<details class="tc-otras"><summary>Otras monedas ('+otras.length+')</summary>'+otras.map(function(k){return tcRow(k,w)}).join('')+'</details>'+
+   (w?'<div class="field" style="margin-top:14px"><label for="f-tcav">Avisar cuando un tipo de cambio tenga más de (días)</label>'+finp('tcav','number',AJ.tcAviso,'min="1" max="90" step="1" inputmode="numeric" style="max-width:140px"')+'<div class="err" id="e-tcav"></div></div>':
+     '<p class="mut" style="margin-top:12px">La app avisa cuando un tipo de cambio tiene más de '+pl(AJ.tcAviso,'día','días')+'.</p>'),
+   'Moneda y tipos de cambio');
+  var touched={};
+  document.querySelectorAll('.tc-r').forEach(function(r){var k=r.getAttribute('data-m');
+    var v=$('#tc-v-'+k),d=$('#tc-d-'+k),s=$('#tc-s-'+k);
+    v.addEventListener('input',function(){touched[k]=1;if(d.value!==iso(TODAY)){d.value=iso(TODAY)}if(!TC[k]&&s.value==='Manual')s.value='Manual'});
+    d.addEventListener('input',function(){touched[k]=1});s.addEventListener('change',function(){touched[k]=1});
+  });
+  $('#f-pais').addEventListener('change',function(){var h=cOf(this.value);$('#cs-home').textContent='Moneda de su país: '+CURS[h].n+' ('+CURS[h].s+'). Esto es solo para usted.'});
   $('#mf').addEventListener('submit',function(e){
     e.preventDefault();clearErr();
-    var ch=false;
-    if(w){
-      var nr={},okr=true;
-      Object.keys(CURS).forEach(function(k){if(k==='PYG')return;var x=parseFloat($('#cr-'+k).value);if(!(x>0))okr=false;nr[k]=x});
-      if(!okr){toast('Cada tipo de cambio debe ser mayor que cero');return}
-      Object.keys(nr).forEach(function(k){if(nr[k]!==CURS[k].r){CURS[k].r=nr[k];ch=true}});
-    }
-    PREF.pais=gv('pais');PREF.auto=$('#f-auto').checked;
-    if(PREF.auto)S.cur=cOf(PREF.pais);
-    savePrefs();
-    if(ch)log('Actualizó los tipos de cambio de referencia');
-    closeModal();toast(PREF.auto?'Moneda por defecto: '+CURS[cOf(PREF.pais)].n:'Preferencias guardadas');renderShell();
+    PREF.pais=gv('pais');PREF.auto=$('#f-auto').checked;if(PREF.auto)S.cur=cOf(PREF.pais);savePrefs();
+    if(!w){closeModal();toast('Preferencias guardadas');renderShell();return}
+    var cambios=[],ok=true,first=null;
+    Object.keys(touched).forEach(function(k){
+      var v=parseFloat($('#tc-v-'+k).value),d=$('#tc-d-'+k).value,s=$('#tc-s-'+k).value,t=TC[k];
+      if(!(v>0)){ok=bad('tc-v-'+k,'Escriba un valor mayor que cero.');first=first||k;return}
+      if(!d){ok=bad('tc-d-'+k,'Indique la fecha.');first=first||k;return}
+      if(d>iso(TODAY)){ok=bad('tc-d-'+k,'La fecha no puede ser futura.');first=first||k;return}
+      if(t&&t.valor===v&&t.fecha===d&&t.fuente===s)return;
+      cambios.push({moneda:k,valor:v,fecha:d,fuente:s});
+    });
+    var av=parseInt(gv('tcav'),10);
+    if(!(av>=1&&av<=90))ok=bad('tcav','Escriba un número entre 1 y 90.');
+    if(!ok){if(first){var dt=$('.tc-otras');if(dt&&dt.contains($('#tc-v-'+first)))dt.open=true}return}
+    if(!cambios.length&&av===AJ.tcAviso){closeModal();toast('Guardado');renderShell();return}
+    var sb=$('#mf [type=submit]');sb.disabled=true;sb.textContent='Guardando…';
+    api('PUT','/api/tipos-cambio',{cambios:cambios,tcAviso:av}).then(function(r){
+      applyTC(r.tiposCambio,r.ajustes);
+      if(r.cambiados){var n=new Date(),e2={t:fmtT(n.toISOString()),u:S.user.name+' · '+S.user.role,x:'Actualizó los tipos de cambio ('+cambios.map(function(c){return c.moneda}).join(', ')+')',p:'—',f:n.toISOString()};LOG.unshift(e2);LOGSENT.add(e2)}
+      closeModal();toast(cambios.length?'Tipos de cambio guardados para todo el equipo':'Guardado');renderShell();
+    },function(er){sb.disabled=false;sb.textContent='Guardar';
+      var ed=er.data||{};if(ed.moneda&&ed.campo){bad('tc-'+(ed.campo==='fecha'?'d':'v')+'-'+ed.moneda,er.message)}else if(ed.campo==='aviso')bad('tcav',er.message);else toast(er.message)});
   });
 }
 
@@ -2493,9 +2606,7 @@ function openForm(kind,id,pre){
   var curSel=function(v){return '<select class="inp" id="f-cur">'+curOpts().map(function(o){return '<option value="'+o[0]+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select>'};
   var f,T=(isA&&d.tit)||{};
   if(isA){f=fld('name','Nombre',inp('name','text',d.name,'maxlength="80"'),'full')+fld('cat','Categoría','<select class="inp" id="f-cat">'+opt(CATA,d.cat)+'</select>')+fld('cur','Moneda',curSel(d.cur))+fld('value','Valor total',inp('value','number',d.value,'min="0" step="any"'))+fld('pct','Titularidad (%)',inp('pct','number',d.pct,'min="0" max="100" step="any"'))+fld('owner','Titular',inp('owner','text',d.owner,'maxlength="80"'))+fld('country','País',inp('country','text',d.country,'maxlength="60"'))+
-   '<div class="full dh" style="margin-bottom:0">Compra y renta, para calcular plusvalía y rentabilidad en La estrategia</div>'+
-   fld('compra','Valor de compra (misma moneda)',inp('compra','number',d.compra==null?'':d.compra,'min="0" step="any"'))+fld('anio','Año de compra',inp('anio','number',d.anio||'','min="1900" max="'+TODAY.getFullYear()+'" step="1"'))+
-   fld('renta','Renta neta mensual del bien (alquiler, dividendos, intereses)',inp('renta','number',d.renta==null?'':d.renta,'min="0" step="any"'),'full')+
+   prodHtml(d)+
    '<div class="full" id="cribox"><div class="dh" style="margin-top:4px">Datos de la criptomoneda</div>'+
    '<div class="note" style="margin:6px 0 10px"><b>Por seguridad, nunca escriba aquí contraseñas, claves privadas ni las palabras de recuperación (frase semilla).</b> Solo anote qué tiene y dónde está guardado.</div><div class="frm">'+
    fld('csym','Moneda (ej. BTC, ETH, USDT)',inp('csym','text',(d.cri&&d.cri.sym)||'','maxlength="12"'))+fld('cqty','Cantidad que tiene',inp('cqty','number',d.cri&&d.cri.qty!=null?d.cri.qty:'','min="0" step="any"'))+
@@ -2513,7 +2624,7 @@ function openForm(kind,id,pre){
   $('#overlay').innerHTML='<div class="modal-bg" data-act="mclose"><form class="modal" id="mf" novalidate role="dialog" aria-modal="true" aria-label="'+(it?'Editar':'Nuevo')+'"><h2>'+(it?'Editar ':'Nuevo ')+(isA?'activo':'pasivo')+'</h2><div class="frm">'+f+'</div><div class="m-acts"><button type="button" class="btn" data-act="mclose2">Cancelar</button><button type="submit" class="btn btn-pri">Guardar</button></div></form></div>';
   var fm=$('#mf');setTimeout(function(){var i=$('#f-name');if(i)i.focus()},30);
   if(isA){
-    var tb=function(){$('#titbox').hidden=$('#f-cat').value!=='inmueble';$('#cribox').hidden=$('#f-cat').value!=='cripto'};$('#f-cat').addEventListener('change',tb);tb();
+    var tb=function(){$('#titbox').hidden=$('#f-cat').value!=='inmueble';$('#cribox').hidden=$('#f-cat').value!=='cripto'};$('#f-cat').addEventListener('change',tb);tb();prodBind();
     $('#f-ccalc').addEventListener('click',function(){var q=parseFloat($('#f-cqty').value),pr=parseFloat($('#f-cprc').value);if(q>0&&pr>0){$('#f-value').value=Math.round(q*pr*100)/100;$('#f-ccalcmsg').textContent='Listo: valor total '+nf(q*pr,2)+'.'}else $('#f-ccalcmsg').textContent='Escriba la cantidad y el precio.'});
     $('#mf').style.maxWidth='640px';
     $('#f-parse').addEventListener('click',function(){
@@ -2534,11 +2645,9 @@ function openForm(kind,id,pre){
       if(!(o.value>0))bad('value','Ingrese un valor mayor que cero.');
       if(!(o.pct>=0&&o.pct<=100))bad('pct','Ingrese un porcentaje entre 0 y 100.');
       if(!o.owner)bad('owner','Indique quién es el titular.');
-      var cp=g('compra'),an=g('anio'),rn=g('renta');
-      o.compra=cp===''?null:parseFloat(cp);o.anio=an===''?null:parseInt(an,10);o.renta=rn===''?null:parseFloat(rn);
-      if(o.compra!==null&&!(o.compra>0))bad('compra','Ingrese un valor mayor que cero o deje vacío.');
-      if(o.anio!==null&&!(o.anio>=1900&&o.anio<=TODAY.getFullYear()))bad('anio','Ingrese un año entre 1900 y '+TODAY.getFullYear()+'.');
-      if(o.renta!==null&&!(o.renta>=0))bad('renta','Ingrese un monto válido o deje vacío.');
+      var pq=prodRead(bad);o.prod=pq.prod;o.renta=pq.renta;o.compra=pq.compra;o.anio=pq.anio;
+      var feOn=$('#f-prodon').checked,feRows=feOn?feRead(bad):null,feAntes=it?flows().filter(function(f){return f.aid===it.id}).map(function(f){return f.id}):[];
+      if(!ok&&$('#prodbox')&&$('#prodbox').querySelector('.err:not(:empty)')){var fe=$('#prodbox').querySelector('.err:not(:empty)');try{fe.scrollIntoView({block:'center'})}catch(x){}}
       var rucv=g('run').replace(/\./g,'').replace(/\s/g,'');if(o.cat==='inmueble'&&rucv&&!/^\d{3,9}-\d$/.test(rucv))bad('run','Escriba el RUC con su dígito verificador, por ejemplo 80009735-1.');
       if(o.cat==='cripto'){var cq=g('cqty'),cpr=g('cprc');o.cri={sym:g('csym').toUpperCase(),qty:cq===''?null:parseFloat(cq),precio:cpr===''?null:parseFloat(cpr),cust:g('ccust'),donde:g('cdonde'),acceso:g('cacc')};
         if(o.cri.qty!==null&&!(o.cri.qty>0))bad('cqty','Ingrese una cantidad mayor que cero o deje vacío.');}
@@ -2552,6 +2661,7 @@ function openForm(kind,id,pre){
     }
     if(!ok)return;
     if(it){var ix=list.indexOf(it);list[ix]=o}else list.push(o);
+    if(isA&&feRows)feApply(o.id,feRows,feAntes);
     log((it?'Modificó ':'Registró ')+(isA?'el activo':'el pasivo')+' «'+o.name+'»');
     closeModal();toast((isA?'Activo':'Pasivo')+' guardado'+(isA&&o.tit&&o.tit.run&&!rucOk(o.tit.run)?'. Atención: el dígito verificador del RUC no coincide, revíselo.':''));renderView();
   });
@@ -2761,6 +2871,154 @@ function vPatG(){
 }
 
 
+/* ---------- Lo que produce un bien: renta, intereses, dividendos, plusvalía y otros (opcional) ----------
+   a.prod = {renta:{m,p}, int:{m,p,tasa}, div:{m,p}, otros:[{tipo,nombre,valor,p}]}, montos en la moneda del bien.
+   a.renta sigue existiendo: es el total por mes (renta + intereses + dividendos + otros ingresos), así la rentabilidad,
+   el flujo de activos y La gobernanza siguen calculando igual. a.compra y a.anio dan la plusvalía. */
+var OTT=[['ingreso','Dinero que entra (ingreso)'],['monto','Monto de dinero'],['pct','Porcentaje (%)'],['num','Cantidad o número'],['texto','Texto'],['fecha','Fecha']];
+function perMes(m,p){return m>0?m/(REGD[p]||1):0}
+function prodOf(a){
+  if(a.prod)return a.prod;
+  return a.renta>0?{renta:{m:a.renta,p:'mensual'},int:null,div:null,otros:[]}:null; // bienes cargados antes: su renta mensual va al cuadro Renta
+}
+function prodMesBien(pr){if(!pr)return 0;var t=perMes(pr.renta&&pr.renta.m,pr.renta&&pr.renta.p)+perMes(pr.int&&pr.int.m,pr.int&&pr.int.p)+perMes(pr.div&&pr.div.m,pr.div&&pr.div.p);
+  (pr.otros||[]).forEach(function(x){if(x.tipo==='ingreso')t+=perMes(x.valor,x.p)});return t}
+// Resumen en una línea para listas: «Renta Gs. 4.000.000 por mes · Plusvalía 4,4 % por año · Hectáreas: 120»
+function prodResumen(a){
+  var pr=prodOf(a),L=[];
+  function per(p){return (REGP.find(function(x){return x[0]===p})||['','por mes'])[1].toLowerCase()}
+  if(pr){
+    if(pr.renta&&pr.renta.m>0)L.push('Renta '+money(pr.renta.m,a.cur)+' '+per(pr.renta.p));
+    if(pr.int&&pr.int.m>0)L.push('Intereses '+money(pr.int.m,a.cur)+' '+per(pr.int.p)+(pr.int.tasa?' ('+nf(pr.int.tasa,2).replace(/,00$/,'')+' % anual)':''));
+    if(pr.div&&pr.div.m>0)L.push('Dividendos '+money(pr.div.m,a.cur)+' '+per(pr.div.p));
+  }
+  var g=plusv(a);if(g!=null)L.push('Plusvalía '+pctx(g)+' por año');
+  if(pr)(pr.otros||[]).forEach(function(x){L.push(x.nombre+': '+otroTxt(x,a.cur))});
+  return L.join(' · ');
+}
+function otroTxt(x,cur){
+  return x.tipo==='ingreso'?money(x.valor,cur)+' '+((REGP.find(function(y){return y[0]===x.p})||['','por mes'])[1].toLowerCase()):
+    x.tipo==='monto'?money(x.valor,cur):x.tipo==='pct'?nf(x.valor,2).replace(/,00$/,'')+' %':x.tipo==='num'?nf(x.valor,x.valor%1?2:0):x.tipo==='fecha'?fdate(x.valor):String(x.valor);
+}
+function otroInput(i,t,v){
+  var val=v==null?'':v;
+  if(t==='texto')return '<input class="inp" id="f-ot-v-'+i+'" type="text" maxlength="120" value="'+esc(val)+'">';
+  if(t==='fecha')return '<input class="inp" id="f-ot-v-'+i+'" type="date" value="'+esc(val)+'">';
+  return '<input class="inp" id="f-ot-v-'+i+'" type="number" step="any" inputmode="decimal"'+(t==='pct'?' min="0" max="1000"':t==='ingreso'||t==='monto'?' min="0"':'')+' value="'+esc(val)+'">';
+}
+function otroRow(i,x){
+  x=x||{tipo:'ingreso',nombre:'',valor:'',p:'mensual'};
+  return '<div class="ot-r" data-i="'+i+'"><div class="ot-n">Dato '+(i+1)+'</div><div class="frm">'+
+    '<div class="field"><label for="f-ot-t-'+i+'">1. ¿Qué tipo de dato es?</label><select class="inp" id="f-ot-t-'+i+'">'+OTT.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===x.tipo?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>'+
+    '<div class="field"><label for="f-ot-n-'+i+'">2. Nombre</label><input class="inp" id="f-ot-n-'+i+'" type="text" maxlength="80" placeholder="Ej.: Venta de madera, Hectáreas cultivables" value="'+esc(x.nombre||'')+'"><div class="err" id="e-ot-n-'+i+'"></div></div>'+
+    '<div class="field"><label for="f-ot-v-'+i+'" id="l-ot-v-'+i+'">3. '+(x.tipo==='texto'?'Texto':x.tipo==='fecha'?'Fecha':'Cantidad')+'</label><span id="w-ot-v-'+i+'">'+otroInput(i,x.tipo,x.valor)+'</span><div class="err" id="e-ot-v-'+i+'"></div></div>'+
+    '<div class="field" id="w-ot-p-'+i+'"'+(x.tipo==='ingreso'?'':' hidden')+'><label for="f-ot-p-'+i+'">¿Cada cuánto?</label><select class="inp" id="f-ot-p-'+i+'">'+REGP.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===(x.p||'mensual')?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>'+
+    '</div><button type="button" class="btn btn-sm ot-del" data-act="otdel" data-v="'+i+'">'+ic('trash')+' Quitar este dato</button></div>';
+}
+function prodHtml(d){
+  var pr=prodOf(d)||{},on=!!(pr.renta||pr.int||pr.div||(pr.otros&&pr.otros.length)||d.compra||d.anio||(d.id&&flows().some(function(f){return f.aid===d.id})));
+  function mp(k,lab,m,p,extra){return '<div class="field"><label for="f-'+k+'m">'+lab+'</label><input class="inp" id="f-'+k+'m" type="number" min="0" step="any" inputmode="decimal" value="'+(m==null?'':m)+'"><div class="err" id="e-'+k+'m"></div></div>'+
+    '<div class="field"><label for="f-'+k+'p">¿Cada cuánto?</label><select class="inp" id="f-'+k+'p">'+REGP.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===(p||'mensual')?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>'+(extra||'')}
+  return '<div class="full prod-tog"><label><input type="checkbox" id="f-prodon"'+(on?' checked':'')+'> <span><b>Agregar lo que produce este bien</b> <small>(opcional)</small><br><small>Renta, intereses, dividendos, plusvalía, flujo de efectivo y otros datos. Si lo desmarca, estos datos no se guardan (los movimientos de caja ya cargados no se borran).</small></span></label></div>'+
+   '<div class="full prod" id="prodbox"'+(on?'':' hidden')+'><p class="mut prod-ayuda">Complete solo los cuadros que correspondan; los demás déjelos vacíos. Los montos van en la moneda del bien.</p><div class="prod-g">'+
+   '<fieldset class="prod-c"><legend>Renta</legend><small>Lo que cobra por alquilarlo o arrendarlo.</small><div class="frm">'+mp('pr',"Monto que cobra",pr.renta&&pr.renta.m,pr.renta&&pr.renta.p)+'</div></fieldset>'+
+   '<fieldset class="prod-c"><legend>Intereses</legend><small>Lo que le pagan por un depósito, un préstamo que dio o un bono.</small><div class="frm">'+mp('pi','Monto que cobra',pr.int&&pr.int.m,pr.int&&pr.int.p,
+      '<div class="field full"><label for="f-pit">Tasa anual (%) · opcional</label><input class="inp" id="f-pit" type="number" min="0" max="100" step="any" inputmode="decimal" value="'+(pr.int&&pr.int.tasa!=null?pr.int.tasa:'')+'"><div class="err" id="e-pit"></div></div>')+'</div></fieldset>'+
+   '<fieldset class="prod-c"><legend>Dividendos</legend><small>Lo que reparte una empresa a sus socios o accionistas.</small><div class="frm">'+mp('pd','Monto que cobra',pr.div&&pr.div.m,pr.div&&pr.div.p||'anual')+'</div></fieldset>'+
+   '<fieldset class="prod-c"><legend>Plusvalía</legend><small>Cuánto subió de valor desde que lo compró. La app la calcula.</small><div class="frm">'+
+     '<div class="field"><label for="f-compra">Valor de compra</label><input class="inp" id="f-compra" type="number" min="0" step="any" inputmode="decimal" value="'+(d.compra==null?'':d.compra)+'"><div class="err" id="e-compra"></div></div>'+
+     '<div class="field"><label for="f-anio">Año de compra</label><input class="inp" id="f-anio" type="number" min="1900" max="'+TODAY.getFullYear()+'" step="1" inputmode="numeric" value="'+(d.anio||'')+'"><div class="err" id="e-anio"></div></div>'+
+     '<div class="full prod-res" id="pv-res" aria-live="polite"></div></div></fieldset>'+
+   feHtml(d)+
+   '<fieldset class="prod-c prod-ot"><legend>Otros</legend><small>Cualquier otro dato: primero elija el tipo, después escriba el nombre y por último la cantidad.</small><div id="ot-list">'+(pr.otros||[]).map(function(x,i){return otroRow(i,x)}).join('')+'</div>'+
+     '<button type="button" class="btn btn-sm" data-act="otadd">'+ic('plus')+' Agregar otro dato</button></fieldset>'+
+   '</div><div class="prod-tot" id="prod-tot" aria-live="polite"></div></div>';
+}
+function prodBind(){
+  var box=$('#prodbox');if(!box)return;
+  $('#f-prodon').addEventListener('change',function(){box.hidden=!this.checked;prodCalc()});
+  box.addEventListener('input',prodCalc);box.addEventListener('change',function(e){
+    var mf=e.target.id.match(/^f-fe-t-(\d+)$/);if(mf){var cs=e.target.value==='gasto'?FCG:FCI;$('#f-fe-c-'+mf[1]).innerHTML=cs.map(function(o){return '<option>'+esc(o)+'</option>'}).join('')}
+    var m=e.target.id.match(/^f-ot-t-(\d+)$/);if(m){var i=m[1],t=e.target.value,w=$('#w-ot-v-'+i);w.innerHTML=otroInput(i,t,'');$('#l-ot-v-'+i).textContent='3. '+(t==='texto'?'Texto':t==='fecha'?'Fecha':'Cantidad');$('#w-ot-p-'+i).hidden=t!=='ingreso'}
+    prodCalc()});
+  ['f-value','f-cur'].forEach(function(x){var el=$('#'+x);if(el)el.addEventListener('input',prodCalc)});
+  prodCalc();
+}
+function otAdd(){var l=$('#ot-list');if(!l)return;var i=l.querySelectorAll('.ot-r').length;l.insertAdjacentHTML('beforeend',otroRow(i));var n=$('#f-ot-t-'+i);if(n)n.focus();prodCalc()}
+function otDel(i){var r=document.querySelector('.ot-r[data-i="'+i+'"]');if(!r)return;
+  // se vuelve a armar la lista para que los números queden seguidos
+  var all=otRead(true).filter(function(x,k){return k!==Number(i)}),l=$('#ot-list');l.innerHTML=all.map(function(x,k){return otroRow(k,x)}).join('');prodCalc()}
+function otRead(raw){var out=[];document.querySelectorAll('#ot-list .ot-r').forEach(function(r){var i=r.getAttribute('data-i'),t=$('#f-ot-t-'+i).value,v=$('#f-ot-v-'+i).value.trim();
+  out.push({tipo:t,nombre:$('#f-ot-n-'+i).value.trim(),valor:raw||t==='texto'||t==='fecha'?v:(v===''?'':parseFloat(v)),p:$('#f-ot-p-'+i).value,_i:i})});return out}
+function prodCalc(){
+  var pv=$('#pv-res'),tt=$('#prod-tot');if(!pv)return;
+  var val=parseFloat($('#f-value').value),cp=parseFloat($('#f-compra').value),an=parseInt($('#f-anio').value,10),cur=$('#f-cur')?$('#f-cur').value:'PYG';
+  if(val>0&&cp>0&&an>=1900&&an<=TODAY.getFullYear()){var y=Math.max(1,TODAY.getFullYear()+TODAY.getMonth()/12-an),g=Math.pow(val/cp,1/y)-1;
+    pv.innerHTML='Plusvalía: <b>'+pctx(g)+' por año</b> (en total '+pctx(val/cp-1)+' desde '+an+').'}
+  else pv.textContent=cp>0||an?'Complete el valor total del bien, el valor de compra y el año para ver la plusvalía.':'';
+  var m=0;[['pr'],['pi'],['pd']].forEach(function(k){var x=parseFloat($('#f-'+k[0]+'m').value);if(x>0)m+=perMes(x,$('#f-'+k[0]+'p').value)});
+  otRead().forEach(function(o){if(o.tipo==='ingreso'&&o.valor>0)m+=perMes(o.valor,o.p)});
+  var ft=feTotals();
+  tt.innerHTML=(m>0?'Lo que produce este bien: <b>'+money(m,cur)+' por mes</b>'+(val>0?' (rinde '+pctx(m*12/val)+' por año sobre su valor).':'.'):'')+
+   (ft.e||ft.s?(m>0?'<br>':'')+'Flujo de efectivo: entra <b>'+full(ft.e)+'</b>, sale <b>'+full(ft.s)+'</b>, le queda <b class="'+(ft.e-ft.s<0?'dn':'')+'">'+full(ft.e-ft.s)+'</b> por mes.':'');
+}
+// Lee y valida los cuadros. Devuelve {prod,renta,compra,anio}. bad(k,m) marca el error.
+function prodRead(bad){
+  if(!$('#f-prodon').checked)return {prod:null,renta:null,compra:null,anio:null};
+  var pr={renta:null,int:null,div:null,otros:[]};
+  function mp(k,lab){var v=$('#f-'+k+'m').value.trim();if(v==='')return null;var x=parseFloat(v);if(!(x>=0)){bad(k+'m','Escriba un monto válido o deje vacío.');return null}return x>0?{m:x,p:$('#f-'+k+'p').value}:null}
+  pr.renta=mp('pr');pr.int=mp('pi');pr.div=mp('pd');
+  var ts=$('#f-pit').value.trim();if(ts!==''){var t=parseFloat(ts);if(!(t>=0&&t<=100))bad('pit','Escriba una tasa entre 0 y 100.');else if(pr.int)pr.int.tasa=t;else if(t>0)bad('pit','Escriba también el monto de los intereses.')}
+  otRead().forEach(function(o){
+    var vacio=o.nombre===''&&(o.valor===''||o.valor==null||(typeof o.valor==='number'&&isNaN(o.valor)));if(vacio)return;
+    if(!o.nombre)bad('ot-n-'+o._i,'Escriba el nombre del dato.');
+    var okv=o.tipo==='texto'?o.valor!=='':o.tipo==='fecha'?/^\d{4}-\d{2}-\d{2}$/.test(o.valor):typeof o.valor==='number'&&!isNaN(o.valor)&&(o.tipo==='num'||o.valor>=0)&&(o.tipo!=='pct'||o.valor<=1000);
+    if(!okv)bad('ot-v-'+o._i,o.tipo==='fecha'?'Elija una fecha.':o.tipo==='texto'?'Escriba el texto.':'Escriba una cantidad válida.');
+    var r={tipo:o.tipo,nombre:o.nombre,valor:o.valor};if(o.tipo==='ingreso')r.p=o.p;pr.otros.push(r);
+  });
+  var cp=$('#f-compra').value.trim(),an=$('#f-anio').value.trim(),compra=cp===''?null:parseFloat(cp),anio=an===''?null:parseInt(an,10);
+  if(compra!==null&&!(compra>0))bad('compra','Ingrese un valor mayor que cero o deje vacío.');
+  if(anio!==null&&!(anio>=1900&&anio<=TODAY.getFullYear()))bad('anio','Ingrese un año entre 1900 y '+TODAY.getFullYear()+'.');
+  var any=pr.renta||pr.int||pr.div||pr.otros.length,mes=prodMesBien(pr);
+  return {prod:any?pr:null,renta:mes>0?Math.round(mes*100)/100:null,compra:compra,anio:anio};
+}
+
+/* Cuadro «Flujo de efectivo» del bien: entradas y salidas de dinero por mes. Cada fila es un movimiento de caja
+   vinculado al bien (flows con aid), así aparece también en El diagnóstico → Flujo de caja y en el Flujo de activos. */
+function feRow(i,x,cur){
+  x=x||{type:'ingreso',name:'',cat:'',amount:'',cur:cur};var c=x.cur||cur,cats=x.type==='gasto'?FCG:FCI;
+  return '<div class="fe-r" data-i="'+i+'"'+(x.id?' data-fid="'+esc(x.id)+'"':'')+' data-cur="'+esc(c)+'"><div class="ot-n">Movimiento '+(i+1)+'</div><div class="frm">'+
+   '<div class="field"><label for="f-fe-t-'+i+'">1. ¿Entra o sale dinero?</label><select class="inp" id="f-fe-t-'+i+'"><option value="ingreso"'+(x.type!=='gasto'?' selected':'')+'>Entra dinero</option><option value="gasto"'+(x.type==='gasto'?' selected':'')+'>Sale dinero</option></select></div>'+
+   '<div class="field"><label for="f-fe-n-'+i+'">2. Concepto</label><input class="inp" id="f-fe-n-'+i+'" type="text" maxlength="100" placeholder="Ej.: Alquiler, Impuesto inmobiliario, Mantenimiento" value="'+esc(x.name||'')+'"><div class="err" id="e-fe-n-'+i+'"></div></div>'+
+   '<div class="field"><label for="f-fe-c-'+i+'">Categoría</label><select class="inp" id="f-fe-c-'+i+'">'+cats.map(function(o){return '<option'+(o===x.cat?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select></div>'+
+   '<div class="field"><label for="f-fe-v-'+i+'">3. Monto por mes ('+esc(sym(c))+')</label><input class="inp" id="f-fe-v-'+i+'" type="number" min="0" step="any" inputmode="decimal" value="'+(x.amount==null?'':x.amount)+'"><div class="err" id="e-fe-v-'+i+'"></div></div>'+
+   '</div><button type="button" class="btn btn-sm ot-del" data-act="fedel" data-v="'+i+'">'+ic('trash')+' Quitar este movimiento</button></div>';
+}
+function feHtml(d){
+  var cur=d.cur||P().moneda||'PYG',L=d.id?flows().filter(function(f){return f.aid===d.id}):[];
+  return '<fieldset class="prod-c prod-ot prod-fe"><legend>Flujo de efectivo</legend><small>El dinero que entra y sale por este bien cada mes (alquiler, expensas, impuestos, mantenimiento…). Se guarda también en El diagnóstico → Flujo de caja. Si anota aquí el alquiler, no hace falta repetirlo en «Renta».</small>'+
+   '<div id="fe-list">'+L.map(function(f,i){return feRow(i,f,cur)}).join('')+'</div><button type="button" class="btn btn-sm" data-act="feadd">'+ic('plus')+' Agregar entrada o salida de dinero</button></fieldset>';
+}
+function feCur(){return $('#f-cur')?$('#f-cur').value:(P().moneda||'PYG')}
+function feReadRaw(){var out=[];document.querySelectorAll('#fe-list .fe-r').forEach(function(r){var i=r.getAttribute('data-i');
+  out.push({_i:i,id:r.getAttribute('data-fid')||null,type:$('#f-fe-t-'+i).value,name:$('#f-fe-n-'+i).value.trim(),cat:$('#f-fe-c-'+i).value,amount:$('#f-fe-v-'+i).value.trim(),cur:r.getAttribute('data-cur')})});return out}
+function feAdd(){var l=$('#fe-list');if(!l)return;var i=l.querySelectorAll('.fe-r').length;l.insertAdjacentHTML('beforeend',feRow(i,null,feCur()));var n=$('#f-fe-t-'+i);if(n)n.focus();prodCalc()}
+function feDel(i){var all=feReadRaw().filter(function(x){return x._i!==String(i)}),l=$('#fe-list');
+  l.innerHTML=all.map(function(x,k){return feRow(k,{id:x.id,type:x.type,name:x.name,cat:x.cat,amount:x.amount,cur:x.cur},feCur())}).join('');prodCalc()}
+function feTotals(){var e=0,s2=0;feReadRaw().forEach(function(x){var v=parseFloat(x.amount);if(v>0){v=cv(v,x.cur);if(x.type==='gasto')s2+=v;else e+=v}});return {e:e,s:s2}}
+function feRead(bad){var out=[];feReadRaw().forEach(function(x){
+  var vacio=!x.name&&x.amount==='';if(vacio)return;
+  if(!x.name)bad('fe-n-'+x._i,'Escriba el concepto.');
+  var v=parseFloat(x.amount);if(!(v>0))bad('fe-v-'+x._i,'Escriba un monto mayor que cero.');
+  out.push({id:x.id,type:x.type,name:x.name,cat:x.cat,amount:v,cur:x.cur})});return out}
+// Aplica las filas al flujo de caja: actualiza las que ya existían, agrega las nuevas y quita las que se sacaron.
+function feApply(aid,rows,antes){
+  var keep={};rows.forEach(function(r){
+    if(r.id){var f=flows().find(function(x){return x.id===r.id});if(f){f.type=r.type;f.name=r.name;f.cat=r.cat;f.amount=r.amount;f.cur=r.cur;keep[r.id]=1;return}}
+    var nf2={id:'f'+Date.now()+Math.floor(Math.random()*1000),name:r.name,type:r.type,cat:r.cat,amount:r.amount,cur:r.cur,proof:'Estimado',aid:aid};flows().push(nf2);keep[nf2.id]=1});
+  (antes||[]).forEach(function(id){if(!keep[id]){var ix=flows().findIndex(function(x){return x.id===id});if(ix>-1)flows().splice(ix,1)}});
+}
+
 /* ---------- Regalías ----------
    Ingresos que se cobran por permitir que otro use algo suyo: una marca, una franquicia, una licencia,
    derechos de autor, una patente o la explotación de un recurso de su tierra. Suman al flujo de efectivo. */
@@ -2827,7 +3085,7 @@ function vSecciones(){
   var IM=P().assets.filter(function(a){return a.cat==='inmueble'}),it2=0;IM.forEach(function(a){it2+=aval(a)});
   var ir=psCut('p',IM.slice().sort(function(a,b){return aval(b)-aval(a)}),lim).map(function(a){var T=a.tit||{},g=plusv(a),rn=rentab(a);
     return psRow({name:a.name,sub:'Titular: '+esc(a.owner)+(a.pct<100?' ('+nf(a.pct,0)+' %)':'')+(T.finca?' · Finca N° '+esc(T.finca):'')+(T.distrito?' · '+esc(T.distrito):'')+(T.sup?' · '+esc(T.sup):''),
-      tags:(g!=null?pillh('good','Plusvalía '+pctx(g)+' por año'):'')+(rn!=null?pillh('good','Renta '+pctx(rn)+' por año'):''),val:full(aval(a)),acts:actBtns('a',a.id,a.name)})}).join('');
+      tags:(g!=null?pillh('good','Plusvalía '+pctx(g)+' por año'):'')+(rn!=null?pillh('good','Rinde '+pctx(rn)+' por año'):''),val:full(aval(a)),val2:a.renta>0?'deja '+money(a.renta,a.cur)+' por mes':'',acts:actBtns('a',a.id,a.name)})}).join('');
   h+=psCard('p',ic('activos'),'Propiedades',IM.length?'<b>'+full(it2)+'</b> · '+pl(IM.length,'propiedad','propiedades'):'',addB('psnew','a','Agregar propiedad',' data-v="inmueble"'),
     IM.length?'<ul class="ps-list">'+ir+'</ul>':psEmpty('Todavía no anotó propiedades: casas, departamentos, terrenos, campos o locales.',''),psMore('p',IM.length,lim));
   // 3. Acciones y participaciones
@@ -2894,7 +3152,7 @@ function farTable(d,lim){
   if(!rows.length)return '<div class="empty-st">Todavía no cargó ningún bien. <button class="btn btn-pri btn-sm" data-act="new" data-k="a">'+ic('plus')+' Agregar mi primer bien</button></div>';
   var b=rows.map(function(r){
     return '<tr><td style="min-width:220px"><b>'+esc(r.a.name)+'</b><span class="t2">'+esc(CATA[r.a.cat]?CATA[r.a.cat].n:'')+'</span><div class="tools" style="gap:6px;margin-top:8px"><button class="btn btn-sm" data-act="newflowa" data-id="'+esc(r.a.id)+'" title="Agregar un ingreso o gasto de este bien">'+ic('plus')+' Dinero</button><button class="btn btn-sm" data-act="newriska" data-id="'+esc(r.a.id)+'" title="Agregar un riesgo de este bien">'+ic('plus')+' Riesgo</button><button class="btn btn-sm" data-act="edit" data-k="a" data-id="'+esc(r.a.id)+'" aria-label="Editar '+esc(r.a.name)+'">'+ic('edit')+' Editar</button></div></td><td class="r num">'+full(aval(r.a))+'</td>'+
-     '<td class="r num">'+(r.ing?full(r.ing):'—')+(r.fromR?'<span class="t2">Renta cargada en el bien</span>':'')+'</td><td class="r num">'+(r.gas?'− '+full(r.gas):'—')+'</td>'+
+     '<td class="r num">'+(r.ing?full(r.ing):'—')+(r.fromR?'<span class="t2">Lo que produce, cargado en el bien</span>':'')+'</td><td class="r num">'+(r.gas?'− '+full(r.gas):'—')+'</td>'+
      '<td class="r num"><b class="'+(r.net<0?'dn':r.net>0?'up':'')+'">'+full(r.net)+'</b></td><td class="r num">'+(r.ren==null||!r.net?'—':pctx(r.ren))+'</td>'+
      '<td>'+(r.rk.length?pillh(r.w,r.rk.length+' · '+SEVL[r.w]):pillh('good','Sin riesgos'))+'</td>'+
      '</tr>'}).join('');
@@ -2938,7 +3196,7 @@ function vFAR(){
   h+=toolbar('<button class="btn" data-act="new" data-k="r">'+ic('plus')+' Nuevo riesgo</button>'+addBtn('f','Nuevo ingreso o gasto'));
   h+=farTiles(d);
   h+='<div class="card"><h2>¿Qué significa?</h2>'+farRead(d)+'</div>';
-  h+='<div class="card"><h2>Flujo de cada activo</h2>'+farTable(d)+'<div class="sub" style="font-size:12px;color:var(--muted);margin-top:8px">«Entra por mes» suma los ingresos anotados para ese bien; si no hay ninguno, usa la renta cargada en el bien. «Rinde por año» es lo que le queda en un año dividido por el valor del bien.</div></div>';
+  h+='<div class="card"><h2>Flujo de cada activo</h2>'+farTable(d)+'<div class="sub" style="font-size:12px;color:var(--muted);margin-top:8px">«Entra por mes» suma los ingresos anotados para ese bien; si no hay ninguno, usa lo que produce cargado en el bien (renta, intereses, dividendos y otros ingresos). «Rinde por año» es lo que le queda en un año dividido por el valor del bien.</div></div>';
   h+='<div class="card"><h2>Riesgos del patrimonio</h2>'+farRisks(d)+'<div class="tools" style="margin-top:10px"><button class="btn btn-sm" data-act="nav" data-v="riesgos">Ver el mapa de riesgos</button></div></div>';
   return h;
 }
@@ -3081,6 +3339,13 @@ document.addEventListener('click',function(e){
   if(a==='tourdemo'){enterDemo();tourGo(1);return}
   if(a==='tourexit'){tourEnd();exitDemo();return}
   if(a==='facil'){S.facil=S.facil===false;applyFacil();savePrefs();toast(S.facil?'Letra grande y explicaciones simples activadas':'Vista compacta activada');renderView();return}
+  if(a==='feadd'){feAdd();return}
+  if(a==='fedel'){feDel(v);return}
+  if(a==='otadd'){otAdd();return}
+  if(a==='otdel'){otDel(v);return}
+  if(a==='tchist'){openTcHist(v);return}
+  if(a==='tcvolver'){openCurSet();return}
+  if(a==='nav'&&v==='tipocambio'){e.preventDefault();var nd2=$('#ndrop');if(nd2)nd2.hidden=true;openCurSet();return}
   if(a==='psnew'){openForm('a',null,{cat:v});return}
   if(a==='psacc'){openSeg(null,{tipo:'acc'});return}
   if(a==='psmore'){S.psx=S.psx||{};S.psx[v]=!S.psx[v];renderView();return}
@@ -3216,6 +3481,10 @@ function demoDB(){
   a[1].compra=380000000;a[1].anio=2017;a[1].tit=tit('3.876','27-0112-15','Luque','1.200 m²','Matrícula L02/0981','','2017-08-02','Escritura N° 88');
   a[2].compra=140000;a[2].anio=2019;a[2].renta=900;a[2].tit=tit('9.102','','Encarnación','85 m²','Matrícula E07/2210','','2019-03-15','Escritura N° 312');
   a[3].compra=330000000;a[3].anio=2023;
+  a[2].prod={renta:{m:900,p:'mensual'},int:null,div:null,otros:[{tipo:'texto',nombre:'Inquilino',valor:'Familia Duarte, contrato hasta 2027'}]};
+  a[6].prod={renta:null,int:{m:7500000,p:'mensual',tasa:10},div:null,otros:[{tipo:'fecha',nombre:'Vencimiento del certificado',valor:d(150)}]};a[6].renta=7500000;
+  a[8].prod={renta:null,int:null,div:{m:216000000,p:'anual'},otros:[{tipo:'pct',nombre:'Participación en las utilidades',valor:45}]};a[8].renta=18000000;a[8].compra=1500000000;a[8].anio=2009;
+  a[1].prod={renta:null,int:null,div:null,otros:[{tipo:'num',nombre:'Metros cuadrados',valor:1200},{tipo:'ingreso',nombre:'Pastoreo de ganado del vecino',valor:1800000,p:'trimestral'}]};a[1].renta=600000;
   a.push(A('a11','Bitcoin','cripto','USD',58500,'Carlos Benítez',100,'Paraguay'),A('a12','Ethereum','cripto','USD',9600,'Carlos Benítez',100,'Paraguay'),A('a13','Dólares digitales (USDT)','cripto','USD',12000,'María Ortega',100,'Paraguay'));
   a[10].cri={sym:'BTC',qty:0.65,precio:90000,cust:CUSTO[1],donde:'Billetera Ledger',acceso:'Ana Benítez tiene las instrucciones en un sobre cerrado en la escribanía'};
   a[11].cri={sym:'ETH',qty:3.2,precio:3000,cust:CUSTO[0],donde:'Exchange Ejemplo',acceso:''};
@@ -3333,7 +3602,7 @@ var TOUR=[
   how:['«Entra por mes» es lo que el bien produce, por ejemplo un alquiler.','«Sale por mes» es lo que cuesta, por ejemplo mantenimiento o impuestos.','Debajo del nombre de cada bien hay botones: «Dinero» para anotar un ingreso o gasto de ese bien, y «Riesgo» para anotar algo malo que podría pasarle.']},
  {v:'activos',sel:'.view [data-act=new][data-k=a]',t:'1. El diagnóstico: anotar sus bienes',
   x:'En el diagnóstico se anota todo lo que hay hoy: bienes, deudas, el dinero que entra y sale, y los riesgos. Cada cosa tiene su pestaña.',
-  how:['Toque «Nuevo» para agregar un bien.','Se abre una ventana con casilleros. Escriba el nombre (por ejemplo «Casa de San Lorenzo»), el valor y la moneda.','Los casilleros con asterisco (*) son obligatorios. Si falta algo, la app se lo dice en rojo.','Al final toque «Guardar». No hace falta nada más: todo se guarda solo en el servidor.']},
+  how:['Toque «Nuevo» para agregar un bien.','Se abre una ventana con casilleros. Escriba el nombre (por ejemplo «Casa de San Lorenzo»), el valor y la moneda.','Los casilleros con asterisco (*) son obligatorios. Si falta algo, la app se lo dice en rojo.','Si quiere, marque «Agregar lo que produce este bien»: aparecen cuadros para renta, intereses, dividendos, plusvalía, el flujo de efectivo (lo que entra y sale por ese bien cada mes) y otros datos. Es opcional: complete solo lo que corresponda.','Al final toque «Guardar». No hace falta nada más: todo se guarda solo en el servidor.']},
  {v:'objetivos',sel:'.view .chips',t:'2. La estrategia',
   x:'Aquí decide qué quiere lograr con su patrimonio y en cuánto tiempo.',
   how:['Elija el objetivo principal: por ejemplo proteger los bienes o preparar la herencia.','Ponga metas con fecha.','Decida qué bienes conservar y cuáles vender.','Para cambiar de tema dentro de la etapa, toque las pestañas (los botones redondeados de arriba).']},
@@ -3357,7 +3626,10 @@ var TOUR=[
   how:['El número sobre la campana dice cuántos avisos hay.','Tóquela para ver la lista y toque un aviso para ir a ese lugar.']},
  {v:'dashboard',sel:'#cursel',t:'La moneda',
   x:'Puede ver todos los montos en guaraníes o en otra moneda. Sus datos no cambian: solo cambia cómo se muestran.',
-  how:['Toque la lista de monedas y elija, por ejemplo, «USD» para ver todo en dólares.']},
+  how:['Toque la lista de monedas y elija, por ejemplo, «USD» para ver todo en dólares.','Cada dato guarda su propia moneda: un bien en dólares sigue en dólares.']},
+ {v:'dashboard',sel:'#tcbtn',t:'El tipo de cambio',
+  x:'El botón «Tipo de cambio» abre la tabla que dice cuántos guaraníes vale 1 dólar, 1 euro, etc. Es la misma para todo su equipo, así todos ven los mismos totales.',
+  how:['Para cada moneda escriba cuánto vale en guaraníes, la fecha de la cotización y de dónde la sacó (BCP, banco, casa de cambios…).','Al cambiar un valor, la fecha se pone sola en el día de hoy.','Cada moneda dice si está «Al día», «Desactualizado» o si es un «Valor de ejemplo».','«Ver historial» muestra todos los valores anteriores y quién los cargó.','La campana le avisa cuando un tipo de cambio quedó viejo. Solo el Administrador y el Analista pueden cambiarlo.']},
  {v:'informes',sel:'.view .chips',t:'Informes para imprimir',
   x:'Aquí prepara informes listos para imprimir o para guardar, por ejemplo para una reunión con el banco o con su contador.',
   how:['Elija el informe en las pestañas de arriba.','Use los botones para imprimir, guardar en PDF o descargar en Excel.']},
