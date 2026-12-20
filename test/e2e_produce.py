@@ -52,8 +52,8 @@ try:
     pg.locator('.view [data-act=new][data-k=a]').first.click(); pg.wait_for_timeout(300)
     pg.fill('#f-name', 'Edificio en Asunción'); pg.select_option('#f-cat', 'inmueble'); pg.fill('#f-value', '2000000000'); pg.fill('#f-owner', 'Pedro')
     pg.check('#f-prodon'); pg.wait_for_timeout(150)
-    legends = pg.locator('#prodbox legend').all_inner_texts()
-    check(legends == ['Renta', 'Intereses', 'Dividendos', 'Plusvalía', 'Flujo de efectivo', 'Otros'], 'aparecen los cuadros por separado: %s' % legends)
+    legends = pg.locator('#prodbox fieldset:not([hidden]) legend').all_inner_texts()
+    check(legends == ['Renta', 'Intereses', 'Dividendos', 'Plusvalía', 'Desvalorización', 'Rentabilidad', 'Déficit', 'Flujo de efectivo', 'Otros'], 'aparecen los cuadros por separado: %s' % legends)
     if SHOTS: pg.locator('#prodbox').screenshot(path=os.path.join(SHOTS, 'prod-vacio.png'))
     pg.fill('#f-prm', '12000000')                                            # renta mensual
     pg.fill('#f-pim', '3000000'); pg.select_option('#f-pip', 'trimestral'); pg.fill('#f-pit', '8')   # intereses trimestrales al 8 %

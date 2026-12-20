@@ -25,7 +25,21 @@ Abajo se ve el resumen: **lo que produce por mes** (y cuánto rinde por año sob
 
 _Orden de los cuadros (cambiado el 18/12/2026): 1 Renta, 2 Intereses, 3 Dividendos, 4 Plusvalía, 5 Flujo de efectivo, 6 Otros._
 
+## Desvalorización, déficit y cotización (pedido de Silvio Meza, 18/12/2026)
+Orden actual: Renta · Intereses · Dividendos · Plusvalía · **Desvalorización** · **Rentabilidad** · **Déficit** · **Cotización en alza o en baja** · Flujo de efectivo · Otros.
+Para dejar Desvalorización debajo de Plusvalía y Déficit debajo de Rentabilidad, Flujo de efectivo y Otros pasaron al final (siguen en ese orden).
+- **Desvalorización** (calculada): si el valor actual es menor que el de compra (cuadro Plusvalía), muestra la pérdida por año y en total. Motivo opcional (`a.desvm`).
+  El cuadro Plusvalía avisa «bajó» en ese caso.
+- **Rentabilidad** (calculada): lo que produce por año ÷ valor del bien, y el rendimiento total sumando plusvalía o desvalorización.
+- **Déficit** (calculado, `bienDef(a)`): lo que produce + entradas del Flujo de efectivo − salidas. Si da negativo: «Tiene déficit: le cuesta X por mes».
+  Sin salidas cargadas pide anotarlas en Flujo de efectivo.
+- **Cotización en alza o en baja** (solo inversiones, empresas y criptomonedas): precio anterior y actual de una unidad, con fechas opcionales
+  (`a.cot={ant,fant,act,fact}`). El botón «Anotar un precio nuevo» pasa el actual a anterior. La fecha anterior no puede ser posterior a la actual.
+- Dónde se ve además: resumen bajo el nombre en la lista de activos; píldoras en Propiedades (desvalorización, déficit), Acciones y Criptomonedas del Panel;
+  y una sección nueva del Panel, **«Cotización en alza y en baja»**, con dos listas. Los datos de ejemplo traen casos de todo.
+
 ## Pruebas
+`python3 test/e2e_desv_cotiz.py` 25/25: orden de los cuadros, cálculos de desvalorización, rentabilidad y déficit, cotización en alza y en baja, «Anotar un precio nuevo», validación de fechas, guardado, Panel, datos de ejemplo y celular sin desbordes.
 `python3 test/e2e_produce.py` 30/30: es opcional, los 6 cuadros, «Otros» con tipo → nombre → cantidad, cambio de casillero según el tipo,
 flujo de efectivo (categorías de ingreso o gasto, totales, se guarda como movimientos vinculados y aparece en Flujo de caja),
 validaciones, edición y desmarcado, bienes anteriores y celular sin desbordes. Todas las demás pruebas siguen pasando.

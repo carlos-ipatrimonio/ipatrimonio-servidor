@@ -368,6 +368,7 @@ details.glos-d summary{cursor:pointer;font-weight:600;font-size:16px;padding:6px
 .ot-r .frm,.fe-r .frm{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ot-del{margin-top:6px}
 .prod-res{font-size:14px;color:var(--fg)}
+.prod-calc{background:var(--surface)}
 .prod-tot{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--gold-soft);font-size:15px}
 .prod-tot:empty{display:none}
 .prod-l{color:var(--fg)!important}
@@ -2645,7 +2646,7 @@ function openForm(kind,id,pre){
       if(!(o.value>0))bad('value','Ingrese un valor mayor que cero.');
       if(!(o.pct>=0&&o.pct<=100))bad('pct','Ingrese un porcentaje entre 0 y 100.');
       if(!o.owner)bad('owner','Indique quién es el titular.');
-      var pq=prodRead(bad);o.prod=pq.prod;o.renta=pq.renta;o.compra=pq.compra;o.anio=pq.anio;
+      var pq=prodRead(bad);o.prod=pq.prod;o.renta=pq.renta;o.compra=pq.compra;o.anio=pq.anio;if(pq.cot)o.cot=pq.cot;if(pq.desvm)o.desvm=pq.desvm;
       var feOn=$('#f-prodon').checked,feRows=feOn?feRead(bad):null,feAntes=it?flows().filter(function(f){return f.aid===it.id}).map(function(f){return f.id}):[];
       if(!ok&&$('#prodbox')&&$('#prodbox').querySelector('.err:not(:empty)')){var fe=$('#prodbox').querySelector('.err:not(:empty)');try{fe.scrollIntoView({block:'center'})}catch(x){}}
       var rucv=g('run').replace(/\./g,'').replace(/\s/g,'');if(o.cat==='inmueble'&&rucv&&!/^\d{3,9}-\d$/.test(rucv))bad('run','Escriba el RUC con su dígito verificador, por ejemplo 80009735-1.');
@@ -2883,6 +2884,17 @@ function prodOf(a){
 }
 function prodMesBien(pr){if(!pr)return 0;var t=perMes(pr.renta&&pr.renta.m,pr.renta&&pr.renta.p)+perMes(pr.int&&pr.int.m,pr.int&&pr.int.p)+perMes(pr.div&&pr.div.m,pr.div&&pr.div.p);
   (pr.otros||[]).forEach(function(x){if(x.tipo==='ingreso')t+=perMes(x.valor,x.p)});return t}
+/* Desvalorización, déficit y cotización de un bien.
+   desv(a): pérdida de valor por año (positiva) cuando vale menos que lo que costó.
+   bienDef(a): lo que produce + entradas del flujo de efectivo − salidas, por mes (en la moneda de vista); null si no hay salidas.
+   cotVar(a): variación del precio de mercado entre el precio anterior y el actual (a.cot={ant,fant,act,fact}). */
+var COTC={inversion:1,cripto:1,empresa:1};
+function desv(a){var g=plusv(a);return g!=null&&g<0?-g:null}
+function bienDef(a){var e=0,s2=0;flows().forEach(function(f){if(f.aid!==a.id||!(f.amount>0))return;var v=cv(f.amount,f.cur);if(f.type==='gasto')s2+=v;else e+=v});
+  if(!s2)return null;var p=cv(prodMesBien(prodOf(a)),a.cur);return {e:e+p,s:s2,net:e+p-s2}}
+function cotVar(a){var c=a.cot;return c&&c.ant>0&&c.act>0?c.act/c.ant-1:null}
+function cotTxt(v){return v==null?'':v>0?'▲ Cotización en alza: +'+pctx(v).replace('−',''):v<0?'▼ Cotización en baja: '+pctx(v):'Cotización sin cambios'}
+function cotPill(a){var v=cotVar(a);return v==null?'':pillh(v>0?'good':v<0?'bad':'mute',cotTxt(v))}
 // Resumen en una línea para listas: «Renta Gs. 4.000.000 por mes · Plusvalía 4,4 % por año · Hectáreas: 120»
 function prodResumen(a){
   var pr=prodOf(a),L=[];
@@ -2892,7 +2904,9 @@ function prodResumen(a){
     if(pr.int&&pr.int.m>0)L.push('Intereses '+money(pr.int.m,a.cur)+' '+per(pr.int.p)+(pr.int.tasa?' ('+nf(pr.int.tasa,2).replace(/,00$/,'')+' % anual)':''));
     if(pr.div&&pr.div.m>0)L.push('Dividendos '+money(pr.div.m,a.cur)+' '+per(pr.div.p));
   }
-  var g=plusv(a);if(g!=null)L.push('Plusvalía '+pctx(g)+' por año');
+  var g=plusv(a);if(g!=null)L.push(g<0?'Desvalorización '+pctx(-g)+' por año':'Plusvalía '+pctx(g)+' por año');
+  var bd=bienDef(a);if(bd&&bd.net<0)L.push('Déficit '+full(-bd.net)+' por mes');
+  var cvv=cotVar(a);if(cvv!=null)L.push(cotTxt(cvv));
   if(pr)(pr.otros||[]).forEach(function(x){L.push(x.nombre+': '+otroTxt(x,a.cur))});
   return L.join(' · ');
 }
@@ -2916,10 +2930,10 @@ function otroRow(i,x){
     '</div><button type="button" class="btn btn-sm ot-del" data-act="otdel" data-v="'+i+'">'+ic('trash')+' Quitar este dato</button></div>';
 }
 function prodHtml(d){
-  var pr=prodOf(d)||{},on=!!(pr.renta||pr.int||pr.div||(pr.otros&&pr.otros.length)||d.compra||d.anio||(d.id&&flows().some(function(f){return f.aid===d.id})));
+  var pr=prodOf(d)||{},C=d.cot||{},on=!!(pr.renta||pr.int||pr.div||(pr.otros&&pr.otros.length)||d.compra||d.anio||d.cot||d.desvm||(d.id&&flows().some(function(f){return f.aid===d.id})));
   function mp(k,lab,m,p,extra){return '<div class="field"><label for="f-'+k+'m">'+lab+'</label><input class="inp" id="f-'+k+'m" type="number" min="0" step="any" inputmode="decimal" value="'+(m==null?'':m)+'"><div class="err" id="e-'+k+'m"></div></div>'+
     '<div class="field"><label for="f-'+k+'p">¿Cada cuánto?</label><select class="inp" id="f-'+k+'p">'+REGP.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===(p||'mensual')?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>'+(extra||'')}
-  return '<div class="full prod-tog"><label><input type="checkbox" id="f-prodon"'+(on?' checked':'')+'> <span><b>Agregar lo que produce este bien</b> <small>(opcional)</small><br><small>Renta, intereses, dividendos, plusvalía, flujo de efectivo y otros datos. Si lo desmarca, estos datos no se guardan (los movimientos de caja ya cargados no se borran).</small></span></label></div>'+
+  return '<div class="full prod-tog"><label><input type="checkbox" id="f-prodon"'+(on?' checked':'')+'> <span><b>Agregar lo que produce este bien</b> <small>(opcional)</small><br><small>Renta, intereses, dividendos, plusvalía, desvalorización, rentabilidad, déficit, cotización, flujo de efectivo y otros datos. Si lo desmarca, estos datos no se guardan (los movimientos de caja ya cargados no se borran).</small></span></label></div>'+
    '<div class="full prod" id="prodbox"'+(on?'':' hidden')+'><p class="mut prod-ayuda">Complete solo los cuadros que correspondan; los demás déjelos vacíos. Los montos van en la moneda del bien.</p><div class="prod-g">'+
    '<fieldset class="prod-c"><legend>Renta</legend><small>Lo que cobra por alquilarlo o arrendarlo.</small><div class="frm">'+mp('pr',"Monto que cobra",pr.renta&&pr.renta.m,pr.renta&&pr.renta.p)+'</div></fieldset>'+
    '<fieldset class="prod-c"><legend>Intereses</legend><small>Lo que le pagan por un depósito, un préstamo que dio o un bono.</small><div class="frm">'+mp('pi','Monto que cobra',pr.int&&pr.int.m,pr.int&&pr.int.p,
@@ -2929,6 +2943,18 @@ function prodHtml(d){
      '<div class="field"><label for="f-compra">Valor de compra</label><input class="inp" id="f-compra" type="number" min="0" step="any" inputmode="decimal" value="'+(d.compra==null?'':d.compra)+'"><div class="err" id="e-compra"></div></div>'+
      '<div class="field"><label for="f-anio">Año de compra</label><input class="inp" id="f-anio" type="number" min="1900" max="'+TODAY.getFullYear()+'" step="1" inputmode="numeric" value="'+(d.anio||'')+'"><div class="err" id="e-anio"></div></div>'+
      '<div class="full prod-res" id="pv-res" aria-live="polite"></div></div></fieldset>'+
+   '<fieldset class="prod-c prod-calc" id="pc-dv"><legend>Desvalorización</legend><small>Cuánto perdió de valor desde que lo compró (por uso, desgaste, antigüedad o el mercado). La app la calcula con el valor de compra y el año del cuadro «Plusvalía».</small><div class="frm">'+
+     '<div class="full prod-res" id="dv-res" aria-live="polite"></div>'+
+     '<div class="field"><label for="f-dvm">Motivo de la pérdida de valor · opcional</label><input class="inp" id="f-dvm" type="text" maxlength="120" placeholder="Ej.: desgaste por uso, modelo antiguo" value="'+esc(d.desvm||'')+'"></div></div></fieldset>'+
+   '<fieldset class="prod-c prod-calc" id="pc-rt"><legend>Rentabilidad</legend><small>Cuánto le deja el bien por año comparado con lo que vale. La app la calcula con Renta, Intereses, Dividendos y los ingresos de «Otros».</small><div class="prod-res" id="rt-res" aria-live="polite"></div></fieldset>'+
+   '<fieldset class="prod-c prod-calc" id="pc-df"><legend>Déficit</legend><small>Si el bien le cuesta más de lo que le deja. La app lo calcula: lo que produce más las entradas del «Flujo de efectivo», menos las salidas.</small><div class="prod-res" id="df-res" aria-live="polite"></div></fieldset>'+
+   '<fieldset class="prod-c" id="pc-cq"'+(COTC[d.cat]?'':' hidden')+'><legend>Cotización en alza o en baja</legend><small>Para acciones, fondos, criptomonedas y otros bienes con precio de mercado. Anote el precio de una unidad (acción, cuota o moneda) en la moneda del bien.</small><div class="frm">'+
+     '<div class="field"><label for="f-cqa">Precio anterior</label><input class="inp" id="f-cqa" type="number" min="0" step="any" inputmode="decimal" value="'+(C.ant==null?'':C.ant)+'"><div class="err" id="e-cqa"></div></div>'+
+     '<div class="field"><label for="f-cqfa">Fecha del precio anterior · opcional</label><input class="inp" id="f-cqfa" type="date" value="'+esc(C.fant||'')+'"><div class="err" id="e-cqfa"></div></div>'+
+     '<div class="field"><label for="f-cqb">Precio actual</label><input class="inp" id="f-cqb" type="number" min="0" step="any" inputmode="decimal" value="'+(C.act==null?'':C.act)+'"><div class="err" id="e-cqb"></div></div>'+
+     '<div class="field"><label for="f-cqfb">Fecha del precio actual · opcional</label><input class="inp" id="f-cqfb" type="date" value="'+esc(C.fact||'')+'"><div class="err" id="e-cqfb"></div></div>'+
+     '<div class="full"><button type="button" class="btn btn-sm" id="f-cqnew">Anotar un precio nuevo</button> <small class="mut" id="f-cqmsg">El precio actual pasa a ser el anterior y usted escribe el nuevo.</small></div>'+
+     '<div class="full prod-res" id="cq-res" aria-live="polite"></div></div></fieldset>'+
    feHtml(d)+
    '<fieldset class="prod-c prod-ot"><legend>Otros</legend><small>Cualquier otro dato: primero elija el tipo, después escriba el nombre y por último la cantidad.</small><div id="ot-list">'+(pr.otros||[]).map(function(x,i){return otroRow(i,x)}).join('')+'</div>'+
      '<button type="button" class="btn btn-sm" data-act="otadd">'+ic('plus')+' Agregar otro dato</button></fieldset>'+
@@ -2942,6 +2968,11 @@ function prodBind(){
     var m=e.target.id.match(/^f-ot-t-(\d+)$/);if(m){var i=m[1],t=e.target.value,w=$('#w-ot-v-'+i);w.innerHTML=otroInput(i,t,'');$('#l-ot-v-'+i).textContent='3. '+(t==='texto'?'Texto':t==='fecha'?'Fecha':'Cantidad');$('#w-ot-p-'+i).hidden=t!=='ingreso'}
     prodCalc()});
   ['f-value','f-cur'].forEach(function(x){var el=$('#'+x);if(el)el.addEventListener('input',prodCalc)});
+  var fc=$('#f-cat');if(fc)fc.addEventListener('change',function(){$('#pc-cq').hidden=!COTC[fc.value];prodCalc()});
+  $('#f-cqnew').addEventListener('click',function(){var b=$('#f-cqb').value.trim();
+    if(b===''){$('#f-cqmsg').textContent='Primero escriba el precio actual.';$('#f-cqb').focus();return}
+    $('#f-cqa').value=b;$('#f-cqfa').value=$('#f-cqfb').value;$('#f-cqb').value='';$('#f-cqfb').value=iso(TODAY);
+    $('#f-cqmsg').textContent='Listo. Escriba ahora el precio de hoy en «Precio actual».';$('#f-cqb').focus();prodCalc()});
   prodCalc();
 }
 function otAdd(){var l=$('#ot-list');if(!l)return;var i=l.querySelectorAll('.ot-r').length;l.insertAdjacentHTML('beforeend',otroRow(i));var n=$('#f-ot-t-'+i);if(n)n.focus();prodCalc()}
@@ -2954,17 +2985,31 @@ function prodCalc(){
   var pv=$('#pv-res'),tt=$('#prod-tot');if(!pv)return;
   var val=parseFloat($('#f-value').value),cp=parseFloat($('#f-compra').value),an=parseInt($('#f-anio').value,10),cur=$('#f-cur')?$('#f-cur').value:'PYG';
   if(val>0&&cp>0&&an>=1900&&an<=TODAY.getFullYear()){var y=Math.max(1,TODAY.getFullYear()+TODAY.getMonth()/12-an),g=Math.pow(val/cp,1/y)-1;
-    pv.innerHTML='Plusvalía: <b>'+pctx(g)+' por año</b> (en total '+pctx(val/cp-1)+' desde '+an+').'}
-  else pv.textContent=cp>0||an?'Complete el valor total del bien, el valor de compra y el año para ver la plusvalía.':'';
+    pv.innerHTML=g<0?'Este bien no subió de valor: <b>bajó</b>. Vea el cuadro «Desvalorización».':'Plusvalía: <b>'+pctx(g)+' por año</b> (en total '+pctx(val/cp-1)+' desde '+an+').'}
+  else{g=null;pv.textContent=cp>0||an?'Complete el valor total del bien, el valor de compra y el año para ver la plusvalía.':''}
+  var dv=$('#dv-res');
+  dv.innerHTML=g==null?'<span class="mut">Se calcula cuando complete el valor de compra y el año en «Plusvalía».</span>':
+    g<0?'Desvalorización: <b class="dn">'+pctx(-g)+' por año</b>. En total perdió '+pctx(1-val/cp)+' ('+money(cp-val,cur)+') desde '+an+'.':
+    'Sin desvalorización: el bien vale más o lo mismo que cuando lo compró.';
   var m=0;[['pr'],['pi'],['pd']].forEach(function(k){var x=parseFloat($('#f-'+k[0]+'m').value);if(x>0)m+=perMes(x,$('#f-'+k[0]+'p').value)});
   otRead().forEach(function(o){if(o.tipo==='ingreso'&&o.valor>0)m+=perMes(o.valor,o.p)});
-  var ft=feTotals();
+  var ft=feTotals(),rt=$('#rt-res'),df=$('#df-res');
+  rt.innerHTML=m>0&&val>0?'Rentabilidad: <b>'+pctx(m*12/val)+' por año</b> sobre su valor. Produce '+money(m,cur)+' por mes ('+money(m*12,cur)+' por año).'+
+     (g!=null?'<br>Rendimiento total, sumando la '+(g<0?'desvalorización':'plusvalía')+': <b class="'+(m*12/val+g<0?'dn':'')+'">'+pctx(m*12/val+g)+' por año</b>.':''):
+    '<span class="mut">Se calcula cuando complete Renta, Intereses, Dividendos u otro ingreso, y el valor total del bien.</span>';
+  var net=cv(m,cur)+ft.e-ft.s;
+  df.innerHTML=ft.s>0?(net<0?'<b class="dn">Tiene déficit: le cuesta '+full(-net)+' por mes</b> más de lo que le deja.':'Sin déficit: después de sus gastos le deja <b>'+full(net)+'</b> por mes.')+
+     '<br><small class="mut">Deja '+full(cv(m,cur)+ft.e)+' · cuesta '+full(ft.s)+' por mes.</small>':
+    '<span class="mut">Para saber si tiene déficit, anote las salidas de dinero de este bien (impuestos, mantenimiento, expensas…) en el cuadro «Flujo de efectivo».</span>';
+  var qa=parseFloat($('#f-cqa').value),qb=parseFloat($('#f-cqb').value),fa=$('#f-cqfa').value,fb=$('#f-cqfb').value,cq=$('#cq-res');
+  if(qa>0&&qb>0){var vq=qb/qa-1;cq.innerHTML='<b class="'+(vq>0?'up':vq<0?'dn':'')+'">'+cotTxt(vq)+'</b><br>De '+money(qa,cur)+(fa?' ('+fdate(fa)+')':'')+' a '+money(qb,cur)+(fb?' ('+fdate(fb)+')':'')+'.'}
+  else cq.innerHTML=qa>0||qb>0?'<span class="mut">Escriba los dos precios para saber si la cotización está en alza o en baja.</span>':'';
   tt.innerHTML=(m>0?'Lo que produce este bien: <b>'+money(m,cur)+' por mes</b>'+(val>0?' (rinde '+pctx(m*12/val)+' por año sobre su valor).':'.'):'')+
    (ft.e||ft.s?(m>0?'<br>':'')+'Flujo de efectivo: entra <b>'+full(ft.e)+'</b>, sale <b>'+full(ft.s)+'</b>, le queda <b class="'+(ft.e-ft.s<0?'dn':'')+'">'+full(ft.e-ft.s)+'</b> por mes.':'');
 }
 // Lee y valida los cuadros. Devuelve {prod,renta,compra,anio}. bad(k,m) marca el error.
 function prodRead(bad){
-  if(!$('#f-prodon').checked)return {prod:null,renta:null,compra:null,anio:null};
+  if(!$('#f-prodon').checked)return {prod:null,renta:null,compra:null,anio:null,cot:null,desvm:''};
   var pr={renta:null,int:null,div:null,otros:[]};
   function mp(k,lab){var v=$('#f-'+k+'m').value.trim();if(v==='')return null;var x=parseFloat(v);if(!(x>=0)){bad(k+'m','Escriba un monto válido o deje vacío.');return null}return x>0?{m:x,p:$('#f-'+k+'p').value}:null}
   pr.renta=mp('pr');pr.int=mp('pi');pr.div=mp('pd');
@@ -2979,8 +3024,18 @@ function prodRead(bad){
   var cp=$('#f-compra').value.trim(),an=$('#f-anio').value.trim(),compra=cp===''?null:parseFloat(cp),anio=an===''?null:parseInt(an,10);
   if(compra!==null&&!(compra>0))bad('compra','Ingrese un valor mayor que cero o deje vacío.');
   if(anio!==null&&!(anio>=1900&&anio<=TODAY.getFullYear()))bad('anio','Ingrese un año entre 1900 y '+TODAY.getFullYear()+'.');
+  var cot=null;
+  if(COTC[$('#f-cat').value]){
+    var qa=$('#f-cqa').value.trim(),qb=$('#f-cqb').value.trim(),fa=$('#f-cqfa').value,fb=$('#f-cqfb').value,na=qa===''?null:parseFloat(qa),nb=qb===''?null:parseFloat(qb);
+    if(na!==null&&!(na>0))bad('cqa','Escriba un precio mayor que cero o deje vacío.');
+    if(nb!==null&&!(nb>0))bad('cqb','Escriba un precio mayor que cero o deje vacío.');
+    if(fa&&!/^\d{4}-\d{2}-\d{2}$/.test(fa))bad('cqfa','Elija una fecha válida.');
+    if(fb&&!/^\d{4}-\d{2}-\d{2}$/.test(fb))bad('cqfb','Elija una fecha válida.');
+    if(fa&&fb&&fa>fb)bad('cqfa','La fecha del precio anterior debe ser antes que la del actual.');
+    if(na!==null||nb!==null)cot={ant:na,fant:fa||'',act:nb,fact:fb||''};
+  }
   var any=pr.renta||pr.int||pr.div||pr.otros.length,mes=prodMesBien(pr);
-  return {prod:any?pr:null,renta:mes>0?Math.round(mes*100)/100:null,compra:compra,anio:anio};
+  return {prod:any?pr:null,renta:mes>0?Math.round(mes*100)/100:null,compra:compra,anio:anio,cot:cot,desvm:$('#f-dvm').value.trim()};
 }
 
 /* Cuadro «Flujo de efectivo» del bien: entradas y salidas de dinero por mes. Cada fila es un movimiento de caja
@@ -3085,7 +3140,7 @@ function vSecciones(){
   var IM=P().assets.filter(function(a){return a.cat==='inmueble'}),it2=0;IM.forEach(function(a){it2+=aval(a)});
   var ir=psCut('p',IM.slice().sort(function(a,b){return aval(b)-aval(a)}),lim).map(function(a){var T=a.tit||{},g=plusv(a),rn=rentab(a);
     return psRow({name:a.name,sub:'Titular: '+esc(a.owner)+(a.pct<100?' ('+nf(a.pct,0)+' %)':'')+(T.finca?' · Finca N° '+esc(T.finca):'')+(T.distrito?' · '+esc(T.distrito):'')+(T.sup?' · '+esc(T.sup):''),
-      tags:(g!=null?pillh('good','Plusvalía '+pctx(g)+' por año'):'')+(rn!=null?pillh('good','Rinde '+pctx(rn)+' por año'):''),val:full(aval(a)),val2:a.renta>0?'deja '+money(a.renta,a.cur)+' por mes':'',acts:actBtns('a',a.id,a.name)})}).join('');
+      tags:(g!=null?(g<0?pillh('bad','Desvalorización '+pctx(-g)+' por año'):pillh('good','Plusvalía '+pctx(g)+' por año')):'')+(rn!=null?pillh('good','Rinde '+pctx(rn)+' por año'):'')+(function(){var bd=bienDef(a);return bd&&bd.net<0?pillh('bad','Déficit '+full(-bd.net)+' por mes'):''})(),val:full(aval(a)),val2:a.renta>0?'deja '+money(a.renta,a.cur)+' por mes':'',acts:actBtns('a',a.id,a.name)})}).join('');
   h+=psCard('p',ic('activos'),'Propiedades',IM.length?'<b>'+full(it2)+'</b> · '+pl(IM.length,'propiedad','propiedades'):'',addB('psnew','a','Agregar propiedad',' data-v="inmueble"'),
     IM.length?'<ul class="ps-list">'+ir+'</ul>':psEmpty('Todavía no anotó propiedades: casas, departamentos, terrenos, campos o locales.',''),psMore('p',IM.length,lim));
   // 3. Acciones y participaciones
@@ -3093,7 +3148,7 @@ function vSecciones(){
   var all=AC.map(function(x){return {t:'acc',x:x}}).concat(EM.map(function(a){return {t:'emp',x:a}}));
   var ar=psCut('a',all,lim).map(function(z){var x=z.x;
     return z.t==='acc'?psRow({name:x.name,tags:pillh('mute','Acciones'),sub:'Titular: '+esc(x.titular||'—')+(x.cant?' · '+nf(x.cant,0)+' acciones':'')+(x.benef?' · Si falta el titular: '+esc(x.benef):''),val:full(cv(x.capital,x.cur)),val2:'valor declarado',acts:actBtns('s',x.id,x.name)})
-      :psRow({name:x.name,tags:pillh('mute','Participación'),sub:'Titular: '+esc(x.owner)+' · '+nf(x.pct,x.pct%1?2:0)+' % de la empresa',val:full(aval(x)),val2:'cuenta en su patrimonio',acts:actBtns('a',x.id,x.name)})}).join('');
+      :psRow({name:x.name,tags:pillh('mute','Participación')+cotPill(x),sub:'Titular: '+esc(x.owner)+' · '+nf(x.pct,x.pct%1?2:0)+' % de la empresa',val:full(aval(x)),val2:'cuenta en su patrimonio',acts:actBtns('a',x.id,x.name)})}).join('');
   h+=psCard('a',ic('estructura'),'Acciones y participaciones',all.length?[EM.length?'<b>'+full(et)+'</b> en '+pl(EM.length,'empresa','empresas'):'',AC.length?'<b>'+full(AC.reduce(function(t,x){return t+cv(x.capital,x.cur)},0))+'</b> en '+pl(AC.length,'registro de acciones','registros de acciones'):''].filter(Boolean).join(' · '):'',addB('psacc','','Agregar acciones'),
     all.length?'<ul class="ps-list">'+ar+'</ul>':psEmpty('Todavía no anotó acciones ni participaciones en empresas.',''),psMore('a',all.length,lim)+
     (AC.length&&EM.length?'<div class="ps-foot">Las acciones se registran en La arquitectura legal → Seguridad jurídica. Las participaciones son bienes y cuentan en el patrimonio; el valor declarado de las acciones es informativo, para no contar dos veces lo mismo.</div>':''));
@@ -3115,13 +3170,20 @@ function vSecciones(){
   // 5. Criptomonedas
   var CR=P().assets.filter(function(a){return a.cat==='cripto'}),ct=0;CR.forEach(function(a){ct+=aval(a)});
   var cr=psCut('c',CR.slice().sort(function(a,b){return aval(b)-aval(a)}),lim).map(function(a){var c=a.cri||{};
-    return psRow({name:a.name,tags:(c.sym?pillh('mute',esc(c.sym)):'')+(c.acceso?'':pillh('warn','Falta plan de acceso')),
+    return psRow({name:a.name,tags:(c.sym?pillh('mute',esc(c.sym)):'')+cotPill(a)+(c.acceso?'':pillh('warn','Falta plan de acceso')),
       sub:(c.qty!=null?'Cantidad: '+(c.qty%1?nf(c.qty,8).replace(/0+$/,'').replace(/,$/,''):nf(c.qty,0))+' · ':'')+'Guardada en: '+esc(c.cust?c.cust.split(' (')[0]:'—')+(c.donde?' ('+esc(c.donde)+')':'')+' · Titular: '+esc(a.owner)+(c.acceso?'<br>Sabe cómo acceder: '+esc(c.acceso):''),
       val:full(aval(a)),acts:actBtns('a',a.id,a.name)})}).join('');
   h+=psCard('c',ic('coin'),'Criptomonedas',CR.length?'<b>'+full(ct)+'</b> · '+pl(CR.length,'moneda','monedas'):'',addB('psnew','a','Agregar criptomoneda',' data-v="cripto"'),
     CR.length?'<ul class="ps-list">'+cr+'</ul>':psEmpty('Todavía no anotó criptomonedas (Bitcoin, Ethereum, USDT u otras).',''),psMore('c',CR.length,lim)+
     '<div class="ps-foot"><b>Importante:</b> nunca escriba en la app contraseñas, claves privadas ni palabras de recuperación. Anote solo quién sabe cómo acceder si usted falta. El precio de las criptomonedas cambia mucho: actualice el valor seguido.</div>');
-  return '<div class="ps-wrap" id="ps-secc"><div class="ps-title"><h2>Su patrimonio, por secciones</h2><span>Regalías, propiedades, acciones, herederos y beneficiarios, y criptomonedas</span></div><div class="ps-grid">'+h+'</div></div>';
+  // 6. Cotizaciones en alza y en baja
+  var CQ=P().assets.filter(function(a){return cotVar(a)!=null}),UP=CQ.filter(function(a){return cotVar(a)>0}).sort(function(a,b){return cotVar(b)-cotVar(a)}),DN=CQ.filter(function(a){return cotVar(a)<0}).sort(function(a,b){return cotVar(a)-cotVar(b)});
+  function cqRow(a){var c=a.cot;return psRow({name:a.name,tags:cotPill(a),sub:esc(CATA[a.cat].n)+' · de '+money(c.ant,a.cur)+(c.fant?' ('+fdate(c.fant)+')':'')+' a '+money(c.act,a.cur)+(c.fact?' ('+fdate(c.fact)+')':''),val:full(aval(a)),acts:actBtns('a',a.id,a.name)})}
+  h+=psCard('q',ic('informes'),'Cotización en alza y en baja',CQ.length?'<b class="up">'+pl(UP.length,'en alza','en alza')+'</b> · <b class="dn">'+pl(DN.length,'en baja','en baja')+'</b>':'','',
+    CQ.length?(UP.length?'<div class="dh">▲ Cotización en alza</div><ul class="ps-list">'+psCut('qu',UP,lim).map(cqRow).join('')+'</ul>'+psMore('qu',UP.length,lim):'')+(DN.length?'<div class="dh">▼ Cotización en baja</div><ul class="ps-list">'+psCut('qd',DN,lim).map(cqRow).join('')+'</ul>'+psMore('qd',DN.length,lim):''):
+      psEmpty('Todavía no anotó cotizaciones. En acciones, fondos o criptomonedas, abra el bien con «Editar» y complete el cuadro «Cotización en alza o en baja».',''),
+    '<div class="ps-foot">Compara el precio anterior con el actual de cada bien. Actualice el precio seguido con «Anotar un precio nuevo».</div>');
+  return '<div class="ps-wrap" id="ps-secc"><div class="ps-title"><h2>Su patrimonio, por secciones</h2><span>Regalías, propiedades, acciones, herederos y beneficiarios, criptomonedas y cotizaciones</span></div><div class="ps-grid">'+h+'</div></div>';
 }
 
 /* ---------- Flujo de activos y riesgos (Panel de control y El plan financiero) ---------- */
@@ -3489,6 +3551,8 @@ function demoDB(){
   a[10].cri={sym:'BTC',qty:0.65,precio:90000,cust:CUSTO[1],donde:'Billetera Ledger',acceso:'Ana Benítez tiene las instrucciones en un sobre cerrado en la escribanía'};
   a[11].cri={sym:'ETH',qty:3.2,precio:3000,cust:CUSTO[0],donde:'Exchange Ejemplo',acceso:''};
   a[12].cri={sym:'USDT',qty:12000,precio:1,cust:CUSTO[0],donde:'Exchange Ejemplo',acceso:'María Ortega'};
+  a[7].cot={ant:104.2,fant:d(-90),act:110,fact:d(-2)};a[10].cot={ant:98000,fant:d(-30),act:90000,fact:d(-1)};a[11].cot={ant:2600,fant:d(-30),act:3000,fact:d(-1)};a[12].cot={ant:1,fant:d(-30),act:1,fact:d(-1)};
+  a[3].desvm='Desgaste por uso y kilometraje';
   p1.assets=a;
   p1.reg=[{id:'y1',name:'Uso de la marca «Sabor Guaraní» en la franquicia de Encarnación',tipo:REGT[0],pagador:'Franquicias del Sur S.A.',benef:'Benítez Holding S.A.',aid:'a9',modo:'pct',pct:4,amount:9500000,cur:'PYG',peri:'mensual',ini:'2022-03-01',ven:d(45),nota:'Renovación automática salvo aviso con 60 días'},
     {id:'y2',name:'Derechos de autor del libro «Cocina de la abuela Rosa»',tipo:REGT[1],pagador:'Editorial Ejemplo',benef:'María Ortega',aid:'',modo:'pct',pct:10,amount:6000000,cur:'PYG',peri:'semestral',ini:'2019-05-01',ven:'',nota:''},
@@ -3602,7 +3666,7 @@ var TOUR=[
   how:['«Entra por mes» es lo que el bien produce, por ejemplo un alquiler.','«Sale por mes» es lo que cuesta, por ejemplo mantenimiento o impuestos.','Debajo del nombre de cada bien hay botones: «Dinero» para anotar un ingreso o gasto de ese bien, y «Riesgo» para anotar algo malo que podría pasarle.']},
  {v:'activos',sel:'.view [data-act=new][data-k=a]',t:'1. El diagnóstico: anotar sus bienes',
   x:'En el diagnóstico se anota todo lo que hay hoy: bienes, deudas, el dinero que entra y sale, y los riesgos. Cada cosa tiene su pestaña.',
-  how:['Toque «Nuevo» para agregar un bien.','Se abre una ventana con casilleros. Escriba el nombre (por ejemplo «Casa de San Lorenzo»), el valor y la moneda.','Los casilleros con asterisco (*) son obligatorios. Si falta algo, la app se lo dice en rojo.','Si quiere, marque «Agregar lo que produce este bien»: aparecen cuadros para renta, intereses, dividendos, plusvalía, el flujo de efectivo (lo que entra y sale por ese bien cada mes) y otros datos. Es opcional: complete solo lo que corresponda.','Al final toque «Guardar». No hace falta nada más: todo se guarda solo en el servidor.']},
+  how:['Toque «Nuevo» para agregar un bien.','Se abre una ventana con casilleros. Escriba el nombre (por ejemplo «Casa de San Lorenzo»), el valor y la moneda.','Los casilleros con asterisco (*) son obligatorios. Si falta algo, la app se lo dice en rojo.','Si quiere, marque «Agregar lo que produce este bien»: aparecen cuadros para renta, intereses, dividendos, plusvalía, desvalorización (si perdió valor), rentabilidad, déficit (si le cuesta más de lo que le deja), cotización en alza o en baja (acciones, fondos y criptomonedas), el flujo de efectivo (lo que entra y sale por ese bien cada mes) y otros datos. Es opcional: complete solo lo que corresponda. La desvalorización, la rentabilidad y el déficit los calcula la app.','Al final toque «Guardar». No hace falta nada más: todo se guarda solo en el servidor.']},
  {v:'objetivos',sel:'.view .chips',t:'2. La estrategia',
   x:'Aquí decide qué quiere lograr con su patrimonio y en cuánto tiempo.',
   how:['Elija el objetivo principal: por ejemplo proteger los bienes o preparar la herencia.','Ponga metas con fecha.','Decida qué bienes conservar y cuáles vender.','Para cambiar de tema dentro de la etapa, toque las pestañas (los botones redondeados de arriba).']},
