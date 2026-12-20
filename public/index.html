@@ -356,14 +356,14 @@ details.glos-d summary{cursor:pointer;font-weight:600;font-size:16px;padding:6px
 .prod-tog input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--gold)}
 .prod-tog small{color:var(--muted);font-size:13px}
 .prod-ayuda{margin:2px 0 8px;font-size:14px}
-.prod-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.prod-g{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .prod-c{border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;margin:0;min-width:0;background:var(--surface-2)}
 .prod-c legend{font-weight:700;font-size:16px;padding:0 6px}
 .prod-c>small{display:block;color:var(--muted);margin-bottom:8px;font-size:13px}
 .prod-c .frm{gap:8px 10px}
 .prod-ot{grid-column:1/-1}
 .ot-r,.fe-r{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:var(--surface)}
-.prod-c:not(.prod-ot) .frm{grid-template-columns:minmax(0,1fr)}
+.prod-c:not(.prod-ot) .frm{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ot-n{font-weight:700;margin-bottom:4px}
 .ot-r .frm,.fe-r .frm{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ot-del{margin-top:6px}
@@ -2948,13 +2948,14 @@ function prodHtml(d){
      '<div class="field"><label for="f-dvm">Motivo de la pérdida de valor · opcional</label><input class="inp" id="f-dvm" type="text" maxlength="120" placeholder="Ej.: desgaste por uso, modelo antiguo" value="'+esc(d.desvm||'')+'"></div></div></fieldset>'+
    '<fieldset class="prod-c prod-calc" id="pc-rt"><legend>Rentabilidad</legend><small>Cuánto le deja el bien por año comparado con lo que vale. La app la calcula con Renta, Intereses, Dividendos y los ingresos de «Otros».</small><div class="prod-res" id="rt-res" aria-live="polite"></div></fieldset>'+
    '<fieldset class="prod-c prod-calc" id="pc-df"><legend>Déficit</legend><small>Si el bien le cuesta más de lo que le deja. La app lo calcula: lo que produce más las entradas del «Flujo de efectivo», menos las salidas.</small><div class="prod-res" id="df-res" aria-live="polite"></div></fieldset>'+
-   '<fieldset class="prod-c" id="pc-cq"'+(COTC[d.cat]?'':' hidden')+'><legend>Cotización en alza o en baja</legend><small>Para acciones, fondos, criptomonedas y otros bienes con precio de mercado. Anote el precio de una unidad (acción, cuota o moneda) en la moneda del bien.</small><div class="frm">'+
+   '<fieldset class="prod-c" id="pc-cq"'+(COTC[d.cat]?'':' hidden')+'><legend>Cotización en alza</legend><small>Para acciones, fondos, criptomonedas y otros bienes con precio de mercado. Anote el precio de una unidad (acción, cuota o moneda) en la moneda del bien. La app dice si subió aquí, o si bajó en el cuadro de abajo.</small><div class="frm">'+
      '<div class="field"><label for="f-cqa">Precio anterior</label><input class="inp" id="f-cqa" type="number" min="0" step="any" inputmode="decimal" value="'+(C.ant==null?'':C.ant)+'"><div class="err" id="e-cqa"></div></div>'+
      '<div class="field"><label for="f-cqfa">Fecha del precio anterior · opcional</label><input class="inp" id="f-cqfa" type="date" value="'+esc(C.fant||'')+'"><div class="err" id="e-cqfa"></div></div>'+
      '<div class="field"><label for="f-cqb">Precio actual</label><input class="inp" id="f-cqb" type="number" min="0" step="any" inputmode="decimal" value="'+(C.act==null?'':C.act)+'"><div class="err" id="e-cqb"></div></div>'+
      '<div class="field"><label for="f-cqfb">Fecha del precio actual · opcional</label><input class="inp" id="f-cqfb" type="date" value="'+esc(C.fact||'')+'"><div class="err" id="e-cqfb"></div></div>'+
      '<div class="full"><button type="button" class="btn btn-sm" id="f-cqnew">Anotar un precio nuevo</button> <small class="mut" id="f-cqmsg">El precio actual pasa a ser el anterior y usted escribe el nuevo.</small></div>'+
      '<div class="full prod-res" id="cq-res" aria-live="polite"></div></div></fieldset>'+
+   '<fieldset class="prod-c prod-calc" id="pc-cqd"'+(COTC[d.cat]?'':' hidden')+'><legend>Cotización en baja</legend><small>Si el precio bajó. La app lo calcula con los precios del cuadro «Cotización en alza».</small><div class="prod-res" id="cqd-res" aria-live="polite"></div></fieldset>'+
    feHtml(d)+
    '<fieldset class="prod-c prod-ot"><legend>Otros</legend><small>Cualquier otro dato: primero elija el tipo, después escriba el nombre y por último la cantidad.</small><div id="ot-list">'+(pr.otros||[]).map(function(x,i){return otroRow(i,x)}).join('')+'</div>'+
      '<button type="button" class="btn btn-sm" data-act="otadd">'+ic('plus')+' Agregar otro dato</button></fieldset>'+
@@ -2968,7 +2969,7 @@ function prodBind(){
     var m=e.target.id.match(/^f-ot-t-(\d+)$/);if(m){var i=m[1],t=e.target.value,w=$('#w-ot-v-'+i);w.innerHTML=otroInput(i,t,'');$('#l-ot-v-'+i).textContent='3. '+(t==='texto'?'Texto':t==='fecha'?'Fecha':'Cantidad');$('#w-ot-p-'+i).hidden=t!=='ingreso'}
     prodCalc()});
   ['f-value','f-cur'].forEach(function(x){var el=$('#'+x);if(el)el.addEventListener('input',prodCalc)});
-  var fc=$('#f-cat');if(fc)fc.addEventListener('change',function(){$('#pc-cq').hidden=!COTC[fc.value];prodCalc()});
+  var fc=$('#f-cat');if(fc)fc.addEventListener('change',function(){$('#pc-cq').hidden=$('#pc-cqd').hidden=!COTC[fc.value];prodCalc()});
   $('#f-cqnew').addEventListener('click',function(){var b=$('#f-cqb').value.trim();
     if(b===''){$('#f-cqmsg').textContent='Primero escriba el precio actual.';$('#f-cqb').focus();return}
     $('#f-cqa').value=b;$('#f-cqfa').value=$('#f-cqfb').value;$('#f-cqb').value='';$('#f-cqfb').value=iso(TODAY);
@@ -3002,8 +3003,12 @@ function prodCalc(){
      '<br><small class="mut">Deja '+full(cv(m,cur)+ft.e)+' · cuesta '+full(ft.s)+' por mes.</small>':
     '<span class="mut">Para saber si tiene déficit, anote las salidas de dinero de este bien (impuestos, mantenimiento, expensas…) en el cuadro «Flujo de efectivo».</span>';
   var qa=parseFloat($('#f-cqa').value),qb=parseFloat($('#f-cqb').value),fa=$('#f-cqfa').value,fb=$('#f-cqfb').value,cq=$('#cq-res');
-  if(qa>0&&qb>0){var vq=qb/qa-1;cq.innerHTML='<b class="'+(vq>0?'up':vq<0?'dn':'')+'">'+cotTxt(vq)+'</b><br>De '+money(qa,cur)+(fa?' ('+fdate(fa)+')':'')+' a '+money(qb,cur)+(fb?' ('+fdate(fb)+')':'')+'.'}
-  else cq.innerHTML=qa>0||qb>0?'<span class="mut">Escriba los dos precios para saber si la cotización está en alza o en baja.</span>':'';
+  var cqd=$('#cqd-res');
+  if(qa>0&&qb>0){var vq=qb/qa-1,dd='<br>De '+money(qa,cur)+(fa?' ('+fdate(fa)+')':'')+' a '+money(qb,cur)+(fb?' ('+fdate(fb)+')':'')+'.';
+    cq.innerHTML=vq>0?'<b class="up">'+cotTxt(vq)+'</b>'+dd:'<span class="mut">No está en alza'+(vq<0?': el precio bajó. Vea «Cotización en baja».':': el precio no cambió.')+'</span>';
+    cqd.innerHTML=vq<0?'<b class="dn">'+cotTxt(vq)+'</b>'+dd:'<span class="mut">No está en baja'+(vq>0?': el precio subió.':': el precio no cambió.')+'</span>'}
+  else{cq.innerHTML=qa>0||qb>0?'<span class="mut">Escriba los dos precios para saber si la cotización está en alza o en baja.</span>':'';
+    cqd.innerHTML='<span class="mut">Se calcula cuando complete los dos precios en «Cotización en alza».</span>'}
   tt.innerHTML=(m>0?'Lo que produce este bien: <b>'+money(m,cur)+' por mes</b>'+(val>0?' (rinde '+pctx(m*12/val)+' por año sobre su valor).':'.'):'')+
    (ft.e||ft.s?(m>0?'<br>':'')+'Flujo de efectivo: entra <b>'+full(ft.e)+'</b>, sale <b>'+full(ft.s)+'</b>, le queda <b class="'+(ft.e-ft.s<0?'dn':'')+'">'+full(ft.e-ft.s)+'</b> por mes.':'');
 }
@@ -3181,7 +3186,7 @@ function vSecciones(){
   function cqRow(a){var c=a.cot;return psRow({name:a.name,tags:cotPill(a),sub:esc(CATA[a.cat].n)+' · de '+money(c.ant,a.cur)+(c.fant?' ('+fdate(c.fant)+')':'')+' a '+money(c.act,a.cur)+(c.fact?' ('+fdate(c.fact)+')':''),val:full(aval(a)),acts:actBtns('a',a.id,a.name)})}
   h+=psCard('q',ic('informes'),'Cotización en alza y en baja',CQ.length?'<b class="up">'+pl(UP.length,'en alza','en alza')+'</b> · <b class="dn">'+pl(DN.length,'en baja','en baja')+'</b>':'','',
     CQ.length?(UP.length?'<div class="dh">▲ Cotización en alza</div><ul class="ps-list">'+psCut('qu',UP,lim).map(cqRow).join('')+'</ul>'+psMore('qu',UP.length,lim):'')+(DN.length?'<div class="dh">▼ Cotización en baja</div><ul class="ps-list">'+psCut('qd',DN,lim).map(cqRow).join('')+'</ul>'+psMore('qd',DN.length,lim):''):
-      psEmpty('Todavía no anotó cotizaciones. En acciones, fondos o criptomonedas, abra el bien con «Editar» y complete el cuadro «Cotización en alza o en baja».',''),
+      psEmpty('Todavía no anotó cotizaciones. En acciones, fondos o criptomonedas, abra el bien con «Editar» y complete el cuadro «Cotización en alza».',''),
     '<div class="ps-foot">Compara el precio anterior con el actual de cada bien. Actualice el precio seguido con «Anotar un precio nuevo».</div>');
   return '<div class="ps-wrap" id="ps-secc"><div class="ps-title"><h2>Su patrimonio, por secciones</h2><span>Regalías, propiedades, acciones, herederos y beneficiarios, criptomonedas y cotizaciones</span></div><div class="ps-grid">'+h+'</div></div>';
 }
@@ -3666,7 +3671,7 @@ var TOUR=[
   how:['«Entra por mes» es lo que el bien produce, por ejemplo un alquiler.','«Sale por mes» es lo que cuesta, por ejemplo mantenimiento o impuestos.','Debajo del nombre de cada bien hay botones: «Dinero» para anotar un ingreso o gasto de ese bien, y «Riesgo» para anotar algo malo que podría pasarle.']},
  {v:'activos',sel:'.view [data-act=new][data-k=a]',t:'1. El diagnóstico: anotar sus bienes',
   x:'En el diagnóstico se anota todo lo que hay hoy: bienes, deudas, el dinero que entra y sale, y los riesgos. Cada cosa tiene su pestaña.',
-  how:['Toque «Nuevo» para agregar un bien.','Se abre una ventana con casilleros. Escriba el nombre (por ejemplo «Casa de San Lorenzo»), el valor y la moneda.','Los casilleros con asterisco (*) son obligatorios. Si falta algo, la app se lo dice en rojo.','Si quiere, marque «Agregar lo que produce este bien»: aparecen cuadros para renta, intereses, dividendos, plusvalía, desvalorización (si perdió valor), rentabilidad, déficit (si le cuesta más de lo que le deja), cotización en alza o en baja (acciones, fondos y criptomonedas), el flujo de efectivo (lo que entra y sale por ese bien cada mes) y otros datos. Es opcional: complete solo lo que corresponda. La desvalorización, la rentabilidad y el déficit los calcula la app.','Al final toque «Guardar». No hace falta nada más: todo se guarda solo en el servidor.']},
+  how:['Toque «Nuevo» para agregar un bien.','Se abre una ventana con casilleros. Escriba el nombre (por ejemplo «Casa de San Lorenzo»), el valor y la moneda.','Los casilleros con asterisco (*) son obligatorios. Si falta algo, la app se lo dice en rojo.','Si quiere, marque «Agregar lo que produce este bien»: aparecen cuadros para renta, intereses, dividendos, plusvalía, desvalorización (si perdió valor), rentabilidad, déficit (si le cuesta más de lo que le deja), cotización en alza y cotización en baja (acciones, fondos y criptomonedas), el flujo de efectivo (lo que entra y sale por ese bien cada mes) y otros datos. Es opcional: complete solo lo que corresponda. La desvalorización, la rentabilidad y el déficit los calcula la app.','Al final toque «Guardar». No hace falta nada más: todo se guarda solo en el servidor.']},
  {v:'objetivos',sel:'.view .chips',t:'2. La estrategia',
   x:'Aquí decide qué quiere lograr con su patrimonio y en cuánto tiempo.',
   how:['Elija el objetivo principal: por ejemplo proteger los bienes o preparar la herencia.','Ponga metas con fecha.','Decida qué bienes conservar y cuáles vender.','Para cambiar de tema dentro de la etapa, toque las pestañas (los botones redondeados de arriba).']},
