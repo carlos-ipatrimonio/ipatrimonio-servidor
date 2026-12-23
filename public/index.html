@@ -532,6 +532,11 @@ button.tg{cursor:pointer;transition:transform .15s,background .15s}button.tg:hov
 @media (max-width:560px){.tab{padding:16px}.tab-m{text-align:left}.tks{grid-template-columns:minmax(0,1fr)}.tg{padding:12px 6px}.tgs{gap:8px}.dhd{flex-wrap:wrap}.dhd h2{flex:1 1 60%}}
 @media (max-width:350px){.tgs{grid-template-columns:minmax(0,1fr)}}
 @media print{.tab{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* la pestaña Dashboard se distingue de las demás */
+:root .chips button[data-v="dash"],:root.facil .chips button[data-v="dash"]{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#2B6FDB,#1B4FAE);border-color:#1B4FAE;color:#fff;font-weight:700;box-shadow:0 3px 10px rgba(27,79,174,.35)}
+:root .chips button[data-v="dash"]:hover{filter:brightness(1.1)}
+:root .chips button[data-v="dash"].on,:root.facil .chips button[data-v="dash"].on{background:linear-gradient(135deg,#1B4077,#0B1F3A);border-color:#D4AF72;box-shadow:0 0 0 2px #D4AF72}
+.chips button[data-v="dash"] .ic{width:18px;height:18px}
 </style>
 </head><body>
 
@@ -3578,7 +3583,7 @@ var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeou
    barras (comparar nombres largos), columnas (comparar períodos o pasos), histograma (cuántos hay en cada rango)
    y burbujas (tres datos a la vez). Todo sale de los datos ya cargados: no guarda nada ni agrega campos.
    DASH[modulo]() devuelve {tiles, g:[{id,tipo,t,q,leer,go,goL,falta,draw,tab}]}. */
-var DTAB=['dash','Dashboard'];
+var DTAB=['dash',ic('dashboard')+'Dashboard'];
 function dashOn(){var k=ABMTAB[S.view];return !!k&&S[k]==='dash'&&!locked(S.view)}
 function dsh(v){return short(v).replace(/,0(?= |$)/,'')}
 function dfs(){return S.facil!==false?14:12}

@@ -30,7 +30,7 @@ Todo se calcula con los datos ya cargados: no hay campos nuevos ni cambios en la
 - Si faltan datos, la tarjeta dice qué cargar y dónde.
 - En «¿Qué bienes rinden más?» solo aparecen los bienes con precio y año de compra. Si no tienen renta cargada, se dibujan en 0 y se avisa.
 - Código: `public/index.html`, bloque «Pestaña «Dashboard» de cada módulo» (objeto `DASH`). Sin librerías externas.
-- La guía de la app tiene un paso nuevo (24 en total). La caché pasó a `ipatrimonio-v28`.
+- La guía de la app tiene un paso nuevo (24 en total). La caché pasó a `ipatrimonio-v29`.
 - Prueba: `python3 test/e2e_dashboards.py` (33/33), a 1300, 1024, 768, 390 y 320 px.
 
 ## Tablero de control (velocímetros con semáforo)
