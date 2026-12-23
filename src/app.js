@@ -6,6 +6,7 @@ const crypto = require('crypto');
 const { URL } = require('url');
 const zlib = require('zlib');
 const { createSeo } = require('./seo');
+const { traerBcp, BCP_URL } = require('./bcp');
 
 const ROLES = ['Administrador', 'Analista', 'Lector', 'Auditor'];
 const WRITE_ROLES = new Set(['Administrador', 'Analista']);
@@ -67,6 +68,9 @@ function createApp(cfg, db, log = console) {
     redirectUri: baseUrl + '/auth/google/callback'
   } : null;
   const allowSignup = cfg.allowSignup !== false;
+  // Cotización del BCP: se guarda 30 minutos para no consultar al banco en cada clic.
+  const bcpCfg = Object.assign({ url: (cfg.env && cfg.env.BCP_URL) || BCP_URL }, cfg.bcp || {});
+  let bcpCache = null;
   const domains = (cfg.allowedDomains || []).map(d => d.toLowerCase());
   const attempts = new Map(); // límite de intentos de contraseña: clave ip|correo
 
@@ -344,6 +348,18 @@ function createApp(cfg, db, log = console) {
       if (textos.length) await db.run('INSERT INTO historial (org_id, usuario_id, usuario_txt, fecha, texto, patrimonio) VALUES (?,?,?,?,?,?)',
         [u.org, u.id, who, now, ('Actualizó los tipos de cambio: ' + textos.join('; ')).slice(0, 1000), null]);
       return { tiposCambio: await tiposCambio(u.org), ajustes: await orgAjustes(u.org), cambiados: textos.length };
+    },
+
+    // Trae la planilla de cotizaciones del BCP. No guarda nada: el cliente completa la ventana y la persona toca «Guardar».
+    'GET /api/tipos-cambio/bcp': async (req, res, b, u) => {
+      needWrite(u);
+      if (bcpCache && Date.now() - bcpCache.t < 30 * 60 * 1000) return bcpCache.v;
+      let r;
+      try { r = await traerBcp(bcpCfg); }
+      catch (e) { log.error('BCP: ' + e.message); fail(502, 'No se pudo traer la cotización del BCP: ' + e.message + ' Puede cargarla a mano.'); }
+      const v = { fecha: r.fecha, tasas: r.tasas, fuente: 'BCP', url: bcpCfg.url };
+      bcpCache = { t: Date.now(), v };
+      return v;
     },
 
     'GET /api/tipos-cambio/historial': async (req, res, b, u, id, url) => {

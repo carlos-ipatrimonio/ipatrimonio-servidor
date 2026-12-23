@@ -40,5 +40,16 @@ Los avisos de la hoja de ruta decían «Flujo de efectivo en N días»; ahora di
 `python3 test/e2e_tipo_cambio.py` 22/22 (navegador, dos usuarios, computadora y celular) · todas las demás pruebas y la revisión de desbordes siguen pasando.
 Probado con SQLite. **Falta probar con su MySQL**: al arrancar, el servidor crea las 3 tablas nuevas; ejecute también `npm run verificar-mysql`.
 
-## Pendiente (opción C)
-Actualizar la cotización desde el Banco Central del Paraguay. Requiere confirmar qué publica el BCP y que el servidor pueda salir a internet.
+## C. Botón «Traer cotización del BCP» (21/12/2026)
+- En la ventana **Tipo de cambio** hay un botón **«Traer cotización del BCP»** (solo Administrador y Analista).
+- El servidor lee la *Planilla de cotizaciones* de https://www.bcp.gov.py/webapps/web/cotizacion/monedas
+  (columna «₲ / ME» y la fecha de la planilla) en `src/bcp.js`, y la guarda 30 minutos en memoria.
+- **No guarda nada solo:** completa en la ventana el valor, la fecha de la planilla y la fuente «BCP» de cada moneda
+  (las tarjetas completadas quedan marcadas en verde). La persona revisa y toca **«Guardar»**; recién ahí se guarda
+  para toda la organización y queda en el historial.
+- Si el BCP no responde o cambia el diseño de su página, la app lo dice («No se pudo traer la cotización del BCP… Puede cargarla a mano»).
+- Ruta: `GET /api/tipos-cambio/bcp` → `{ fecha, tasas: { USD: 6241.03, EUR: … }, fuente: 'BCP', url }`.
+- Variable opcional `BCP_URL` en `.env` por si el BCP cambia la dirección.
+- Pruebas: `test/bcp.test.js` (lectura de la planilla), `test/bcp-api.test.js` y `test/bcp-api-falla.test.js` (servidor),
+  `python3 test/e2e_bcp.py` 10/10 (navegador, con una copia local de la planilla en `test/fixtures/`).
+- **Falta probarlo contra la página real del BCP** desde Render: el entorno de pruebas no tiene salida a internet.

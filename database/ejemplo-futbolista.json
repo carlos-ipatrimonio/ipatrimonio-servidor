@@ -1,0 +1,1255 @@
+{
+ "alta": "2026-12-20",
+ "name": "Matías Ferreyra, futbolista (ejemplo ficticio)",
+ "caso": "Familiar",
+ "objetivo": "sucesion",
+ "proposito": "Ordenar el patrimonio ganado en la carrera deportiva, proteger a la familia y dejar todo preparado para el retiro y la sucesión de los hijos.",
+ "pais": "Paraguay",
+ "moneda": "PYG",
+ "goals": [
+  {
+   "id": "g1",
+   "name": "Mantener el endeudamiento por debajo del 15 %",
+   "metric": "lev",
+   "target": 15,
+   "due": "2028-05-03",
+   "manual": 0
+  },
+  {
+   "id": "g2",
+   "name": "Tener liquidez para 3 años sin salario del club",
+   "metric": "liq",
+   "target": 15000000000,
+   "due": "2028-11-19",
+   "manual": 0
+  },
+  {
+   "id": "g3",
+   "name": "Asignar el 100 % del patrimonio a beneficiarios",
+   "metric": "heirs",
+   "target": 100,
+   "due": "2027-06-18",
+   "manual": 0
+  },
+  {
+   "id": "g4",
+   "name": "Firmar el testamento y el protocolo familiar",
+   "metric": "man",
+   "target": 100,
+   "due": "2027-08-17",
+   "manual": 30
+  }
+ ],
+ "road": [
+  {
+   "id": "m1",
+   "name": "Firmar el contrato del fideicomiso",
+   "type": "Contrato",
+   "date": "2026-10-21",
+   "owner": "Matías Ferreyra",
+   "status": "hecho"
+  },
+  {
+   "id": "m2",
+   "name": "Reunión con asesores por la renovación del contrato con el club",
+   "type": "Otro",
+   "date": "2026-12-25",
+   "owner": "Representante",
+   "status": "en curso"
+  },
+  {
+   "id": "m3",
+   "name": "Firmar el testamento",
+   "type": "Escritura",
+   "date": "2027-02-03",
+   "owner": "Escribanía Ejemplo",
+   "status": "pendiente"
+  },
+  {
+   "id": "m4",
+   "name": "Escritura del aporte de la estancia a la sociedad",
+   "type": "Escritura",
+   "date": "2027-03-20",
+   "owner": "Escribanía Ejemplo",
+   "status": "pendiente"
+  },
+  {
+   "id": "m5",
+   "name": "Inscribir los cambios en el Registro Público",
+   "type": "Registro público",
+   "date": "2027-04-19",
+   "owner": "Escribanía Ejemplo",
+   "status": "pendiente"
+  }
+ ],
+ "gov": [
+  {
+   "id": "v1",
+   "kind": "rol",
+   "name": "Matías Ferreyra",
+   "detail": "Decide sobre las inversiones y la sociedad de tenencia",
+   "freq": "Alcance completo"
+  },
+  {
+   "id": "v2",
+   "kind": "rol",
+   "name": "Valentina Ríos",
+   "detail": "Firma conjunta en cuentas y en el fideicomiso",
+   "freq": "Alcance limitado"
+  },
+  {
+   "id": "v3",
+   "kind": "rol",
+   "name": "Asesor financiero de la familia",
+   "detail": "Prepara el informe y controla los gastos",
+   "freq": "Alcance limitado"
+  },
+  {
+   "id": "v4",
+   "kind": "regla",
+   "name": "Reunión familiar trimestral",
+   "detail": "Revisar el flujo, las rentas y las regalías",
+   "freq": "Trimestral"
+  },
+  {
+   "id": "v5",
+   "kind": "regla",
+   "name": "Ningún gasto mayor a US$ 50.000 sin dos firmas",
+   "detail": "Matías y Valentina",
+   "freq": "Siempre"
+  },
+  {
+   "id": "v6",
+   "kind": "regla",
+   "name": "Revisión ante cambios de ley",
+   "detail": "Asesores legales y tributarios de Paraguay, Uruguay y EE. UU.",
+   "freq": "Cuando cambie la normativa"
+  }
+ ],
+ "plan": {
+  "g": 5,
+  "flow": 2500000000,
+  "h": 8
+ },
+ "heirs": [
+  {
+   "id": "h1",
+   "name": "Tomás Ferreyra Ríos",
+   "rel": "Hijo/a",
+   "pct": 30,
+   "forz": true
+  },
+  {
+   "id": "h2",
+   "name": "Lucas Ferreyra Ríos",
+   "rel": "Hijo/a",
+   "pct": 30,
+   "forz": true
+  },
+  {
+   "id": "h3",
+   "name": "Emma Ferreyra Ríos",
+   "rel": "Hijo/a",
+   "pct": 20,
+   "forz": true
+  },
+  {
+   "id": "h4",
+   "name": "Valentina Ríos",
+   "rel": "Cónyuge",
+   "pct": 20,
+   "forz": true
+  }
+ ],
+ "links": [
+  {
+   "from": "Matías Ferreyra",
+   "to": "Ferreyra Inversiones S.A.",
+   "pct": 90
+  },
+  {
+   "from": "Valentina Ríos",
+   "to": "Ferreyra Inversiones S.A.",
+   "pct": 10
+  },
+  {
+   "from": "Ferreyra Inversiones S.A.",
+   "to": "Escuela de fútbol Ferreyra S.R.L.",
+   "pct": 80
+  },
+  {
+   "from": "Matías Ferreyra",
+   "to": "Hotel del Sur S.A.",
+   "pct": 60
+  },
+  {
+   "from": "Matías Ferreyra",
+   "to": "Fideicomiso Familia Ferreyra",
+   "pct": 100
+  }
+ ],
+ "assets": [
+  {
+   "id": "a1",
+   "name": "Casa familiar en Asunción",
+   "cat": "inmueble",
+   "cur": "USD",
+   "value": 1850000,
+   "owner": "Matías Ferreyra",
+   "pct": 100,
+   "country": "Paraguay",
+   "compra": 1200000,
+   "anio": 2016,
+   "tit": {
+    "finca": "21.904",
+    "cta": "15-0877-03",
+    "distrito": "Asunción",
+    "sup": "1.100 m²",
+    "reg": "Matrícula A04/9981",
+    "run": "4123456-1",
+    "fecha": "2016-07-14",
+    "escr": "Escritura N° 221",
+    "doc": ""
+   },
+   "prod": {
+    "renta": null,
+    "int": null,
+    "div": null,
+    "otros": [
+     {
+      "tipo": "num",
+      "nombre": "Dormitorios",
+      "valor": 5
+     }
+    ]
+   }
+  },
+  {
+   "id": "a2",
+   "name": "Departamento frente al mar en Punta del Este",
+   "cat": "inmueble",
+   "cur": "USD",
+   "value": 920000,
+   "owner": "Ferreyra Inversiones S.A.",
+   "pct": 100,
+   "country": "Uruguay",
+   "compra": 750000,
+   "anio": 2018,
+   "tit": {
+    "finca": "—",
+    "cta": "",
+    "distrito": "Punta del Este",
+    "sup": "140 m²",
+    "reg": "Registro de Maldonado 3321",
+    "run": "",
+    "fecha": "2018-01-22",
+    "escr": "Escribanía Ejemplo Uruguay",
+    "doc": ""
+   },
+   "prod": {
+    "renta": {
+     "m": 4500,
+     "p": "mensual"
+    },
+    "int": null,
+    "div": null,
+    "otros": [
+     {
+      "tipo": "texto",
+      "nombre": "Uso",
+      "valor": "Alquiler por temporada (diciembre a marzo)"
+     }
+    ]
+   },
+   "renta": 4500
+  },
+  {
+   "id": "a3",
+   "name": "Estancia en San Pedro, 1.500 ha",
+   "cat": "inmueble",
+   "cur": "USD",
+   "value": 4200000,
+   "owner": "Ferreyra Inversiones S.A.",
+   "pct": 100,
+   "country": "Paraguay",
+   "compra": 2900000,
+   "anio": 2015,
+   "tit": {
+    "finca": "7.712",
+    "cta": "33-0021-09",
+    "distrito": "San Pedro",
+    "sup": "1.500 ha",
+    "reg": "Matrícula SP2/0456",
+    "run": "80111222-2",
+    "fecha": "2015-11-03",
+    "escr": "Escritura N° 98",
+    "doc": ""
+   },
+   "prod": {
+    "renta": {
+     "m": 180000,
+     "p": "anual"
+    },
+    "int": null,
+    "div": null,
+    "otros": [
+     {
+      "tipo": "num",
+      "nombre": "Cabezas de ganado",
+      "valor": 1300
+     },
+     {
+      "tipo": "ingreso",
+      "nombre": "Venta de soja",
+      "valor": 120000,
+      "p": "semestral"
+     }
+    ]
+   },
+   "renta": 35000
+  },
+  {
+   "id": "a4",
+   "name": "Hotel boutique en Encarnación",
+   "cat": "inmueble",
+   "cur": "USD",
+   "value": 2600000,
+   "owner": "Hotel del Sur S.A.",
+   "pct": 60,
+   "country": "Paraguay",
+   "compra": 2800000,
+   "anio": 2021,
+   "desvm": "Baja del turismo en la zona y obras en la costanera",
+   "tit": {
+    "finca": "15.330",
+    "cta": "27-0560-11",
+    "distrito": "Encarnación",
+    "sup": "2.300 m²",
+    "reg": "Matrícula E09/7781",
+    "run": "80133444-6",
+    "fecha": "2021-04-10",
+    "escr": "Escritura N° 412",
+    "doc": ""
+   },
+   "prod": {
+    "renta": null,
+    "int": null,
+    "div": {
+     "m": 96000,
+     "p": "anual"
+    },
+    "otros": [
+     {
+      "tipo": "num",
+      "nombre": "Habitaciones",
+      "valor": 24
+     },
+     {
+      "tipo": "pct",
+      "nombre": "Ocupación promedio",
+      "valor": 58
+     }
+    ]
+   },
+   "renta": 8000
+  },
+  {
+   "id": "a5",
+   "name": "Penthouse en Miami",
+   "cat": "inmueble",
+   "cur": "USD",
+   "value": 3100000,
+   "owner": "Matías Ferreyra",
+   "pct": 100,
+   "country": "Estados Unidos",
+   "compra": 2400000,
+   "anio": 2019,
+   "tit": {
+    "finca": "—",
+    "cta": "",
+    "distrito": "Miami, Florida",
+    "sup": "310 m²",
+    "reg": "Miami-Dade County Recorder",
+    "run": "",
+    "fecha": "2019-06-30",
+    "escr": "Escribanía internacional",
+    "doc": ""
+   },
+   "prod": {
+    "renta": {
+     "m": 12000,
+     "p": "mensual"
+    },
+    "int": null,
+    "div": null,
+    "otros": []
+   },
+   "renta": 12000
+  },
+  {
+   "id": "a6",
+   "name": "Camioneta blindada",
+   "cat": "vehiculo",
+   "cur": "USD",
+   "value": 145000,
+   "owner": "Matías Ferreyra",
+   "pct": 100,
+   "country": "Paraguay",
+   "compra": 190000,
+   "anio": 2022,
+   "desvm": "Desgaste por uso y kilometraje"
+  },
+  {
+   "id": "a7",
+   "name": "Cuenta en dólares",
+   "cat": "cuenta",
+   "cur": "USD",
+   "value": 780000,
+   "owner": "Matías Ferreyra",
+   "pct": 100,
+   "country": "Paraguay",
+   "prod": {
+    "renta": null,
+    "int": {
+     "m": 2600,
+     "p": "mensual",
+     "tasa": 4
+    },
+    "div": null,
+    "otros": []
+   },
+   "renta": 2600
+  },
+  {
+   "id": "a8",
+   "name": "Fondo de inversión internacional",
+   "cat": "inversion",
+   "cur": "USD",
+   "value": 2400000,
+   "owner": "Matías Ferreyra",
+   "pct": 100,
+   "country": "Estados Unidos",
+   "prod": {
+    "renta": null,
+    "int": null,
+    "div": {
+     "m": 84000,
+     "p": "anual"
+    },
+    "otros": [
+     {
+      "tipo": "texto",
+      "nombre": "Perfil del fondo",
+      "valor": "Moderado: acciones y bonos de EE. UU."
+     }
+    ]
+   },
+   "renta": 7000,
+   "cot": {
+    "ant": 118.4,
+    "fant": "2026-09-21",
+    "act": 126.9,
+    "fact": "2026-12-19"
+   }
+  },
+  {
+   "id": "a9",
+   "name": "Escuela de fútbol Ferreyra S.R.L.",
+   "cat": "empresa",
+   "cur": "PYG",
+   "value": 3800000000,
+   "owner": "Ferreyra Inversiones S.A.",
+   "pct": 80,
+   "country": "Paraguay",
+   "compra": 1500000000,
+   "anio": 2017,
+   "prod": {
+    "renta": null,
+    "int": null,
+    "div": {
+     "m": 420000000,
+     "p": "anual"
+    },
+    "otros": [
+     {
+      "tipo": "num",
+      "nombre": "Alumnos",
+      "valor": 640
+     }
+    ]
+   },
+   "renta": 35000000,
+   "cot": {
+    "ant": 41000,
+    "fant": "2026-06-23",
+    "act": 47500,
+    "fact": "2026-12-18"
+   }
+  },
+  {
+   "id": "a10",
+   "name": "Bitcoin",
+   "cat": "cripto",
+   "cur": "USD",
+   "value": 270000,
+   "owner": "Matías Ferreyra",
+   "pct": 100,
+   "country": "Paraguay",
+   "cri": {
+    "sym": "BTC",
+    "qty": 3,
+    "precio": 90000,
+    "cust": "Billetera propia en un dispositivo (fría)",
+    "donde": "Billetera fría en la caja fuerte del banco",
+    "acceso": "Valentina Ríos tiene las instrucciones en un sobre cerrado en la escribanía"
+   },
+   "cot": {
+    "ant": 98000,
+    "fant": "2026-11-20",
+    "act": 90000,
+    "fact": "2026-12-19"
+   }
+  }
+ ],
+ "liabs": [
+  {
+   "id": "l1",
+   "name": "Hipoteca del penthouse en Miami",
+   "cat": "hipoteca",
+   "cur": "USD",
+   "balance": 1150000,
+   "rate": 6.2,
+   "end": "2041-03-16",
+   "creditor": "Banco Ejemplo Miami",
+   "guarantee": "Penthouse en Miami"
+  },
+  {
+   "id": "l2",
+   "name": "Préstamo para la remodelación del hotel",
+   "cat": "prestamo",
+   "cur": "USD",
+   "balance": 620000,
+   "rate": 8.5,
+   "end": "2030-07-12",
+   "creditor": "Banco Ejemplo",
+   "guarantee": "Hotel boutique en Encarnación"
+  },
+  {
+   "id": "l3",
+   "name": "Leasing de la camioneta blindada",
+   "cat": "obligacion",
+   "cur": "USD",
+   "balance": 48000,
+   "rate": 7.9,
+   "end": "2028-02-13",
+   "creditor": "Leasing Demo",
+   "guarantee": "Camioneta blindada"
+  },
+  {
+   "id": "l4",
+   "name": "Tarjeta de crédito internacional",
+   "cat": "deuda",
+   "cur": "USD",
+   "balance": 18500,
+   "rate": 24,
+   "end": "2027-01-04",
+   "creditor": "Banco Ejemplo",
+   "guarantee": "Sin garantía"
+  }
+ ],
+ "flows": [
+  {
+   "id": "f1",
+   "name": "Salario del club",
+   "type": "ingreso",
+   "cat": "Honorarios o salario",
+   "amount": 350000,
+   "cur": "USD",
+   "proof": "Documentado",
+   "aid": ""
+  },
+  {
+   "id": "f2",
+   "name": "Alquiler del penthouse en Miami",
+   "type": "ingreso",
+   "cat": "Alquileres",
+   "amount": 12000,
+   "cur": "USD",
+   "proof": "Documentado",
+   "aid": "a5"
+  },
+  {
+   "id": "f3",
+   "name": "Expensas e impuestos del penthouse",
+   "type": "gasto",
+   "cat": "Mantenimiento y seguros",
+   "amount": 3800,
+   "cur": "USD",
+   "proof": "Documentado",
+   "aid": "a5"
+  },
+  {
+   "id": "f4",
+   "name": "Mantenimiento de la casa familiar",
+   "type": "gasto",
+   "cat": "Mantenimiento y seguros",
+   "amount": 4200,
+   "cur": "USD",
+   "proof": "Estimado",
+   "aid": "a1"
+  },
+  {
+   "id": "f5",
+   "name": "Personal y seguridad de la casa",
+   "type": "gasto",
+   "cat": "Personal",
+   "amount": 9500,
+   "cur": "USD",
+   "proof": "Documentado",
+   "aid": "a1"
+  },
+  {
+   "id": "f6",
+   "name": "Peones y veterinario de la estancia",
+   "type": "gasto",
+   "cat": "Personal",
+   "amount": 14000,
+   "cur": "USD",
+   "proof": "Documentado",
+   "aid": "a3"
+  },
+  {
+   "id": "f7",
+   "name": "Gastos del hotel que no cubren las ventas",
+   "type": "gasto",
+   "cat": "Costos operativos",
+   "amount": 11500,
+   "cur": "USD",
+   "proof": "Estimado",
+   "aid": "a4"
+  },
+  {
+   "id": "f8",
+   "name": "Combustible, chofer y seguro de la camioneta",
+   "type": "gasto",
+   "cat": "Mantenimiento y seguros",
+   "amount": 3200,
+   "cur": "USD",
+   "proof": "Estimado",
+   "aid": "a6"
+  },
+  {
+   "id": "f9",
+   "name": "Gastos de la familia",
+   "type": "gasto",
+   "cat": "Gastos familiares",
+   "amount": 28000,
+   "cur": "USD",
+   "proof": "Estimado",
+   "aid": ""
+  },
+  {
+   "id": "f10",
+   "name": "Colegio de los hijos",
+   "type": "gasto",
+   "cat": "Gastos familiares",
+   "amount": 6500,
+   "cur": "USD",
+   "proof": "Documentado",
+   "aid": ""
+  },
+  {
+   "id": "f11",
+   "name": "Honorarios de representante y abogados",
+   "type": "gasto",
+   "cat": "Otros gastos",
+   "amount": 22000,
+   "cur": "USD",
+   "proof": "Documentado",
+   "aid": ""
+  },
+  {
+   "id": "f12",
+   "name": "Impuestos personales",
+   "type": "gasto",
+   "cat": "Impuestos y tasas",
+   "amount": 41000,
+   "cur": "USD",
+   "proof": "Documentado",
+   "aid": ""
+  }
+ ],
+ "risks": [
+  {
+   "id": "k1",
+   "type": "Vencimiento crítico",
+   "name": "Fin del contrato con el club",
+   "detail": "El contrato vence y el salario es el ingreso principal",
+   "amount": 4200000,
+   "cur": "USD",
+   "prob": "Alta",
+   "impact": "Alto",
+   "status": "abierto",
+   "aid": ""
+  },
+  {
+   "id": "k2",
+   "type": "Litigio pendiente",
+   "name": "Reclamo de un ex representante por comisiones",
+   "detail": "Juicio en primera instancia",
+   "amount": 350000,
+   "cur": "USD",
+   "prob": "Media",
+   "impact": "Medio",
+   "status": "abierto",
+   "aid": ""
+  },
+  {
+   "id": "k3",
+   "type": "Riesgo sucesorio",
+   "name": "Sin testamento firmado",
+   "detail": "Bienes en tres países sin plan de sucesión",
+   "amount": null,
+   "cur": "USD",
+   "prob": "Alta",
+   "impact": "Alto",
+   "status": "abierto",
+   "aid": ""
+  },
+  {
+   "id": "k4",
+   "type": "Otro",
+   "name": "Lesión que termine la carrera antes de tiempo",
+   "detail": "Cubierto en parte por el seguro de vida",
+   "amount": null,
+   "cur": "USD",
+   "prob": "Baja",
+   "impact": "Alto",
+   "status": "abierto",
+   "aid": ""
+  },
+  {
+   "id": "k5",
+   "type": "Aval personal",
+   "name": "Aval del préstamo del hotel",
+   "detail": "Matías firmó como garante del préstamo de Hotel del Sur S.A.",
+   "amount": 620000,
+   "cur": "USD",
+   "prob": "Media",
+   "impact": "Medio",
+   "status": "mitigado",
+   "aid": "a4"
+  }
+ ],
+ "taxops": [
+  {
+   "id": "t1",
+   "name": "Aporte de la estancia a Ferreyra Inversiones S.A.",
+   "type": "Aporte de inmueble a una sociedad",
+   "value": 31000000000,
+   "basis": 21500000000,
+   "gainRate": 10,
+   "regRate": 1.5,
+   "fee": 90000000,
+   "benefit": 400000000
+  }
+ ],
+ "nego": [
+  {
+   "id": "l2",
+   "tipo": "Período de gracia",
+   "estado": "En negociación",
+   "detalle": "6 meses sin cuotas mientras se renueva el hotel",
+   "fecha": "2026-12-08"
+  },
+  {
+   "id": "l4",
+   "tipo": "Ampliación de plazo",
+   "estado": "Propuesta enviada",
+   "detalle": "Pasar la tarjeta a un préstamo personal a 12 meses",
+   "fecha": "2026-12-16"
+  }
+ ],
+ "vehicles": {
+  "holding": "elegido",
+  "fideicomiso": "elegido",
+  "capitulaciones": "elegido",
+  "accionistas": "evaluando"
+ },
+ "ents": [
+  {
+   "id": "e1",
+   "name": "Ferreyra Inversiones S.A.",
+   "kind": "Empresa",
+   "parent": "",
+   "pais": "Paraguay",
+   "ciudad": "Asunción",
+   "cur": "PYG",
+   "pct": 100,
+   "ruc": "80122333-4",
+   "alta": "2016-02-15",
+   "baja": null
+  },
+  {
+   "id": "e2",
+   "name": "Escuela de fútbol Ferreyra S.R.L.",
+   "kind": "Empresa",
+   "parent": "e1",
+   "pais": "Paraguay",
+   "ciudad": "Luque",
+   "cur": "PYG",
+   "pct": 80,
+   "ruc": "80144555-8",
+   "alta": "2017-03-01",
+   "baja": null
+  },
+  {
+   "id": "e3",
+   "name": "Sede Ciudad del Este",
+   "kind": "Sucursal",
+   "parent": "e2",
+   "pais": "Paraguay",
+   "ciudad": "Ciudad del Este",
+   "cur": "PYG",
+   "pct": 100,
+   "ruc": "",
+   "alta": "2023-02-01",
+   "baja": null
+  },
+  {
+   "id": "e4",
+   "name": "Hotel del Sur S.A.",
+   "kind": "Empresa",
+   "parent": "",
+   "pais": "Paraguay",
+   "ciudad": "Encarnación",
+   "cur": "PYG",
+   "pct": 60,
+   "ruc": "80133444-6",
+   "alta": "2021-04-10",
+   "baja": null
+  },
+  {
+   "id": "e5",
+   "name": "Fideicomiso Familia Ferreyra",
+   "kind": "Fideicomiso",
+   "parent": "",
+   "pais": "Paraguay",
+   "ciudad": "Asunción",
+   "cur": "USD",
+   "pct": 100,
+   "ruc": "",
+   "alta": "2026-10-21",
+   "baja": null
+  }
+ ],
+ "fam": {
+  "regimen": "Separación de bienes"
+ },
+ "pj": [
+  {
+   "id": "j1",
+   "cat": "sa_neg",
+   "name": "Escuela de fútbol Ferreyra S.R.L.",
+   "ruc": "80144555-8",
+   "fecha": "2017-03-01",
+   "capital": 800000000,
+   "cur": "PYG",
+   "socios": "Ferreyra Inversiones S.A. 80 % · socio local 20 %",
+   "objeto": "Formación deportiva de niños y jóvenes",
+   "estado": "Inscripta"
+  },
+  {
+   "id": "j2",
+   "cat": "sa_ind",
+   "name": "Ferreyra Inversiones S.A.",
+   "ruc": "80122333-4",
+   "fecha": "2016-02-15",
+   "capital": 2500000000,
+   "cur": "PYG",
+   "socios": "Matías Ferreyra 90 % · Valentina Ríos 10 %",
+   "objeto": "Tenencia de bienes, inversiones y derechos de imagen",
+   "estado": "Inscripta"
+  },
+  {
+   "id": "j3",
+   "cat": "fide",
+   "name": "Fideicomiso Familia Ferreyra",
+   "ruc": "",
+   "fecha": "2026-10-21",
+   "capital": 2400000,
+   "cur": "USD",
+   "socios": "Fiduciario: Banco Ejemplo · Beneficiarios: Tomás, Lucas y Emma",
+   "objeto": "Administrar el fondo de inversión para los hijos",
+   "estado": "Constituida"
+  },
+  {
+   "id": "j4",
+   "cat": "otra",
+   "name": "Hotel del Sur S.A.",
+   "ruc": "80133444-6",
+   "fecha": "2021-04-10",
+   "capital": 1200000000,
+   "cur": "PYG",
+   "socios": "Matías Ferreyra 60 % · Grupo Hotelero Ejemplo 40 %",
+   "objeto": "Hotelería y turismo",
+   "estado": "Inscripta"
+  }
+ ],
+ "seg": [
+  {
+   "id": "s1",
+   "tipo": "conv",
+   "name": "Aseguradora Ejemplo · casa familiar",
+   "titular": "Matías Ferreyra",
+   "ini": "2026-06-03",
+   "ven": "2027-06-03",
+   "capital": 1850000,
+   "prima": 6800,
+   "peri": "anual",
+   "cur": "USD",
+   "cobra": "Matías Ferreyra",
+   "benef": "Valentina Ríos"
+  },
+  {
+   "id": "s2",
+   "tipo": "med",
+   "name": "Medicina Internacional Ejemplo · plan familiar",
+   "titular": "Matías Ferreyra",
+   "ini": "2026-09-11",
+   "ven": "2027-09-11",
+   "capital": 5000000,
+   "prima": 2400,
+   "peri": "mensual",
+   "cur": "USD",
+   "cobra": "Prestadores del plan",
+   "benef": "Valentina, Tomás, Lucas y Emma"
+  },
+  {
+   "id": "s3",
+   "tipo": "vida",
+   "name": "Vida Segura Ejemplo · póliza deportista V-1010",
+   "titular": "Matías Ferreyra",
+   "ini": "2020-03-01",
+   "ven": "2032-03-03",
+   "capital": 10000000,
+   "prima": 3900,
+   "peri": "mensual",
+   "cur": "USD",
+   "cobra": "Beneficiarios designados",
+   "benef": "Tomás 30 % · Lucas 30 % · Emma 20 % · Valentina 20 %"
+  },
+  {
+   "id": "s4",
+   "tipo": "vinm",
+   "name": "Seguro de vida de la hipoteca de Miami",
+   "titular": "Matías Ferreyra",
+   "ini": "2019-06-30",
+   "ven": "2041-03-16",
+   "capital": 1150000,
+   "prima": 520,
+   "peri": "mensual",
+   "cur": "USD",
+   "cobra": "Banco Ejemplo Miami",
+   "benef": "Cancela la hipoteca del penthouse"
+  },
+  {
+   "id": "s5",
+   "tipo": "acc",
+   "name": "Ferreyra Inversiones S.A.",
+   "titular": "Matías Ferreyra",
+   "capital": 2250000000,
+   "cant": 22500,
+   "cur": "PYG",
+   "benef": "Tomás, Lucas y Emma en partes iguales"
+  },
+  {
+   "id": "s6",
+   "tipo": "acc",
+   "name": "Escuela de fútbol Ferreyra S.R.L.",
+   "titular": "Ferreyra Inversiones S.A.",
+   "capital": 640000000,
+   "cant": 6400,
+   "cur": "PYG",
+   "benef": "Ferreyra Inversiones S.A."
+  },
+  {
+   "id": "s7",
+   "tipo": "acc",
+   "name": "Hotel del Sur S.A.",
+   "titular": "Matías Ferreyra",
+   "capital": 720000000,
+   "cant": 7200,
+   "cur": "PYG",
+   "benef": "Valentina Ríos"
+  },
+  {
+   "id": "s8",
+   "tipo": "acc",
+   "name": "Club deportivo local (acciones de socio)",
+   "titular": "Matías Ferreyra",
+   "capital": 85000,
+   "cant": 50,
+   "cur": "USD",
+   "benef": "Tomás Ferreyra Ríos"
+  },
+  {
+   "id": "s9",
+   "tipo": "acc",
+   "name": "Acciones de empresas de EE. UU. (cartera)",
+   "titular": "Matías Ferreyra",
+   "capital": 650000,
+   "cant": 3200,
+   "cur": "USD",
+   "benef": "Fideicomiso Familia Ferreyra"
+  }
+ ],
+ "obl": [
+  {
+   "id": "o1",
+   "figura": "Hipoteca",
+   "bien": "a5",
+   "name": "Penthouse en Miami",
+   "persona": "Matías Ferreyra",
+   "benef": "Tomás, Lucas y Emma Ferreyra Ríos",
+   "acreedor": "Banco Ejemplo Miami",
+   "fecha": "2019-06-30",
+   "monto": 1150000,
+   "cur": "USD",
+   "destino": "Alquiler; pasa a los hijos"
+  },
+  {
+   "id": "o2",
+   "figura": "Hipoteca",
+   "bien": "a4",
+   "name": "Hotel boutique en Encarnación",
+   "persona": "Hotel del Sur S.A.",
+   "benef": "Accionistas",
+   "acreedor": "Banco Ejemplo",
+   "fecha": "2023-02-15",
+   "monto": 620000,
+   "cur": "USD",
+   "destino": "Sigue en la sociedad"
+  },
+  {
+   "id": "o3",
+   "figura": "Transferencia programada",
+   "bien": "a1",
+   "name": "Casa familiar en Asunción",
+   "persona": "Matías Ferreyra",
+   "benef": "Fideicomiso Familia Ferreyra",
+   "acreedor": "",
+   "fecha": "2027-04-19",
+   "monto": 1850000,
+   "cur": "USD",
+   "destino": "Vivienda de la familia; protegida en el fideicomiso"
+  }
+ ],
+ "bajas": [],
+ "reg": [
+  {
+   "id": "y1",
+   "name": "Uso de su imagen en la marca deportiva «Golazo»",
+   "tipo": "Marca, franquicia o licencia",
+   "pagador": "Golazo Sports Ejemplo",
+   "benef": "Ferreyra Inversiones S.A.",
+   "aid": "",
+   "modo": "fijo",
+   "pct": null,
+   "amount": 1200000,
+   "cur": "USD",
+   "peri": "anual",
+   "ini": "2020-01-01",
+   "ven": "2028-01-24",
+   "nota": "Contrato de imagen mundial"
+  },
+  {
+   "id": "y2",
+   "name": "Botines con su nombre «MF10»",
+   "tipo": "Marca, franquicia o licencia",
+   "pagador": "Calzados Ejemplo",
+   "benef": "Ferreyra Inversiones S.A.",
+   "aid": "",
+   "modo": "pct",
+   "pct": 6,
+   "amount": 85000,
+   "cur": "USD",
+   "peri": "trimestral",
+   "ini": "2021-07-01",
+   "ven": "2027-02-03",
+   "nota": "Renovación a negociar"
+  },
+  {
+   "id": "y3",
+   "name": "Videojuego de fútbol: uso de su personaje",
+   "tipo": "Marca, franquicia o licencia",
+   "pagador": "Juegos Ejemplo",
+   "benef": "Matías Ferreyra",
+   "aid": "",
+   "modo": "fijo",
+   "pct": null,
+   "amount": 300000,
+   "cur": "USD",
+   "peri": "anual",
+   "ini": "2019-09-01",
+   "ven": "2027-08-27",
+   "nota": ""
+  },
+  {
+   "id": "y4",
+   "name": "Libro autobiográfico «Del potrero al mundo»",
+   "tipo": "Derechos de autor",
+   "pagador": "Editorial Ejemplo",
+   "benef": "Matías Ferreyra",
+   "aid": "",
+   "modo": "pct",
+   "pct": 12,
+   "amount": 40000,
+   "cur": "USD",
+   "peri": "semestral",
+   "ini": "2022-05-01",
+   "ven": "",
+   "nota": ""
+  },
+  {
+   "id": "y5",
+   "name": "Franquicias de la escuela de fútbol en otras ciudades",
+   "tipo": "Marca, franquicia o licencia",
+   "pagador": "Franquiciados de la escuela",
+   "benef": "Escuela de fútbol Ferreyra S.R.L.",
+   "aid": "a9",
+   "modo": "pct",
+   "pct": 5,
+   "amount": 60000000,
+   "cur": "PYG",
+   "peri": "mensual",
+   "ini": "2023-02-01",
+   "ven": "2029-06-07",
+   "nota": "Tres sedes: Ciudad del Este, Encarnación y Concepción"
+  }
+ ],
+ "figs": [
+  {
+   "id": "x1",
+   "name": "Fideicomiso para los hijos",
+   "tipo": "Fideicomiso de administración",
+   "estado": "Constituida",
+   "partes": {
+    "a": "Matías Ferreyra",
+    "b": "Banco Ejemplo",
+    "c": "Tomás, Lucas y Emma Ferreyra Ríos",
+    "d": "Valentina Ríos"
+   },
+   "bienes": [
+    "a8"
+   ],
+   "cl": {
+    "incom": true,
+    "inemb": true
+   }
+  },
+  {
+   "id": "x2",
+   "name": "Donación de la estancia con reserva de usufructo",
+   "tipo": "Donación con cláusulas",
+   "estado": "En evaluación",
+   "partes": {
+    "a": "Matías Ferreyra",
+    "b": "Tomás, Lucas y Emma Ferreyra Ríos",
+    "c": "Tomás, Lucas y Emma Ferreyra Ríos",
+    "d": "Valentina Ríos"
+   },
+   "bienes": [
+    "a3"
+   ],
+   "cl": {
+    "incom": true,
+    "inal": true,
+    "rev": true
+   }
+  }
+ ],
+ "cobj": [
+  {
+   "id": "c1",
+   "name": "Que los ingresos sigan después del retiro",
+   "caso": "Familiar",
+   "ind": "Avance manual"
+  }
+ ],
+ "estr": {
+  "perfil": "moderado",
+  "infl": 4,
+  "fondo": 12,
+  "cara": 12,
+  "cv": {},
+  "dec": {
+   "a1": "conservar",
+   "a2": "vender",
+   "a3": "conservar",
+   "a4": "conservar",
+   "a5": "conservar",
+   "a6": "vender"
+  }
+ },
+ "etapas": {
+  "diagnostico": {
+   "fecha": "2026-10-31"
+  },
+  "objetivos": {
+   "fecha": "2026-11-15"
+  },
+  "estructuracion": {
+   "fecha": "2026-11-30"
+  },
+  "financiero": {
+   "fecha": "2026-12-13"
+  }
+ },
+ "hist": {
+  "2026-01": {
+   "A": 105522960000,
+   "L": 15085011000
+  },
+  "2026-02": {
+   "A": 106448600000,
+   "L": 14949110000
+  },
+  "2026-03": {
+   "A": 107374240000,
+   "L": 14813209000
+  },
+  "2026-04": {
+   "A": 108299880000,
+   "L": 14677308000
+  },
+  "2026-05": {
+   "A": 109225520000,
+   "L": 14541407000
+  },
+  "2026-06": {
+   "A": 110151160000,
+   "L": 14405506000
+  },
+  "2026-07": {
+   "A": 111076800000,
+   "L": 14269605000
+  },
+  "2026-08": {
+   "A": 112002440000,
+   "L": 14133704000
+  },
+  "2026-09": {
+   "A": 112928080000,
+   "L": 13997803000
+  },
+  "2026-10": {
+   "A": 113853720000,
+   "L": 13861902000
+  },
+  "2026-11": {
+   "A": 114779360000,
+   "L": 13726001000
+  }
+ }
+}

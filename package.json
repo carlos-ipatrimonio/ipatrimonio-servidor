@@ -10,9 +10,10 @@
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/api.test.js test/seo.test.js test/tipos-cambio.test.js",
+    "test": "node --test test/api.test.js test/seo.test.js test/tipos-cambio.test.js test/bcp.test.js test/bcp-api.test.js test/bcp-api-falla.test.js",
     "verificar-mysql": "node scripts/verificar-mysql.js",
-    "verificar-seo": "node scripts/verificar-seo.js"
+    "verificar-seo": "node scripts/verificar-seo.js",
+    "crear-cuenta": "node scripts/crear-cuenta.js"
   },
   "dependencies": {
     "mysql2": "^3.11.0"
