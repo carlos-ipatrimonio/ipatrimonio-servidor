@@ -24,12 +24,13 @@ MODS = [('diagnostico', 'Barras,Histograma,Columnas en cascada,Burbujas'), ('est
 STATE = r"""(function(){var W=document.documentElement.clientWidth,D=document.querySelector('#dash-mod'),bad=[],out=[];if(!D)return null;
  D.querySelectorAll('*').forEach(function(e){if(e.closest('svg')||e.closest('.tbl-wrap')||!e.getClientRects().length||e.closest('.dbox'))return;var r=e.getBoundingClientRect();if(r.right>W+1)bad.push(e.className||e.tagName)});
  D.querySelectorAll('.dbox svg').forEach(function(s){var S=s.getBoundingClientRect();s.querySelectorAll('text').forEach(function(t){var r=t.getBoundingClientRect();if(r.left<S.left-1.5||r.right>S.right+1.5||r.bottom>S.bottom+2||r.top<S.top-2)out.push(t.textContent)});});
- return {sw:document.documentElement.scrollWidth,W:W,bad:bad.slice(0,5),out:out.slice(0,5),nan:/NaN|undefined|Infinity/.test(D.innerHTML),cards:D.querySelectorAll('.dcard').length,svgs:D.querySelectorAll('.dbox svg').length,
+ return {sw:document.documentElement.scrollWidth,W:W,bad:bad.slice(0,5),out:out.slice(0,5),nan:/NaN|undefined|Infinity/.test(D.innerHTML),relojes:D.querySelectorAll('#tablero .tg').length,agujas:D.querySelectorAll('.tneedle').length,cards:D.querySelectorAll('.dcard').length,svgs:D.querySelectorAll('.dbox svg').length,
   marks:[].map.call(D.querySelectorAll('.dbox'),function(b){return b.querySelectorAll('.dm').length}),chips:[].map.call(D.querySelectorAll('.dhd .chip'),function(c){return c.textContent}).join(','),vacios:D.querySelectorAll('.empty-st').length}})()"""
 def ver(pg, m):
-    pg.evaluate("h=>{location.hash=h}", 'tablero-' + m); pg.wait_for_timeout(350); return pg.evaluate(STATE)
+    pg.evaluate("h=>{location.hash=h}", 'tablero-' + m); pg.wait_for_timeout(1150); return pg.evaluate(STATE)
 def shot(pg, n):
-    if SHOTS: pg.locator('#dash-mod').screenshot(path=os.path.join(SHOTS, n + '.png'))
+    if SHOTS:
+        pg.add_style_tag(content='.top{position:static!important}'); pg.locator('#dash-mod').screenshot(path=os.path.join(SHOTS, n + '.png'))
 try:
   with sync_playwright() as p:
     br = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
@@ -43,8 +44,8 @@ try:
     print('Patrimonio vacío: avisa qué falta cargar, sin errores')
     pg.locator('[data-act=modo][data-v=ind]').click(); pg.wait_for_timeout(300)
     for m, _ in MODS:
-        r = ver(pg, m); check(r and r['cards'] == 4 and not r['nan'] and r['vacios'] + r['svgs'] == 4 and not r['bad'], '%s: %d avisos y %d gráficos' % (m, r['vacios'], r['svgs']))
-    shot(pg, 'vacio')
+        r = ver(pg, m); check(r and r['cards'] == 4 and r['relojes'] == 4 and not r['nan'] and r['vacios'] + r['svgs'] == 4 and not r['bad'], '%s: %d avisos y %d gráficos' % (m, r['vacios'], r['svgs']))
+    pg.wait_for_timeout(1500); shot(pg, 'vacio')
 
     print('La pestaña está en los 5 módulos y se abre al tocarla')
     pg.evaluate("location.hash='dashboard'"); pg.wait_for_timeout(300)
@@ -59,9 +60,11 @@ try:
     for pat in ('demo1', 'demo2'):
         pg.locator('#psel').select_option(pat); pg.wait_for_timeout(300)
         for m, tipos in MODS:
-            r = ver(pg, m); check(r['svgs'] + r['vacios'] == 4 and all(r['marks']) and not r['nan'] and r['chips'] == tipos and not r['out'], '%s · %s: %s' % (pat, m, r if r['out'] or r['nan'] or r['chips'] != tipos else r['marks']))
+            r = ver(pg, m); check(r['svgs'] + r['vacios'] == 4 and all(r['marks']) and r['relojes'] == 4 and r['agujas'] >= 3 and not r['nan'] and r['chips'] == tipos and not r['out'], '%s · %s: %s' % (pat, m, r if r['out'] or r['nan'] or r['chips'] != tipos else r['marks']))
             shot(pg, '%s-%s' % (pat, m))
     pg.locator('#psel').select_option('demo1'); ver(pg, 'diagnostico')
+    g = pg.locator('#tablero .tg').first.inner_text(); check('13,5 %' in g and 'Bien' in g, 'tablero: endeudamiento 13,5 % en verde')
+    pg.locator('#tablero .tg').nth(2).click(); pg.wait_for_timeout(300); check('Nuevo movimiento' in pg.locator('#view').inner_text(), 'tocar un reloj lleva a sus datos'); ver(pg, 'diagnostico')
     k = pg.locator('#db-cat .dm').first; k.scroll_into_view_if_needed(); pg.wait_for_timeout(200); k.hover(); pg.wait_for_timeout(150)
     check(pg.locator('#dtip').is_visible() and 'Gs.' in pg.locator('#dtip').inner_text(), 'el detalle aparece al pasar por una barra')
     pg.locator('#dc-cat summary').click(); check(pg.locator('#dc-cat tbody tr').count() > 2, '«Ver los números» abre la tabla')
