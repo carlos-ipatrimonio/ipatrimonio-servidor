@@ -192,6 +192,15 @@ td .t2{display:block;color:var(--muted);font-size:12px}
 tfoot td{font-weight:600;background:var(--surface-2)}
 .acts{display:flex;gap:2px;justify-content:flex-end}
 .empty-st{padding:36px 12px;text-align:center;color:var(--muted)}
+.mods{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.mods li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.mods li:first-child{border-top:0}
+.mods small{display:block;color:var(--muted)}
+.mods-n{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700}
+.mods .ok .mods-n,.mods .next .mods-n{border-color:currentColor}
+.mods .wait .mods-n,.mods .wait b{color:var(--muted)}
+.mods-s{font-size:13px;color:var(--muted);white-space:nowrap}
+.mods .next .mods-s{color:inherit;font-weight:700}
 .soon{display:flex;flex-direction:column;gap:16px}
 .soon ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .stage{font-family:var(--font-display);font-size:20px;color:var(--gold);font-weight:600}
@@ -572,7 +581,7 @@ function A(id,n,cat,cur,v,o,p,c){return {id:id,name:n,cat:cat,cur:cur,value:v,ow
 function L(id,n,cat,cur,b,r,e,cr,g){return {id:id,name:n,cat:cat,cur:cur,balance:b,rate:r,end:e,creditor:cr,guarantee:g}}
 var DB={};
 var LOG=[];
-var S={modo:'enc',solo:null,otab:'flujo',cvsel:null,mview:'arb',dtab:'act',stab:'map',ftab:'proy',gtab:'exp',itab:'bal',ptab:'proy',dsel:null,dext:2,dgr:6,drate:1,sel:null,garr:false,user:null,pid:'p1',cur:'PYG',view:'dashboard',acat:'todos',aq:'',lq:'',nots:false,sdrop:false};
+var S={mods:5,inst:0,modo:'enc',solo:null,otab:'flujo',cvsel:null,mview:'arb',dtab:'act',stab:'map',ftab:'proy',gtab:'exp',itab:'bal',ptab:'proy',dsel:null,dext:2,dgr:6,drate:1,sel:null,garr:false,user:null,pid:'p1',cur:'PYG',view:'dashboard',acat:'todos',aq:'',lq:'',nots:false,sdrop:false};
 var $=function(s,r){return (r||document).querySelector(s)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 function nf(v,d){return Number(v).toLocaleString('es-PY',{maximumFractionDigits:d||0,minimumFractionDigits:d||0})}
@@ -672,8 +681,10 @@ function admins(){return USERS.filter(function(u){return u.role==='Administrador
 function enter(u){
   S.user={id:u.id,name:u.name,role:u.role,email:u.email,google:!!u.google};
   fixPid();
+  S.inst=takeInst();
   if(!S.pid){renderWelcome();return}
   var h0=location.hash.replace('#',''),r0=h0?route(h0):null;S.view=r0||'dashboard';
+  if(S.inst)goInst(S.inst);
   renderShell();
 }
 var VER={},LAST={},LOGSENT=new Set(),SYNC={busy:false,again:false,timer:null,fail:0,p:null},LOADED=0;
@@ -684,6 +695,7 @@ function applyServer(d){
   (d.historial||[]).forEach(function(h){var e={t:fmtT(h.fecha),u:h.u,x:h.x,p:h.p||'—',f:h.fecha};LOG.push(e);LOGSENT.add(e)});
   USERS=d.usuarios||[];
   loadPrefs(d.preferencias||undefined);
+  S.mods=d.modulos==null?5:d.modulos;
   applyTC(d.tiposCambio,d.ajustes);
   // Primera vez con tipos de cambio compartidos: pasar a la organización los valores que el usuario tenía guardados.
   if(!(d.tiposCambio||[]).length&&d.preferencias&&d.preferencias.rates&&!S.demo)api('POST','/api/tipos-cambio/migrar',{ejemplo:RATES0}).then(function(r){if(r.tiposCambio&&r.tiposCambio.length){applyTC(r.tiposCambio,d.ajustes);if(S.pid)renderView()}},function(){});
@@ -753,9 +765,11 @@ function gBtn(){return CFG.google?'<a class="btn" id="gbtn" href="/auth/google?k
 function renderLogin(mode){
   var q=new URLSearchParams(location.search),ge=q.get('error'),gmsg=ge?(GERR[ge]||'No se pudo iniciar sesión con Google.'):'';
   if(ge){try{history.replaceState(null,'',location.pathname+location.hash)}catch(x){}}
+  var pi=pendInst();
   var note=gmsg?'<div class="note" role="alert" style="border-color:var(--bad,#c33)">'+esc(gmsg)+'</div>':'';
+  if(pi)note+='<div class="note">Para instalar el módulo '+pi+', '+esc(PARTS[pi-1].n)+', ingrese o cree su cuenta.</div>';
   if(mode==='reg'){
-    $('#app').innerHTML='<div class="login">'+loginArt()+'<section class="login-panel"><form class="login-card" id="lf" novalidate><h2>Crear su cuenta</h2><p class="mut">Tendrá su propio espacio, vacío y privado. Usted será su administrador.</p>'+gBtn()+
+    $('#app').innerHTML='<div class="login">'+loginArt()+'<section class="login-panel"><form class="login-card" id="lf" novalidate><h2>Crear su cuenta</h2><p class="mut">Tendrá su propio espacio, vacío y privado. Usted será su administrador.</p>'+note+gBtn()+
      '<div class="field"><label for="nm">Nombre y apellido</label><input class="inp" id="nm" autocomplete="name" maxlength="80"><div class="err" id="nm-e"></div></div>'+
      '<div class="field"><label for="em">Correo electrónico</label><input class="inp" id="em" type="email" autocomplete="username" maxlength="120"><div class="err" id="em-e"></div></div>'+
      '<div class="field"><label for="pw">Contraseña</label><input class="inp" id="pw" type="password" autocomplete="new-password"><div class="err" id="pw-e"></div></div>'+
@@ -789,6 +803,7 @@ function renderLogin(mode){
   });
 }
 function renderWelcome(){
+  if(!S.demo&&(S.mods<1||S.inst)){renderInstWelcome(S.inst||1);return}
   $('#app').innerHTML='<div class="login"><section class="login-art"><div class="brand"><span class="brand-mark">'+ic('activos')+'</span>iPatrimonio</div><div><h1>Bienvenido, '+esc(S.user.name.split(' ')[0])+'.</h1><p>Empiece creando el primer patrimonio: una familia, una empresa o un grupo. Después cargue sus bienes, deudas y flujo de caja en El diagnóstico.</p></div><div class="login-foot">Puede cambiar de patrimonio o agregar otros cuando quiera.</div></section>'+
    '<section class="login-panel"><div class="login-card"><h2>Primeros pasos</h2>'+
    '<button class="btn btn-pri" data-act="patnew">'+ic('plus')+' Crear mi primer patrimonio</button>'+
@@ -866,7 +881,7 @@ function renderShell(){
   renderView();
   applyMenu();
 }
-function navItem(k){var v=VIEWS[k],lk=v.num&&locked(k),cl=v.num&&closed(k);return '<a href="#'+k+'" data-nav="'+k+'"'+(lk?' class="nlock" title="Se habilita al cerrar la etapa anterior"':'')+'>'+(v.col?'<span class="ndot" style="background:'+v.col+'"></span>':ic(v.ic))+'<span>'+esc(v.n)+'</span>'+(lk?'<span class="tag" aria-label="Bloqueada">'+ic('lock')+'</span>':cl?'<span class="tag" style="color:#D4AF72;border-color:#5C4A2A" aria-label="Etapa cerrada">'+ic('check')+'</span>':'')+'</a>'}
+function navItem(k){var v=VIEWS[k],lk=v.num&&locked(k),cl=v.num&&closed(k);return '<a href="#'+k+'" data-nav="'+k+'"'+(lk?' class="nlock" title="'+(modOk(k)?'Se habilita al cerrar la etapa anterior':'Módulo sin instalar')+'"':'')+'>'+(v.col?'<span class="ndot" style="background:'+v.col+'"></span>':ic(v.ic))+'<span>'+esc(v.n)+'</span>'+(lk?'<span class="tag" aria-label="Bloqueada">'+ic('lock')+'</span>':cl?'<span class="tag" style="color:#D4AF72;border-color:#5C4A2A" aria-label="Etapa cerrada">'+ic('check')+'</span>':'')+'</a>'}
 function navHtml(){
   if(S.solo)return '<div class="nav-h">Esta app</div>'+navItem(S.solo)+'<div class="nav-h">Apoyo</div>'+navItem('informes')+'<a href="#" data-act="install">'+ic('phone')+'<span>Instalar y respaldo</span></a><a href="#" data-act="exitsolo">'+ic('out')+'<span>Abrir iPatrimonio completo</span></a><a href="#" data-act="tourstart">'+ic('informes')+'<span>Guía de la app</span></a>';
   var n='<div class="nav-h">Resumen</div>'+navItem('dashboard')+'<div class="nav-h">Plan de estructuración</div><div class="modo" role="group" aria-label="Modo de trabajo"><button data-act="modo" data-v="enc" class="'+(S.modo!=='ind'?'on':'')+'" title="Cada etapa se habilita al cerrar la anterior">Encadenado</button><button data-act="modo" data-v="ind" class="'+(S.modo==='ind'?'on':'')+'" title="Todas las etapas abiertas">Independiente</button></div>';
@@ -2384,7 +2399,58 @@ function vAltas(){
 function pidx(k){for(var i=0;i<PARTS.length;i++)if(PARTS[i].k===k)return i;return -1}
 function etapas(){return P().etapas||(P().etapas={})}
 function closed(k){return !!etapas()[k]}
-function locked(k){var i=pidx(k);if(i<1||S.solo||S.modo==='ind')return false;return !closed(PARTS[i-1].k)}
+function locked(k){var i=pidx(k);if(i>=0&&!modOk(k))return true;if(i<1||S.solo||S.modo==='ind')return false;return !closed(PARTS[i-1].k)}
+/* ---------- Módulos instalados ----------
+   S.mods dice cuántos módulos tiene la cuenta (1 a N, siempre en orden). Lo decide el servidor.
+   El enlace /instalar/N llega como ?instalar=N y se guarda hasta que la persona ingrese. */
+var MODX=['Anote sus bienes, deudas, ingresos y riesgos.','Defina objetivos, plazos y cuánto riesgo acepta.','Ordene a nombre de quién está cada bien y qué figuras usar.','Proyecte su patrimonio y prepare acuerdos con sus acreedores.','Ponga fechas, responsables y reglas para sostener el plan.'];
+function modOk(k){return !!S.demo||pidx(k)<S.mods}
+function pendInst(){
+  var n=+(new URLSearchParams(location.search).get('instalar')||0);
+  try{if(n>=1&&n<=5)sessionStorage.setItem('ipatrimonio.instalar',n);else n=+(sessionStorage.getItem('ipatrimonio.instalar')||0)}catch(e){}
+  return n>=1&&n<=5?Math.floor(n):0;
+}
+function takeInst(){
+  var n=pendInst();try{sessionStorage.removeItem('ipatrimonio.instalar')}catch(e){}
+  if(/[?&]instalar=/.test(location.search)){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+  return n;
+}
+function goInst(n){
+  S.inst=0;S.solo=null;S.view=PARTS[n-1].k;
+  try{history.replaceState(null,'',location.pathname+'#'+S.view)}catch(e){}
+  if(n<=S.mods)toast('El módulo '+n+' ya está instalado');
+}
+function instBody(n){
+  var next=S.mods+1,ok=n===next,p=PARTS[n-1];
+  return '<ol class="mods">'+PARTS.map(function(x,i){var st=i<S.mods?'ok':i===S.mods?'next':'wait';
+    return '<li class="'+st+'"'+(i===n-1?' aria-current="step"':'')+'><span class="mods-n">'+(st==='ok'?ic('check'):i+1)+'</span><div><b>'+esc(x.n)+'</b><small>'+esc(MODX[i])+'</small></div><span class="mods-s">'+(st==='ok'?'Instalado':st==='next'?'Disponible':'Después del '+i)+'</span></li>'}).join('')+'</ol>'+
+   (ok?'':'<p>Para instalar el módulo '+n+', '+esc(p.n)+', primero instale el módulo '+next+', '+esc(PARTS[next-1].n)+'.</p>')+
+   (canW()?'<div><button class="btn btn-pri" data-act="modinst" data-v="'+next+'">Descargar e instalar el módulo '+next+'</button></div>':'<div class="note">Su rol no permite instalar módulos. Pídalo a un administrador.</div>');
+}
+function vInstall(k){
+  var n=pidx(k)+1;
+  return head(VIEWS[k].n,sub())+'<div class="card soon"><div class="stage">'+(n===S.mods+1?'Instale el módulo '+n:'Primero, el módulo '+(S.mods+1))+'</div><p>Los módulos se suman a esta misma app, de a uno y en orden. Todos trabajan con los mismos datos.</p>'+instBody(n)+'</div>'+
+   // Dar de alta usuarios es de la cuenta, no del módulo 5: el administrador lo tiene siempre a mano.
+   (k==='gobernanza'&&S.user.role==='Administrador'?vPerm():'')+DISC;
+}
+function renderInstWelcome(n){
+  if(n<=S.mods){S.inst=0;toast('El módulo '+n+' ya está instalado');renderWelcome();return}
+  $('#app').innerHTML='<div class="login">'+loginArt()+'<section class="login-panel"><div class="login-card"><h2>'+(n===S.mods+1?'Instale el módulo '+n:'Primero, el módulo '+(S.mods+1))+'</h2><p class="mut">Los módulos se suman a esta misma app, de a uno y en orden.</p>'+instBody(n)+
+   (S.mods>0?'<button class="btn" data-act="instlater">Seguir con lo que ya tengo</button>':'<button class="btn" data-act="demoenter">Ver primero un ejemplo con datos ficticios</button>')+
+   '<button class="btn btn-sm" data-act="logout">'+ic('out')+' Cerrar sesión</button></div></section></div><div id="overlay"></div>';
+}
+function doInst(n,btn){
+  btn.disabled=true;
+  api('POST','/api/modulos/'+n+'/instalar',{}).then(function(r){
+    S.mods=r.modulos;S.inst=0;toast('Módulo '+n+' instalado: '+PARTS[n-1].n);
+    if(!S.pid){renderWelcome();return}
+    S.view=PARTS[n-1].k;S.solo=null;try{history.replaceState(null,'',location.pathname+'#'+S.view)}catch(e){}
+    renderShell();
+  },function(e){
+    btn.disabled=false;toast(e.message);
+    if(e.data&&e.data.modulos!=null){S.mods=e.data.modulos;if(S.pid)renderView();else renderWelcome()}
+  });
+}
 function carry(k){
   var t=tot(),e=estr(),rows=[];
   if(k==='objetivos'){
@@ -2414,6 +2480,7 @@ function stageCard(k){
   return '<div class="card stage-c" style="border-left-color:'+col+'"><div>'+left+'</div><div class="st-r">'+right+'</div></div>';
 }
 function vLocked(k){
+  if(!modOk(k))return vInstall(k);
   var i=pidx(k),pv=PARTS[i-1];
   return head(VIEWS[k].n,sub())+'<div class="card soon" style="border-left:5px solid '+VIEWS[k].col+'"><div class="stage">'+ic('lock')+' Esta etapa se habilita al cerrar '+esc(pv.n)+'</div><p>En el modo encadenado las etapas van en orden: los datos se cargan en el diagnóstico y pasan a la estrategia, de ahí a la arquitectura legal, luego al plan financiero, y todo queda en la gobernanza. No se puede hacer '+esc(VIEWS[k].n.toLowerCase())+' sin haber cerrado '+esc(pv.n.toLowerCase())+'.</p><div class="tools"><button class="btn btn-pri" data-act="nav" data-v="'+pv.k+'">Ir a '+esc(pv.n)+'</button><button class="btn" data-act="modo" data-v="ind">Trabajar en modo independiente</button><button class="btn" data-act="nav" data-v="app-'+k+'">Abrir como app independiente</button></div></div>'+DISC;
 }
@@ -3435,8 +3502,10 @@ document.addEventListener('click',function(e){
   if((WR[a]||a==='delok')&&!canW()){toast('Su rol no permite modificar datos');return}
   if(a==='mclose'){if(e.target===t)closeModal();return}
   if(a==='install'){e.preventDefault();openInstall();return}
+  if(a==='modinst'){doInst(+v,t);return}
+  if(a==='instlater'){S.inst=0;renderWelcome();return}
   if(a==='exitsolo'){e.preventDefault();S.solo=null;renderShell();return}
-  if(a==='modo'){S.modo=v;savePrefs();toast(v==='ind'?'Modo independiente: todas las etapas abiertas':'Modo encadenado: cada etapa se habilita al cerrar la anterior');renderView();return}
+  if(a==='modo'){S.modo=v;savePrefs();toast(v==='ind'?(S.mods<5&&!S.demo?'Modo independiente: abiertos los módulos que ya instaló':'Modo independiente: todas las etapas abiertas'):'Modo encadenado: cada etapa se habilita al cerrar la anterior');renderView();return}
   if(a==='stageclose'){var si=pidx(v),nx=PARTS[si+1];etapas()[v]={fecha:iso(TODAY)};log('Cerró la etapa «'+VIEWS[v].n+'»'+(nx?' y pasó los datos a «'+nx.n+'»':''));toast(nx?'Datos enviados a '+nx.n:'Gobernanza cerrada');renderView();return}
   if(a==='stagereopen'){delete etapas()[v];log('Reabrió la etapa «'+VIEWS[v].n+'»');toast('Etapa reabierta');renderView();return}
   if(a==='figpreset'){var casa=P().assets.find(function(x){return x.cat==='inmueble'});openFig(null,{name:'Protección de la casa para un hijo',tipo:'Donación con cláusulas',estado:'En evaluación',partes:{a:'',b:'',c:'',d:''},bienes:casa?[casa.id]:[],cl:{incom:true,inal:true,inemb:true,rev:true}});return}

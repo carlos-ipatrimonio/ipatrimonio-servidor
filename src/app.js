@@ -141,6 +141,7 @@ function createApp(cfg, db, log = console) {
   async function createOrgWithAdmin({ name, email, passHash, googleSub }) {
     const org = rid('o_'), uid = rid('u_'), now = ts();
     await db.run('INSERT INTO organizaciones (id, nombre, creado) VALUES (?,?,?)', [org, 'Espacio de ' + name, now]);
+    await db.run('INSERT INTO org_modulos (org_id, instalados, actualizado, actualizado_por) VALUES (?,0,?,NULL)', [org, now]);
     await db.run('INSERT INTO usuarios (id, org_id, email, nombre, rol, pass_hash, google_sub, alta) VALUES (?,?,?,?,?,?,?,?)',
       [uid, org, email, name, 'Administrador', passHash || null, googleSub || null, now]);
     return await db.get('SELECT * FROM usuarios WHERE id=?', [uid]);
@@ -241,6 +242,14 @@ function createApp(cfg, db, log = console) {
   }
   async function tiposCambio(org) { return (await db.all('SELECT * FROM tipos_cambio WHERE org_id=? ORDER BY moneda', [org])).map(tcRow); }
 
+  // ---------- Módulos instalados ----------
+  // Se instalan en orden: el N exige el N-1. Una organización sin fila es anterior a esta función y tiene los cinco.
+  const MODULOS = ['El diagnóstico', 'La estrategia', 'La arquitectura legal', 'El plan financiero', 'La gobernanza'];
+  async function modulosInstalados(org) {
+    const r = await db.get('SELECT instalados FROM org_modulos WHERE org_id=?', [org]);
+    return r ? Number(r.instalados) : MODULOS.length;
+  }
+
   async function payload(u) {
     const pats = await db.all('SELECT id, version, datos FROM patrimonios WHERE org_id=? ORDER BY creado', [u.org]);
     const hist = await db.all('SELECT usuario_txt, fecha, texto, patrimonio FROM historial WHERE org_id=? ORDER BY fecha DESC, id DESC LIMIT 1000', [u.org]);
@@ -253,7 +262,8 @@ function createApp(cfg, db, log = console) {
       preferencias: pref ? JSON.parse(pref.datos) : null,
       usuarios: users.map(rowUser),
       tiposCambio: await tiposCambio(u.org),
-      ajustes: await orgAjustes(u.org)
+      ajustes: await orgAjustes(u.org),
+      modulos: await modulosInstalados(u.org)
     };
   }
 
@@ -298,6 +308,21 @@ function createApp(cfg, db, log = console) {
     'GET /api/auth/me': async (req, res, b, u) => u ? { usuario: pubUser(u) } : fail(401, 'Sin sesión.'),
 
     'GET /api/datos': async (req, res, b, u) => payload(u),
+
+    'POST /api/modulos/:id/instalar': async (req, res, b, u, id) => {
+      needWrite(u);
+      const n = Number(id);
+      if (!Number.isInteger(n) || n < 1 || n > MODULOS.length) fail(404, 'Ese módulo no existe.');
+      const tiene = await modulosInstalados(u.org);
+      if (n <= tiene) return { modulos: tiene }; // ya estaba instalado
+      if (n > tiene + 1) fail(409, 'Primero instale el módulo ' + (tiene + 1) + ': ' + MODULOS[tiene] + '.', { modulos: tiene, falta: tiene + 1 });
+      const who = u.name + ' · ' + u.role, now = ts();
+      // La condición sobre el valor anterior evita saltos o registros dobles si dos personas instalan a la vez.
+      const r = await db.run('UPDATE org_modulos SET instalados=?, actualizado=?, actualizado_por=? WHERE org_id=? AND instalados=?', [n, now, who, u.org, n - 1]);
+      if (r.changes) await db.run('INSERT INTO historial (org_id, usuario_id, usuario_txt, fecha, texto, patrimonio) VALUES (?,?,?,?,?,?)',
+        [u.org, u.id, who, now, 'Instaló el módulo ' + n + ': ' + MODULOS[n - 1], null]);
+      return { modulos: await modulosInstalados(u.org) };
+    },
 
     // El cliente manda los valores de ejemplo para no migrar los que nunca se cambiaron.
     'POST /api/tipos-cambio/migrar': async (req, res, b, u) => {
@@ -481,6 +506,8 @@ function createApp(cfg, db, log = console) {
     if (routes[method + ' ' + p]) return [routes[method + ' ' + p], method + ' ' + p, null];
     const m = p.match(/^(\/api\/(?:patrimonios|usuarios))\/([^/]+)$/);
     if (m && routes[method + ' ' + m[1] + '/:id']) return [routes[method + ' ' + m[1] + '/:id'], method + ' ' + m[1] + '/:id', decodeURIComponent(m[2])];
+    const i = p.match(/^\/api\/modulos\/([^/]+)\/instalar$/);
+    if (i && method === 'POST') return [routes['POST /api/modulos/:id/instalar'], 'POST /api/modulos/:id/instalar', i[1]];
     return [null];
   }
 
@@ -560,6 +587,9 @@ function createApp(cfg, db, log = console) {
       if (url.pathname === '/auth/google/callback' && req.method === 'GET') return await googleCallback(req, res, url);
       if (url.pathname === '/salud') { const r = await db.get('SELECT 1 AS ok'); return json(res, 200, { ok: !!r, base: db.kind }); }
       if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
+      // Enlace para instalar un módulo: /instalar/1 … /instalar/5. La app pide ingresar y muestra la pantalla del módulo.
+      const inst = url.pathname.match(/^\/instalar\/([1-5])\/?$/);
+      if (inst) return redirect(res, '/?instalar=' + inst[1]);
       if (seo.handle(req, res, url, headers)) return;
       serveStatic(req, res, url);
     } catch (e) {

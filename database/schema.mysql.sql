@@ -114,3 +114,14 @@ CREATE TABLE IF NOT EXISTS org_ajustes (
   actualizado   DATETIME(3)   NOT NULL,
   CONSTRAINT fk_oa_org FOREIGN KEY (org_id) REFERENCES organizaciones(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Módulos que instaló cada organización. instalados = N significa que tiene los módulos 1 a N: se guarda un solo
+-- número para que no pueda existir un módulo sin el anterior. Las organizaciones que ya existían antes de esta
+-- tabla no tienen fila y conservan los cinco; las nuevas empiezan en 0.
+CREATE TABLE IF NOT EXISTS org_modulos (
+  org_id          VARCHAR(40)   NOT NULL PRIMARY KEY,
+  instalados      INT           NOT NULL DEFAULT 0,
+  actualizado     DATETIME(3)   NOT NULL,
+  actualizado_por VARCHAR(200)  NULL,
+  CONSTRAINT fk_om_org FOREIGN KEY (org_id) REFERENCES organizaciones(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

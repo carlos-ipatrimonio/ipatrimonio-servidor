@@ -38,6 +38,12 @@ ipatrimonio.suempresa.com {
 y en `.env`: `PUBLIC_URL=https://ipatrimonio.suempresa.com`.
 Netlify y similares sirven solo archivos estáticos: **no** sirven para esta versión.
 
+## Módulos y enlaces de descarga
+
+Las cuentas nuevas empiezan sin módulos y los suman de a uno, en orden. Cada módulo tiene su enlace:
+`/instalar/1` a `/instalar/5`. El servidor rechaza un módulo si falta el anterior.
+Las cuentas que ya existían conservan los cinco módulos. La tabla `org_modulos` se crea sola al arrancar.
+
 ## Estructura
 ```
 server.js              arranque (lee .env)
