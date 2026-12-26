@@ -72,6 +72,10 @@ function createApp(cfg, db, log = console) {
   const bcpCfg = Object.assign({ url: (cfg.env && cfg.env.BCP_URL) || BCP_URL }, cfg.bcp || {});
   let bcpCache = null;
   const domains = (cfg.allowedDomains || []).map(d => d.toLowerCase());
+  // Supervisores: correos (variable SUPERVISORES) que pueden MIRAR todas las cuentas, sin cambiar nada.
+  const supervisores = new Set((cfg.supervisores || []).map(s => String(s).trim().toLowerCase()).filter(Boolean));
+  const isSup = u => !!u && supervisores.has(String(u.email || '').toLowerCase());
+  function needSup(u) { if (!isSup(u)) fail(403, 'Solo un supervisor puede ver otras cuentas.'); }
   const attempts = new Map(); // límite de intentos de contraseña: clave ip|correo
 
   // ---------- respuesta ----------
@@ -134,7 +138,7 @@ function createApp(cfg, db, log = console) {
     }
     return { id: s.id, org: s.org_id, email: s.email, name: s.nombre, role: s.rol, tokenHash: s.token_hash, google: !!s.google_sub, password: !!s.pass_hash };
   }
-  const pubUser = u => ({ id: u.id, name: u.name, email: u.email, role: u.role, google: !!u.google, password: !!u.password });
+  const pubUser = u => ({ id: u.id, name: u.name, email: u.email, role: u.role, google: !!u.google, password: !!u.password, sup: isSup(u) });
   const rowUser = r => ({ id: r.id, name: r.nombre, email: r.email, role: r.rol, alta: String(r.alta).slice(0, 10), google: !!r.google_sub, password: !!r.pass_hash });
 
   function domainOk(email) { return !domains.length || domains.includes(email.split('@')[1]); }
@@ -444,6 +448,38 @@ function createApp(cfg, db, log = console) {
       return { ok: true };
     },
 
+    // ---------- Supervisión (solo lectura) ----------
+    'GET /api/supervision/cuentas': async (req, res, b, u) => {
+      needSup(u);
+      const orgs = await db.all('SELECT id, nombre, creado FROM organizaciones ORDER BY creado', []);
+      const out = [];
+      for (const o of orgs) {
+        const adm = await db.all("SELECT nombre, email FROM usuarios WHERE org_id=? AND rol='Administrador' ORDER BY alta", [o.id]);
+        const pats = await db.all('SELECT nombre, actualizado FROM patrimonios WHERE org_id=? ORDER BY creado', [o.id]);
+        let ult = null;
+        for (const p of pats) { const t = parseTs(p.actualizado).toISOString(); if (!ult || t > ult) ult = t; }
+        out.push({ id: o.id, nombre: o.nombre, propia: o.id === u.org, administradores: adm.map(a => ({ nombre: a.nombre, email: a.email })),
+          patrimonios: pats.map(p => p.nombre), actualizado: ult });
+      }
+      return out;
+    },
+
+    'GET /api/supervision/cuentas/:id': async (req, res, b, u, id) => {
+      needSup(u);
+      const o = await db.get('SELECT id, nombre FROM organizaciones WHERE id=?', [id]);
+      if (!o) fail(404, 'Cuenta no encontrada.');
+      const pats = await db.all('SELECT id, version, datos FROM patrimonios WHERE org_id=? ORDER BY creado', [o.id]);
+      const hist = await db.all('SELECT usuario_txt, fecha, texto, patrimonio FROM historial WHERE org_id=? ORDER BY fecha DESC, id DESC LIMIT 1000', [o.id]);
+      // Queda constancia en el historial de la cuenta mirada: sus dueños ven quién la consultó y cuándo.
+      if (o.id !== u.org) await db.run('INSERT INTO historial (org_id, usuario_id, usuario_txt, fecha, texto, patrimonio) VALUES (?,?,?,?,?,?)',
+        [o.id, u.id, u.name + ' · Supervisor', ts(), 'Consultó la cuenta en modo supervisión (solo lectura)', '—']);
+      return {
+        cuenta: { id: o.id, nombre: o.nombre },
+        patrimonios: pats.map(p => ({ id: p.id, version: Number(p.version), datos: JSON.parse(p.datos) })),
+        historial: hist.map(h => ({ fecha: parseTs(h.fecha).toISOString(), u: h.usuario_txt, x: h.texto, p: h.patrimonio }))
+      };
+    },
+
     'GET /api/usuarios': async (req, res, b, u) => (await db.all('SELECT * FROM usuarios WHERE org_id=? ORDER BY alta', [u.org])).map(rowUser),
 
     'POST /api/usuarios': async (req, res, b, u) => {
@@ -506,6 +542,8 @@ function createApp(cfg, db, log = console) {
     if (routes[method + ' ' + p]) return [routes[method + ' ' + p], method + ' ' + p, null];
     const m = p.match(/^(\/api\/(?:patrimonios|usuarios))\/([^/]+)$/);
     if (m && routes[method + ' ' + m[1] + '/:id']) return [routes[method + ' ' + m[1] + '/:id'], method + ' ' + m[1] + '/:id', decodeURIComponent(m[2])];
+    const sv = p.match(/^\/api\/supervision\/cuentas\/([^/]+)$/);
+    if (sv && method === 'GET') return [routes['GET /api/supervision/cuentas/:id'], 'GET /api/supervision/cuentas/:id', decodeURIComponent(sv[1])];
     const i = p.match(/^\/api\/modulos\/([^/]+)\/instalar$/);
     if (i && method === 'POST') return [routes['POST /api/modulos/:id/instalar'], 'POST /api/modulos/:id/instalar', i[1]];
     return [null];

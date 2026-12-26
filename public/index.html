@@ -668,7 +668,7 @@ var USERS=[],CFG={google:false,registro:true};
 /* ---------- Servidor: API, sesión y guardado en MySQL ---------- */
 function api(method,url,body,opt){
   opt=opt||{};
-  if(S.demo&&method!=='GET'&&url!=='/api/auth/logout'){var de=new Error('En el modo de ejemplo no se guarda nada. Salga del ejemplo para trabajar con sus datos.');de.status=-1;return Promise.reject(de)}
+  if(S.demo&&method!=='GET'&&url!=='/api/auth/logout'){var de=new Error(S.sup?'En supervisión solo se puede mirar: no se cambia nada. Toque «Volver a mi cuenta» para trabajar con sus datos.':'En el modo de ejemplo no se guarda nada. Salga del ejemplo para trabajar con sus datos.');de.status=-1;return Promise.reject(de)}
   var o={method:method,credentials:'same-origin',cache:'no-store',headers:{'X-iPatrimonio':'1','Accept':'application/json'}};
   if(body!==undefined){o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);if(o.body.length<60000)o.keepalive=true}
   return fetch(url,o).then(function(r){return r.text().then(function(t){var d={};try{d=t?JSON.parse(t):{}}catch(x){}
@@ -679,7 +679,7 @@ function api(method,url,body,opt){
 function initials(n){return String(n||'?').trim().split(/\s+/).slice(0,2).map(function(x){return x.charAt(0).toUpperCase()}).join('')||'?'}
 function admins(){return USERS.filter(function(u){return u.role==='Administrador'})}
 function enter(u){
-  S.user={id:u.id,name:u.name,role:u.role,email:u.email,google:!!u.google};
+  S.user={id:u.id,name:u.name,role:u.role,email:u.email,google:!!u.google,sup:!!u.sup};
   fixPid();
   S.inst=takeInst();
   if(!S.pid){renderWelcome();return}
@@ -708,7 +708,7 @@ function boot(){
 }
 function reloadFromServer(silent){
   if(S.demo)return Promise.resolve();
-  return api('GET','/api/datos').then(function(d){var v=S.view,pid=S.pid;applyServer(d);if(pid&&DB[pid]&&!DB[pid].baja)S.pid=pid;S.user={id:d.usuario.id,name:d.usuario.name,role:d.usuario.role,email:d.usuario.email,google:!!d.usuario.google};fixPid();if(!S.pid){renderWelcome();return}S.view=v;renderShell()},function(e){if(!silent&&e.status!==401)toast(e.message)});
+  return api('GET','/api/datos').then(function(d){var v=S.view,pid=S.pid;applyServer(d);if(pid&&DB[pid]&&!DB[pid].baja)S.pid=pid;S.user={id:d.usuario.id,name:d.usuario.name,role:d.usuario.role,email:d.usuario.email,google:!!d.usuario.google,sup:!!d.usuario.sup};fixPid();if(!S.pid){renderWelcome();return}S.view=v;renderShell()},function(e){if(!silent&&e.status!==401)toast(e.message)});
 }
 function renderOffline(msg){
   $('#app').innerHTML='<div class="login">'+loginArt()+'<section class="login-panel"><div class="login-card"><h2>Sin conexión</h2><p class="mut">'+esc(msg||'No se pudo conectar con el servidor de iPatrimonio.')+' Sus datos están seguros en la base de datos; vuelva a intentar cuando tenga conexión.</p><button class="btn btn-pri" data-act="retry">Reintentar</button></div></section></div><div id="overlay"></div>';
@@ -857,7 +857,7 @@ function renderShell(){
   var nav=navHtml();
   var opts=activePats().map(function(k){return '<option value="'+k+'"'+(k===S.pid?' selected':'')+'>'+esc(DB[k].name)+'</option>'}).join('');
   $('#app').innerHTML=
-  '<div class="app"><aside class="side" id="side"><div class="brand"><span class="brand-mark">'+ic('activos')+'</span>iPatrimonio</div>'+(S.demo?'<div style="padding:0 8px;margin-top:-10px;font-size:12px;color:#E2B04F;font-weight:700">EJEMPLO · datos ficticios</div>':'')+
+  '<div class="app"><aside class="side" id="side"><div class="brand"><span class="brand-mark">'+ic('activos')+'</span>iPatrimonio</div>'+(S.demo?'<div style="padding:0 8px;margin-top:-10px;font-size:12px;color:#E2B04F;font-weight:700">'+(S.sup?'SUPERVISIÓN · solo lectura':'EJEMPLO · datos ficticios')+'</div>':'')+
   '<div class="side-ctl"><button class="btn btn-sm" id="sideclose" data-act="closeside" aria-controls="side"><span aria-hidden="true">✕</span><span class="tx"> Cerrar menú</span></button>'+
   '<button class="sw" id="menufijo" role="switch" aria-checked="false" data-act="menufijo"><span class="sw-k" aria-hidden="true"></span><span>Mantener el menú abierto</span><span class="sw-t">No</span></button>'+
   '<small id="menufijo-x"></small></div>'+(S.solo?'<div style="padding:0 8px;margin-top:-10px;font-size:12px;color:#D4AF72">App independiente · '+esc(VIEWS[S.solo].n)+'</div>':'')+'<nav class="nav" aria-label="Módulos">'+nav+'</nav>'+
@@ -886,7 +886,7 @@ function navHtml(){
   if(S.solo)return '<div class="nav-h">Esta app</div>'+navItem(S.solo)+'<div class="nav-h">Apoyo</div>'+navItem('informes')+'<a href="#" data-act="install">'+ic('phone')+'<span>Instalar y respaldo</span></a><a href="#" data-act="exitsolo">'+ic('out')+'<span>Abrir iPatrimonio completo</span></a><a href="#" data-act="tourstart">'+ic('informes')+'<span>Guía de la app</span></a>';
   var n='<div class="nav-h">Resumen</div>'+navItem('dashboard')+'<div class="nav-h">Plan de estructuración</div><div class="modo" role="group" aria-label="Modo de trabajo"><button data-act="modo" data-v="enc" class="'+(S.modo!=='ind'?'on':'')+'" title="Cada etapa se habilita al cerrar la anterior">Encadenado</button><button data-act="modo" data-v="ind" class="'+(S.modo==='ind'?'on':'')+'" title="Todas las etapas abiertas">Independiente</button></div>';
   PARTS.forEach(function(p){n+=navItem(p.k)});
-  return n+'<div class="nav-h">Apoyo</div>'+navItem('informes')+navItem('altasbajas')+'<a href="#" data-act="install">'+ic('phone')+'<span>Instalar y respaldo</span></a><div class="nav-h">Aprender</div><a href="#" data-act="tourstart" id="nav-tour">'+ic('informes')+'<span>Guía de la app</span></a>'+(S.demo?'<a href="#" data-act="demoexit" class="on-demo">'+ic('out')+'<span>Salir del ejemplo</span></a>':'<a href="#" data-act="demoenter" id="nav-demo">'+ic('dashboard')+'<span>Ver un ejemplo</span></a>');
+  return n+'<div class="nav-h">Apoyo</div>'+navItem('informes')+navItem('altasbajas')+'<a href="#" data-act="install">'+ic('phone')+'<span>Instalar y respaldo</span></a>'+(S.user&&S.user.sup?'<a href="#" data-act="supopen" id="nav-sup">'+ic('people')+'<span>Supervisión de cuentas</span></a>':'')+'<div class="nav-h">Aprender</div><a href="#" data-act="tourstart" id="nav-tour">'+ic('informes')+'<span>Guía de la app</span></a>'+(S.demo?'<a href="#" data-act="demoexit" class="on-demo">'+ic('out')+'<span>'+(S.sup?'Volver a mi cuenta':'Salir del ejemplo')+'</span></a>':'<a href="#" data-act="demoenter" id="nav-demo">'+ic('dashboard')+'<span>Ver un ejemplo</span></a>');
 }
 function dueList(){return P().liabs.filter(function(l){return days(l)<=120}).sort(function(a,b){return days(a)-days(b)})}
 var VT={cur:null,prev:null};
@@ -1433,7 +1433,7 @@ var RT=['Escritura','Registro público','Notificación a bancos','Contrato','Otr
 var LBL={y:'la regalía',a:'el activo',l:'el pasivo',h:'al beneficiario',g:'la meta',m:'el flujo de efectivo',v:'el elemento de gobernanza',f:'el movimiento de caja',r:'el riesgo',t:'la operación',n:'la propuesta',e:'la entidad',x:'la figura jurídica',c:'el objetivo propio',j:'el modelo de persona jurídica',s:'el seguro o acción',o:'la obligación'};
 var ROLES=['Administrador','Analista','Lector','Auditor'];
 var WR={psnew:1,psacc:1,newflowa:1,newriska:1,facil:0,titedit:1,stageclose:1,stagereopen:1,figpreset:1,cvsave:1,restore:1,new:1,edit:1,del:1,newlink:1,dellink:1,mstat:1,applyflow:1,newch:1,ebaja:1,ereac:1,patnew:1,patedit:1,patbaja:1,patreac:1,patdel:1,patdelok:1,ratereset:1,baja:1,reac:1,bdel:1,bdelok:1,newgasto:1,editlink:1,negodel:1,titdel:1,titdelok:1};
-function canW(){return !!S.user&&(!!S.demo||S.user.role==='Administrador'||S.user.role==='Analista')}
+function canW(){if(S.sup)return false;return !!S.user&&(!!S.demo||S.user.role==='Administrador'||S.user.role==='Analista')}
 function canHist(){return !!S.user&&(S.user.role==='Administrador'||S.user.role==='Auditor')}
 function applyLocks(){
   if(canW())return;
@@ -3551,6 +3551,8 @@ document.addEventListener('click',function(e){
   if(a==='acat'){S.acat=v;renderView();return}
   if(a==='demoenter'){e.preventDefault();closeModal();enterDemo();return}
   if(a==='demoexit'){e.preventDefault();tourEnd();exitDemo();return}
+  if(a==='supopen'){e.preventDefault();openSup();return}
+  if(a==='supver'){e.preventDefault();enterSup(t.dataset.id);return}
   if(a==='tourstart'){e.preventDefault();closeModal();if(drawerMode())closeMenu();tourStart();return}
   if(a==='tournext'){tourGo(S.tour+1);return}
   if(a==='tourprev'){tourGo(S.tour-1);return}
@@ -4111,16 +4113,59 @@ function enterDemo(view){
 }
 function exitDemo(silent){
   if(!S.demo)return;
+  var eraSup=!!S.sup;S.sup=null;
   DB=REAL.DB;LOG=REAL.LOG;S.pid=REAL.pid;S.modo=REAL.modo;S.demo=false;var v=REAL.view;REAL=null;S.solo=null;S.aq='';S.lq='';S.acat='todos';S.sel=null;S.cvsel=null;S.dsel=null;
   if(silent)return;
   fixPid();S.view=v&&VIEWS[v]?v:'dashboard';
   try{history.replaceState(null,'',location.pathname+(S.pid?'#'+S.view:''))}catch(x){}
   if(S.pid)renderShell();else renderWelcome();
-  toast('Volvió a sus datos reales. El ejemplo no cambió nada.');
+  toast(eraSup?'Volvió a su cuenta. En la supervisión no se cambió nada.':'Volvió a sus datos reales. El ejemplo no cambió nada.');
 }
 function demoBar(){
   if(!S.demo)return '';
+  if(S.sup)return '<div class="demo-bar" role="status"><b>Supervisión · solo lectura.</b> <span>Está viendo la cuenta «'+esc(S.sup.nombre)+'». Puede mirar todo, pero no se puede cambiar nada.</span><button class="btn btn-sm" data-act="supopen">Ver otra cuenta</button><button class="btn btn-sm" data-act="demoexit">Volver a mi cuenta</button></div>';
   return '<div class="demo-bar" role="status"><b>Modo de ejemplo.</b> <span>Estos datos son ficticios. Lo que cambie aquí no se guarda y no toca sus datos reales.</span><button class="btn btn-sm" data-act="demoexit">Salir del ejemplo y volver a mis datos</button></div>';
+}
+
+/* ---------- Supervisión: mirar otras cuentas sin cambiar nada ----------
+   Solo para correos habilitados en el servidor (variable SUPERVISORES). Usa el mismo aislamiento que el
+   modo de ejemplo: los datos propios se apartan en REAL, S.demo bloquea toda escritura en api() y en el
+   guardado, y canW() es falso para que las pantallas queden en solo lectura. */
+function fmtFecha(iso){if(!iso)return '—';var d=new Date(iso),p=function(v){return String(v).padStart(2,'0')};return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()}
+function openSup(){
+  if(!S.user||!S.user.sup){toast('Su usuario no tiene permiso de supervisión.');return}
+  $('#overlay').innerHTML='<div class="modal-bg" data-act="mclose"><div class="modal" role="dialog" aria-modal="true" aria-label="Supervisión de cuentas" style="max-width:860px"><h2>Supervisión de cuentas</h2><p class="mut">Cargando las cuentas…</p></div></div>';
+  api('GET','/api/supervision/cuentas').then(function(list){
+    var rows=list.map(function(c){
+      var adm=(c.administradores||[]).map(function(a){return esc(a.nombre)+'<div class="mut" style="font-size:12px">'+esc(a.email)+'</div>'}).join('')||'—';
+      var pats=(c.patrimonios||[]).length?(c.patrimonios||[]).map(esc).join('<br>'):'<span class="mut">Sin patrimonios</span>';
+      var ver=c.propia?'':(c.patrimonios||[]).length?'<button class="btn btn-sm btn-pri" data-act="supver" data-id="'+esc(c.id)+'">Ver</button>':'';
+      return '<tr><td>'+esc(c.nombre)+(c.propia?'<div class="mut" style="font-size:12px">(es su propia cuenta)</div>':'')+'</td><td>'+adm+'</td><td>'+pats+'</td><td>'+fmtFecha(c.actualizado)+'</td><td>'+ver+'</td></tr>';
+    }).join('');
+    var m=$('#overlay .modal');if(!m)return;
+    m.innerHTML='<h2>Supervisión de cuentas</h2><p>Estas son todas las cuentas de iPatrimonio. Toque «Ver» para mirar una. <b>Es solo lectura:</b> no se puede cambiar nada, y en el historial de esa cuenta queda anotado que usted la consultó.</p>'+
+      '<div class="tbl-wrap" style="max-height:60vh;overflow:auto"><table style="min-width:620px"><thead><tr><th>Cuenta</th><th>Administrador</th><th>Patrimonios</th><th>Último cambio</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+      '<div class="m-acts"><button class="btn" data-act="mclose2">Cerrar</button></div>';
+  },function(e){var m=$('#overlay .modal');if(m)m.innerHTML='<h2>Supervisión de cuentas</h2><p>'+esc(e.message)+'</p><div class="m-acts"><button class="btn" data-act="mclose2">Cerrar</button></div>'});
+}
+function enterSup(id){
+  api('GET','/api/supervision/cuentas/'+encodeURIComponent(id)).then(function(d){
+    var nd={};(d.patrimonios||[]).forEach(function(p){nd[p.id]=p.datos});
+    var ids=Object.keys(nd).filter(function(k){return !nd[k].baja});
+    if(!ids.length){toast('Esa cuenta no tiene patrimonios para mirar.');return}
+    tourEnd();closeModal();
+    if(S.demo&&!S.sup)exitDemo(true);
+    // Primero se termina de guardar lo propio; recién después se pasa a solo lectura.
+    return Promise.resolve(S.demo?null:syncNow()).then(function(){
+    if(!S.demo)REAL={DB:DB,LOG:LOG,pid:S.pid,modo:S.modo,view:S.view};
+    DB=nd;LOG=(d.historial||[]).map(function(h){return {t:fmtT(h.fecha),u:h.u,x:h.x,p:h.p||'—',f:h.fecha}});
+    S.demo=true;S.sup={id:d.cuenta.id,nombre:d.cuenta.nombre};S.modo='ind';S.pid=ids[0];
+    S.view='dashboard';S.solo=null;S.aq='';S.lq='';S.acat='todos';S.sel=null;S.cvsel=null;S.dsel=null;
+    try{history.replaceState(null,'',location.pathname+'#dashboard')}catch(x){}
+    renderShell();
+    toast('Está mirando la cuenta «'+d.cuenta.nombre+'». Es solo lectura: no se cambia nada.');
+    });
+  },function(e){toast(e.message)});
 }
 
 /* ---------- Guía: cómo funciona la app ----------

@@ -25,6 +25,7 @@ const cfg = {
   publicUrl: E.PUBLIC_URL || 'http://localhost:' + (E.PORT || 3000),
   allowSignup: E.PERMITIR_REGISTRO === undefined ? true : yes(E.PERMITIR_REGISTRO),
   allowedDomains: (E.DOMINIOS_PERMITIDOS || '').split(',').map(s => s.trim()).filter(Boolean),
+  supervisores: (E.SUPERVISORES || '').split(',').map(s => s.trim()).filter(Boolean),
   google: { clientId: E.GOOGLE_CLIENT_ID, clientSecret: E.GOOGLE_CLIENT_SECRET, authUrl: E.GOOGLE_AUTH_URL, tokenUrl: E.GOOGLE_TOKEN_URL },
   db: E.DB_DRIVER === 'sqlite'
     ? { driver: 'sqlite', file: E.SQLITE_FILE || path.join(__dirname, 'datos-prueba.sqlite') }
