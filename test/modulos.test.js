@@ -32,28 +32,27 @@ async function cuenta(email) {
   return c;
 }
 
-test('una cuenta nueva empieza sin módulos y ninguno se instala sin el anterior', async () => {
+test('una cuenta nueva empieza sin módulos; el usuario instala solo el 1 y del 2 en adelante los abre el asesor', async () => {
   const c = await cuenta('orden@x.com');
   assert.strictEqual(await c.tiene(), 0);
-  for (let n = 1; n <= 5; n++) {
-    for (let salto = n + 1; salto <= 5; salto++) {
-      const r = await c.inst(salto);
-      assert.strictEqual(r.status, 409, `el ${salto} no debe instalarse con ${n - 1} instalados`);
-      assert.strictEqual(r.body.falta, n);
-    }
-    assert.strictEqual(await c.tiene(), n - 1);
+  for (let n = 2; n <= 5; n++) {
     const r = await c.inst(n);
-    assert.strictEqual(r.status, 200); assert.strictEqual(r.body.modulos, n);
+    assert.strictEqual(r.status, 403, `el ${n} no debe instalarlo el usuario`);
+    assert.strictEqual(r.body.asesor, true);
   }
-  assert.strictEqual(await c.tiene(), 5);
+  const r = await c.inst(1);
+  assert.strictEqual(r.status, 200); assert.strictEqual(r.body.modulos, 1);
+  assert.strictEqual((await c.inst(2)).status, 403);
+  assert.match((await c.inst(2)).body.error, /asesor/);
+  assert.strictEqual(await c.tiene(), 1);
 });
 
 test('repetir una instalación no cambia nada ni la anota dos veces', async () => {
   const c = await cuenta('repetir@x.com');
-  await c.inst(1); await c.inst(2);
-  assert.deepStrictEqual((await c.inst(1)).body, { modulos: 2 });
+  await c.inst(1); await c.inst(1);
+  assert.deepStrictEqual((await c.inst(1)).body, { modulos: 1 });
   const h = (await c.req('GET', '/api/datos')).body.historial.filter(x => /^Instaló el módulo/.test(x.x));
-  assert.strictEqual(h.length, 2);
+  assert.strictEqual(h.length, 1);
 });
 
 test('módulos inexistentes, sin sesión y roles de lectura se rechazan', async () => {

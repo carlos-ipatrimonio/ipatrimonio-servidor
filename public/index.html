@@ -1,4 +1,83 @@
-<!doctype html><html lang="es-PY"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html lang="es-PY"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* ---------- Diseño simple (usuario normal): una acción por pantalla, letra grande, pocos datos ---------- */
+:root{--lb-azul:#143f9e;--lb-deep:#0f3180;--lb-lad:#c24a2a;--lb-tierra:#97472f;--lb-arena:#efd3a0}
+.topbrand{display:none;text-decoration:none;align-items:center;gap:8px;font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--fg);white-space:nowrap}
+.topbrand .brand-mark{border-color:var(--lb-azul);color:var(--lb-azul)}
+.app.simple .topbrand{display:flex}
+@media (min-width:901px){.app.simple:not(.side-float):not(.side-hidden) .topbrand{display:none}}
+.app.simple .top .search,.app.simple .top [data-act=patmgr],.app.simple .top [data-act=nav][data-v=dashboard],.app.simple .top #cursel,.app.simple .top #tcbtn,.app.simple .top #facilbtn,.app.simple .top [data-act=theme],.app.simple .top .bell{display:none!important}
+.app.simple.onepat .top #psel{display:none}
+.app.simple #menufijo,.app.simple #menufijo-x{display:none!important}
+.sx{max-width:620px}
+.sx-hi{font-family:var(--font-display);font-size:36px;font-weight:700;line-height:1.1;margin:8px 0 18px}
+.sx-guia{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px}
+.sx-f{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px var(--lb-arena);background:#fff}
+.sx-guia b{display:block;font-size:17px;margin-bottom:2px}
+.sx-guia p{font-size:20px;line-height:1.4;margin:0}
+.sx-btn{display:block;width:100%;text-align:center;background:var(--lb-lad);color:#fff;font-family:var(--font-body);font-size:22px;font-weight:700;padding:20px 12px;border-radius:14px;border:0;border-bottom:5px solid var(--lb-tierra);cursor:pointer;margin:0 0 14px}
+.sx-btn.az{background:var(--lb-azul);border-bottom-color:var(--lb-deep)}
+.sx-btn:hover{filter:brightness(1.06)}.sx-btn:focus-visible,.sx-link:focus-visible{outline:3px solid var(--lb-arena);outline-offset:3px}
+.sx-link{display:block;width:100%;text-align:center;font-size:19px;color:var(--lb-azul);background:none;border:0;text-decoration:underline;cursor:pointer;margin:0 0 14px;font-family:var(--font-body)}
+:root[data-theme=dark] .sx-link{color:#9db8ff}
+.sx-pasos{display:flex;gap:6px;justify-content:center;margin:18px 0 8px}
+.sx-pasos i{display:block;width:52px;height:20px;border-radius:3px;background:var(--line);border:1px dashed var(--muted)}
+.sx-pasos i.on{background:var(--lb-lad);border:0;box-shadow:inset 0 -3px 0 var(--lb-tierra)}
+.sx-pasos i.ok{background:var(--lb-tierra);border:0}
+.sx-ptx{text-align:center;font-size:17px;color:var(--muted);margin:0}
+.sx-cards{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}
+@media (max-width:900px){.sx-cards{grid-template-columns:minmax(0,1fr)}}
+.sx-c{border-radius:16px;padding:16px 18px;color:#fff;background:var(--lb-azul);min-width:0}
+.sx-c small{display:block;font-size:17px;opacity:.92}
+.sx-c strong{display:block;font-family:var(--font-display);font-size:31px;font-weight:700;line-height:1.15;margin-top:4px;overflow-wrap:anywhere}
+.sx-c.neto{background:var(--lb-deep);box-shadow:inset 0 0 0 3px var(--lb-arena)}
+.sx-c.neto strong{color:var(--lb-arena)}
+.sx-det{margin:4px 0 16px}
+.sx-det>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:16px 18px;font-size:20px;font-weight:700;cursor:pointer}
+.sx-det>summary::-webkit-details-marker{display:none}
+.sx-det>summary::after{content:'▾';color:var(--lb-lad);font-size:24px;line-height:1}
+.sx-det[open]>summary::after{content:'▴'}
+.sx-det[open]>summary{margin-bottom:18px}
+.nlock2{display:flex;align-items:center;gap:10px;margin:6px 0;padding:14px 12px;border:1px dashed rgba(255,255,255,.35);border-radius:10px;color:rgba(255,255,255,.78);font-size:16px}
+.nlock2 svg{width:18px;height:18px;flex:none}
+/* Computadora: todo centrado, cuadros más grandes y Legacy al lado del botón */
+.sx-page{max-width:1120px;width:100%;container-type:inline-size}
+@container (max-width:860px){.sx-cards{grid-template-columns:minmax(0,1fr)}.sx-c strong{font-size:31px!important;white-space:normal}.sx-next{grid-template-columns:minmax(0,1fr)!important}}
+.sx-h2{font-size:30px}
+.sx-next{max-width:620px}
+@media (min-width:901px){
+  .app.simple .main{display:flex;flex-direction:column;min-height:100vh}
+  .app.simple .main>.view{flex:1 0 auto;width:100%}
+  .sx-page{margin:0 auto}
+  .sx-h2{font-size:38px;margin:12px 0 22px}
+  .sx-wel{max-width:720px;margin:7vh auto 0}
+  .sx-wel .sx-hi{font-size:48px;margin-bottom:24px}
+  .sx-wel .sx-guia{padding:22px}
+  .sx-wel .sx-guia p{font-size:22px}
+  .sx-wel .sx-btn{font-size:24px;padding:24px 12px}
+  .sx-f{width:72px;height:72px}
+  .sx-cards{gap:18px;margin-bottom:18px}
+  .sx-c{padding:24px 26px;border-radius:18px}
+  .sx-c small{font-size:18px}
+  .sx-c strong{font-size:clamp(24px,3cqi,36px);margin-top:8px;white-space:nowrap}
+  .sx-det>summary{padding:18px 22px}
+  .sx-next{max-width:none;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px;align-items:stretch;margin-top:6px}
+  .sx-next .sx-guia{margin:0}
+  .sx-next .sx-btn{margin:0;display:flex;align-items:center;justify-content:center}
+}
+.orden-h{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.orden-h>div:last-child{flex:1;min-width:0}
+.orden-n{flex:none;width:92px;height:92px;border-radius:50%;border:6px solid var(--lb-azul);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.orden-n b{font-family:var(--font-display);font-size:34px}.orden-n span{font-size:13px;color:var(--muted)}
+.orden-bar{margin:6px 0}.orden-bar .p-good{background:#2e8b57}.orden-bar .p-warn{background:#d28e05}.orden-bar .p-bad{background:var(--lb-lad)}
+.orden-l{display:grid;gap:8px}
+.orden-i{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;flex-wrap:wrap}
+.orden-i>div{flex:1;min-width:180px}.orden-i b{display:block;font-size:16px}.orden-i small{display:block}
+.orden-k{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+.orden-i.ok .orden-k{background:#2e8b57;border-color:#2e8b57}
+.orden-p{font-weight:700;white-space:nowrap}
+.mcf2{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 16px 24px;margin-top:28px;border-top:1px solid var(--line);color:var(--fg);font-size:15px}
+.mcf2 img{width:40px;height:40px;border-radius:50%;background:#fff;flex:none}.mcf2 b{font-weight:600}
+</style>
 <!--SEO-->
 <meta name="theme-color" content="#0B1F3A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="iPatrimonio"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -52,7 +131,8 @@ input,select{font:inherit;color:inherit}
 .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* Login */
-.login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;background:var(--navy)}
+.login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr auto;background:var(--navy)}
+.mcf{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:14px max(16px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) 56px;background:#0B1F3A;color:#fff;font-size:15px}.mcf img{display:block;flex:none;width:52px;height:52px;border-radius:50%;background:#fff}.mcf b{font-weight:600}
 .login-art{padding:56px 56px;display:flex;flex-direction:column;justify-content:space-between;color:#E9EEF7;background:linear-gradient(160deg,#0B1F3A 0%,#16315B 100%);min-width:0}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:26px;font-weight:600;letter-spacing:.02em}
 .brand-mark{width:30px;height:30px;border:1.5px solid #D4AF72;border-radius:7px;display:grid;place-items:center;color:#D4AF72}
@@ -298,6 +378,7 @@ textarea.inp{min-height:90px;resize:vertical;font:inherit}
   .scrim.open{display:block;position:fixed;inset:0;background:rgba(6,14,28,.5);z-index:45}
   .login{grid-template-columns:1fr}
   .login-art{padding:28px 20px;gap:24px}
+  .mcf{padding-left:20px}
   .g2b{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:560px){
@@ -702,7 +783,7 @@ function applyServer(d){
   LOADED=Date.now();
 }
 function boot(){
-  $('#app').innerHTML='<div class="login">'+loginArt()+'<section class="login-panel"><div class="login-card"><h2>Conectando…</h2><p class="mut">Cargando sus datos desde el servidor.</p></div></section></div><div id="overlay"></div>';
+  $('#app').innerHTML='<div class="login">'+loginArt()+'<section class="login-panel"><div class="login-card"><h2>Conectando…</h2><p class="mut">Cargando sus datos desde el servidor.</p></div></section>'+mcFoot()+'</div><div id="overlay"></div>';
   api('GET','/api/config',undefined,{auth:true}).then(function(c){CFG=c},function(){}).then(function(){return api('GET','/api/datos',undefined,{auth:true})})
    .then(function(d){applyServer(d);enter(d.usuario)},function(e){if(e.status===401)renderLogin();else renderOffline(e.message)});
 }
@@ -711,7 +792,7 @@ function reloadFromServer(silent){
   return api('GET','/api/datos').then(function(d){var v=S.view,pid=S.pid;applyServer(d);if(pid&&DB[pid]&&!DB[pid].baja)S.pid=pid;S.user={id:d.usuario.id,name:d.usuario.name,role:d.usuario.role,email:d.usuario.email,google:!!d.usuario.google,sup:!!d.usuario.sup};fixPid();if(!S.pid){renderWelcome();return}S.view=v;renderShell()},function(e){if(!silent&&e.status!==401)toast(e.message)});
 }
 function renderOffline(msg){
-  $('#app').innerHTML='<div class="login">'+loginArt()+'<section class="login-panel"><div class="login-card"><h2>Sin conexión</h2><p class="mut">'+esc(msg||'No se pudo conectar con el servidor de iPatrimonio.')+' Sus datos están seguros en la base de datos; vuelva a intentar cuando tenga conexión.</p><button class="btn btn-pri" data-act="retry">Reintentar</button></div></section></div><div id="overlay"></div>';
+  $('#app').innerHTML='<div class="login">'+loginArt()+'<section class="login-panel"><div class="login-card"><h2>Sin conexión</h2><p class="mut">'+esc(msg||'No se pudo conectar con el servidor de iPatrimonio.')+' Sus datos están seguros en la base de datos; vuelva a intentar cuando tenga conexión.</p><button class="btn btn-pri" data-act="retry">Reintentar</button></div></section>'+mcFoot()+'</div><div id="overlay"></div>';
 }
 function onAuthLost(){if(!S.user)return;tourEnd();exitDemo(true);S.user=null;clearData();VER={};LAST={};LOGSENT=new Set();USERS=[];closeModal();toast('Su sesión terminó. Vuelva a iniciar sesión.');renderLogin()}
 /* Guardado: cada cambio se compara con lo último confirmado por el servidor y se envía solo lo modificado. */
@@ -759,10 +840,13 @@ document.addEventListener('visibilitychange',function(){
   if(Date.now()-LOADED>60000&&!SYNC.busy&&!isDirty()&&!$('#overlay').innerHTML)reloadFromServer(true);
 });
 setInterval(function(){if(S.user&&!SYNC.busy&&isDirty())schedSync(0)},15000);
+function mcFoot(){return '<footer class="mcf"><img src="/multicont.png" width="52" height="52" alt="Logo de Multicont"><b>Un producto de Multicont</b></footer>'}
 function loginArt(){return '<section class="login-art"><div class="brand"><span class="brand-mark">'+ic('activos')+'</span>iPatrimonio</div><div><h1>Todo su patrimonio, ordenado en un solo lugar.</h1><p>Organice bienes y deudas, visualice quién es titular de qué, y planifique la continuidad de su patrimonio: diagnóstico, estrategia, arquitectura legal, plan financiero y gobernanza.</p></div><div class="login-foot">Sus datos se guardan en el servidor y se recuperan al iniciar sesión desde cualquier equipo.<nav class="login-links" aria-label="Información" style="margin-top:12px;display:flex;gap:14px;flex-wrap:wrap"><a href="/que-es-ipatrimonio" style="color:#D4AF72">Qué es iPatrimonio</a><a href="/como-funciona" style="color:#D4AF72">Cómo funciona</a><a href="/preguntas-frecuentes" style="color:#D4AF72">Preguntas frecuentes</a><a href="/glosario" style="color:#D4AF72">Glosario</a></nav></div></section>'}
 var GERR={google_no_configurado:'El inicio de sesión con Google todavía no está configurado en este servidor.',google_cancelado:'Se canceló el inicio de sesión con Google.',google_estado:'La solicitud de Google venció o no es válida. Intente de nuevo.',google_token:'Google no confirmó la identidad. Intente de nuevo.',google_correo:'Su cuenta de Google no tiene un correo verificado.',google_otro:'Ese correo ya está vinculado a otra cuenta de Google.',registro_cerrado:'Su cuenta no tiene acceso. Pida a un administrador que lo agregue con este correo.'};
 function gBtn(){return CFG.google?'<a class="btn" id="gbtn" href="/auth/google?keep=1" style="justify-content:center;gap:10px;text-decoration:none;color:inherit"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar con Google</a><div class="mut" style="text-align:center;font-size:12px">o con su correo y contraseña</div>':''}
 function renderLogin(mode){
+  // /?cuenta=nueva abre directo el formulario para crear la cuenta (una sola vez).
+  if(!mode&&CFG.registro&&/[?&]cuenta=nueva(&|$)/.test(location.search)){mode='reg';try{history.replaceState(null,'',location.pathname+location.hash)}catch(x){}}
   var q=new URLSearchParams(location.search),ge=q.get('error'),gmsg=ge?(GERR[ge]||'No se pudo iniciar sesión con Google.'):'';
   if(ge){try{history.replaceState(null,'',location.pathname+location.hash)}catch(x){}}
   var pi=pendInst();
@@ -774,7 +858,7 @@ function renderLogin(mode){
      '<div class="field"><label for="em">Correo electrónico</label><input class="inp" id="em" type="email" autocomplete="username" maxlength="120"><div class="err" id="em-e"></div></div>'+
      '<div class="field"><label for="pw">Contraseña</label><input class="inp" id="pw" type="password" autocomplete="new-password"><div class="err" id="pw-e"></div></div>'+
      '<div class="field"><label for="pw2">Repita la contraseña</label><input class="inp" id="pw2" type="password" autocomplete="new-password"><div class="err" id="pw2-e"></div></div>'+
-     '<button class="btn btn-pri" type="submit">Crear cuenta e ingresar</button><button class="btn" type="button" data-act="tolog">Ya tengo cuenta</button></form></section></div><div id="overlay"></div>';
+     '<button class="btn btn-pri" type="submit">Crear cuenta e ingresar</button><button class="btn" type="button" data-act="tolog">Ya tengo cuenta</button></form></section>'+mcFoot()+'</div><div id="overlay"></div>';
     $('#lf').addEventListener('submit',function(e){
       e.preventDefault();var nm=$('#nm').value.trim(),em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value,ok=true,btn=e.target.querySelector('[type=submit]');
       ['nm','em','pw','pw2'].forEach(function(k){$('#'+k+'-e').textContent=''});
@@ -791,7 +875,7 @@ function renderLogin(mode){
    '<div class="field"><label for="em">Correo electrónico</label><input class="inp" id="em" type="email" autocomplete="username"><div class="err" id="em-e"></div></div>'+
    '<div class="field"><label for="pw">Contraseña</label><input class="inp" id="pw" type="password" autocomplete="current-password"><div class="err" id="pw-e"></div></div>'+
    '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="keep" checked> Mantener la sesión iniciada en este equipo</label>'+
-   '<button class="btn btn-pri" type="submit">Ingresar</button>'+(CFG.registro?'<button class="btn" type="button" data-act="toreg">Crear una cuenta nueva</button>':'')+'<button class="btn" type="button" data-act="forgot">¿Olvidó su contraseña?</button><div id="fg" hidden class="note">Pida a un administrador que la restablezca desde La gobernanza, pestaña «Usuarios y permisos». Si su cuenta es de Google, use «Continuar con Google».</div></form></section></div><div id="overlay"></div>';
+   '<button class="btn btn-pri" type="submit">Ingresar</button>'+(CFG.registro?'<button class="btn" type="button" data-act="toreg">Crear una cuenta nueva</button>':'')+'<button class="btn" type="button" data-act="forgot">¿Olvidó su contraseña?</button><div id="fg" hidden class="note">Pida a un administrador que la restablezca desde La gobernanza, pestaña «Usuarios y permisos». Si su cuenta es de Google, use «Continuar con Google».</div></form></section>'+mcFoot()+'</div><div id="overlay"></div>';
   setTimeout(function(){var i=$('#em');if(i)i.focus()},30);
   $('#keep').addEventListener('change',function(){var g=$('#gbtn');if(g)g.href='/auth/google?keep='+(this.checked?1:0)});
   $('#lf').addEventListener('submit',function(e){
@@ -803,13 +887,40 @@ function renderLogin(mode){
   });
 }
 function renderWelcome(){
+  if(!S.demo&&!verTodo()&&!(S.inst>1)){renderSxWelcome();return}
   if(!S.demo&&(S.mods<1||S.inst)){renderInstWelcome(S.inst||1);return}
   $('#app').innerHTML='<div class="login"><section class="login-art"><div class="brand"><span class="brand-mark">'+ic('activos')+'</span>iPatrimonio</div><div><h1>Bienvenido, '+esc(S.user.name.split(' ')[0])+'.</h1><p>Empiece creando el primer patrimonio: una familia, una empresa o un grupo. Después cargue sus bienes, deudas y flujo de caja en El diagnóstico.</p></div><div class="login-foot">Puede cambiar de patrimonio o agregar otros cuando quiera.</div></section>'+
    '<section class="login-panel"><div class="login-card"><h2>Primeros pasos</h2>'+
    '<button class="btn btn-pri" data-act="patnew">'+ic('plus')+' Crear mi primer patrimonio</button>'+
    '<button class="btn" data-act="demoenter">'+ic('dashboard')+' Ver primero un ejemplo con datos ficticios</button>'+
    '<button class="btn" data-act="install">'+ic('phone')+' Restaurar un respaldo</button>'+
-   '<button class="btn btn-sm" data-act="logout">'+ic('out')+' Cerrar sesión</button></div></section></div><div id="overlay"></div>';
+   (S.user&&S.user.sup?'<button class="btn" data-act="supopen" id="wel-sup">'+ic('people')+' Supervisión de cuentas</button>':'')+
+   '<button class="btn btn-sm" data-act="logout">'+ic('out')+' Cerrar sesión</button></div></section>'+mcFoot()+'</div><div id="overlay"></div>';
+}
+function renderSxWelcome(){
+  S.inst=0;
+  $('#app').innerHTML='<div class="app simple onepat side-float"><div class="main"><header class="top"><a class="topbrand" aria-label="iPatrimonio"><span class="brand-mark">'+ic('activos')+'</span>iPatrimonio</a><span class="spacer"></span>'+
+   '<button class="btn btn-sm" data-act="logout">'+ic('out')+' Salir</button><div class="avatar" title="'+esc(S.user.name)+'">'+esc(initials(S.user.name))+'</div></header>'+
+   '<main class="view" id="view">'+sxVacio()+'</main><footer class="mcf2"><img src="/multicont.png" width="40" height="40" alt="Logo de Multicont"><b>Un producto de Multicont</b></footer></div></div><div id="overlay"></div>';
+}
+// «Empezar mi diagnóstico»: instala el paso 1 si falta, crea el patrimonio si no hay y abre el formulario del primer bien.
+function sxStart(btn){
+  if(S.demo){S.view='diagnostico';S.dtab='act';renderShell();return}
+  if(!canW()){toast('Su rol no permite cargar datos.');return}
+  if(btn)btn.disabled=true;
+  var paso=S.mods>=1?Promise.resolve({modulos:S.mods}):api('POST','/api/modulos/1/instalar',{});
+  paso.then(function(r){
+    S.mods=r.modulos;
+    if(!activePats().length){
+      var nm='Patrimonio de '+((S.user.name||'').split(' ')[0]||'mi familia'),nid='p'+Date.now();
+      DB[nid]=blankPat({name:nm,caso:'Familiar',objetivo:'',proposito:'',pais:PREF.pais||'Paraguay',moneda:cOf(PREF.pais||'Paraguay')});S.pid=nid;
+      log('Dio de alta el patrimonio «'+nm+'»');
+    }
+    S.view='diagnostico';S.dtab='act';S.sel=null;S.aq='';S.lq='';S.acat='todos';
+    try{history.replaceState(null,'',location.pathname+'#diagnostico')}catch(e){}
+    renderShell();
+    setTimeout(function(){openByKind('a');var o=$('#f-owner');if(o&&!o.value)o.value=S.user.name},60);
+  },function(e){if(btn)btn.disabled=false;toast(e.message)});
 }
 function clearData(){Object.keys(DB).forEach(function(k){delete DB[k]});LOG.length=0}
 function fixPid(){if(!S.pid||!DB[S.pid]||DB[S.pid].baja)S.pid=activePats()[0]||null}
@@ -857,7 +968,7 @@ function renderShell(){
   var nav=navHtml();
   var opts=activePats().map(function(k){return '<option value="'+k+'"'+(k===S.pid?' selected':'')+'>'+esc(DB[k].name)+'</option>'}).join('');
   $('#app').innerHTML=
-  '<div class="app"><aside class="side" id="side"><div class="brand"><span class="brand-mark">'+ic('activos')+'</span>iPatrimonio</div>'+(S.demo?'<div style="padding:0 8px;margin-top:-10px;font-size:12px;color:#E2B04F;font-weight:700">'+(S.sup?'SUPERVISIÓN · solo lectura':'EJEMPLO · datos ficticios')+'</div>':'')+
+  '<div class="app'+(verTodo()?'':' simple')+(activePats().length<2?' onepat':'')+'"><aside class="side" id="side"><div class="brand"><span class="brand-mark">'+ic('activos')+'</span>iPatrimonio</div>'+(S.demo?'<div style="padding:0 8px;margin-top:-10px;font-size:12px;color:#E2B04F;font-weight:700">'+(S.sup?'SUPERVISIÓN · solo lectura':'EJEMPLO · datos ficticios')+'</div>':'')+
   '<div class="side-ctl"><button class="btn btn-sm" id="sideclose" data-act="closeside" aria-controls="side"><span aria-hidden="true">✕</span><span class="tx"> Cerrar menú</span></button>'+
   '<button class="sw" id="menufijo" role="switch" aria-checked="false" data-act="menufijo"><span class="sw-k" aria-hidden="true"></span><span>Mantener el menú abierto</span><span class="sw-t">No</span></button>'+
   '<small id="menufijo-x"></small></div>'+(S.solo?'<div style="padding:0 8px;margin-top:-10px;font-size:12px;color:#D4AF72">App independiente · '+esc(VIEWS[S.solo].n)+'</div>':'')+'<nav class="nav" aria-label="Módulos">'+nav+'</nav>'+
@@ -866,6 +977,7 @@ function renderShell(){
   '<div class="main"><header class="top"><button class="btn menu-btn" id="menubtn" data-act="openside" aria-controls="side" aria-expanded="false" aria-label="Abrir menú" title="Abrir o cerrar el menú">'+ic('menu')+'<span class="tx">Menú</span></button>'+
   '<select class="sel" id="psel" aria-label="Patrimonio activo">'+opts+'</select><button class="btn btn-icon" data-act="patmgr" aria-label="Gestionar patrimonios" title="Gestionar patrimonios">'+ic('estructura')+'</button>'+
   '<div class="search"><span aria-hidden="true">'+ic('search')+'</span><input class="inp" id="gs" type="search" placeholder="Buscar activos, pasivos y módulos" autocomplete="off" aria-label="Buscador global"><div class="drop" id="sdrop" hidden></div></div>'+
+  '<a class="topbrand" href="#dashboard" data-nav="dashboard" aria-label="iPatrimonio, inicio"><span class="brand-mark">'+ic('activos')+'</span>iPatrimonio</a>'+
   '<span class="spacer"></span>'+
   '<button class="btn btn-pri" data-act="nav" data-v="dashboard" title="Ir al panel de control" aria-label="Ir al panel de control">'+ic('dashboard')+' Panel de control</button>'+
   curSelHtml()+'<button class="btn btn-icon" id="tcbtn" data-act="curset" aria-label="Moneda y tipos de cambio" title="Moneda y tipos de cambio">'+ic('gobierno')+'<span class="fl">Tipo de cambio</span></button>'+
@@ -873,7 +985,7 @@ function renderShell(){
   '<button class="btn btn-icon" data-act="theme" aria-label="Cambiar tema claro u oscuro">'+ic('sun')+'</button>'+
   '<div class="bell" style="position:relative"><button class="btn btn-icon bell" data-act="bell" aria-label="Notificaciones">'+ic('bell')+'<span class="badge" id="nb"></span></button><div class="drop right" id="ndrop" hidden></div></div>'+
   '<div class="avatar" title="'+esc(S.user.name+' · '+S.user.email+' · '+S.user.role)+'">'+esc(initials(S.user.name))+'</div></header>'+
-  demoBar()+'<main class="view" id="view"></main></div></div><div id="overlay"></div>';
+  demoBar()+'<main class="view" id="view"></main><footer class="mcf2"><img src="/multicont.png" width="40" height="40" alt="Logo de Multicont"><b>Un producto de Multicont</b></footer></div></div><div id="overlay"></div>';
   $('#psel').addEventListener('change',function(e){S.pid=e.target.value;S.sel=null;S.aq='';S.lq='';S.acat='todos';renderView()});
   $('#cursel').addEventListener('change',function(e){S.cur=e.target.value;renderView()});
   $('#gs').addEventListener('input',function(){doSearch()});
@@ -882,7 +994,18 @@ function renderShell(){
   applyMenu();
 }
 function navItem(k){var v=VIEWS[k],lk=v.num&&locked(k),cl=v.num&&closed(k);return '<a href="#'+k+'" data-nav="'+k+'"'+(lk?' class="nlock" title="'+(modOk(k)?'Se habilita al cerrar la etapa anterior':'Módulo sin instalar')+'"':'')+'>'+(v.col?'<span class="ndot" style="background:'+v.col+'"></span>':ic(v.ic))+'<span>'+esc(v.n)+'</span>'+(lk?'<span class="tag" aria-label="Bloqueada">'+ic('lock')+'</span>':cl?'<span class="tag" style="color:#D4AF72;border-color:#5C4A2A" aria-label="Etapa cerrada">'+ic('check')+'</span>':'')+'</a>'}
+function navSimple(){
+  // Usuario normal: solo los pasos que ya tiene abiertos (al empezar, El diagnóstico) y el siguiente sin nombre.
+  var abiertos=S.demo?1:Math.max(1,Math.min(S.mods,PARTS.length));
+  var n='<div class="nav-h">Tu camino</div><a href="#dashboard" data-nav="dashboard">'+ic('dashboard')+'<span>Inicio</span></a>';
+  PARTS.slice(0,abiertos).forEach(function(p){n+=navItem(p.k)});
+  if(abiertos<PARTS.length)n+='<div class="nlock2" id="nav-next">'+ic('lock')+'<span>Paso '+(abiertos+1)+' · lo abre tu asesor</span></div>';
+  return n+'<div class="nav-h">Ayuda</div><a href="#" data-act="tourstart" id="nav-tour">'+ic('informes')+'<span>Guía de la app</span></a>'+
+    (S.demo?'<a href="#" data-act="demoexit" class="on-demo">'+ic('out')+'<span>Salir del ejemplo</span></a>':'<a href="#" data-act="demoenter" id="nav-demo">'+ic('dashboard')+'<span>Ver un ejemplo</span></a>')+
+    '<a href="#" data-act="install">'+ic('phone')+'<span>Instalar y respaldo</span></a>';
+}
 function navHtml(){
+  if(!verTodo()&&!S.solo)return navSimple();
   if(S.solo)return '<div class="nav-h">Esta app</div>'+navItem(S.solo)+'<div class="nav-h">Apoyo</div>'+navItem('informes')+'<a href="#" data-act="install">'+ic('phone')+'<span>Instalar y respaldo</span></a><a href="#" data-act="exitsolo">'+ic('out')+'<span>Abrir iPatrimonio completo</span></a><a href="#" data-act="tourstart">'+ic('informes')+'<span>Guía de la app</span></a>';
   var n='<div class="nav-h">Resumen</div>'+navItem('dashboard')+'<div class="nav-h">Plan de estructuración</div><div class="modo" role="group" aria-label="Modo de trabajo"><button data-act="modo" data-v="enc" class="'+(S.modo!=='ind'?'on':'')+'" title="Cada etapa se habilita al cerrar la anterior">Encadenado</button><button data-act="modo" data-v="ind" class="'+(S.modo==='ind'?'on':'')+'" title="Todas las etapas abiertas">Independiente</button></div>';
   PARTS.forEach(function(p){n+=navItem(p.k)});
@@ -908,7 +1031,7 @@ function renderView(){
   else if(S.view==='informes')v.innerHTML=vReports();
   else if(S.view==='altasbajas')v.innerHTML=vAltas();
   else v.innerHTML=vDash();
-  if(S.view==='dashboard'){drawEvo();}
+  if(S.view==='dashboard'){var dd=$('#dashdet');if(dd){dd.addEventListener('toggle',function(){S.dashDet=dd.open;if(dd.open)drawEvo()});if(dd.open)drawEvo()}else drawEvo();}
   if(S.view==='estructuracion'&&S.stab==='map'&&!locked(S.view)){drawStruct();}
   if(S.view==='financiero'&&S.ftab==='proy'&&!locked(S.view)){drawProj();}
   if(S.view==='informes'&&S.itab==='evo'){drawEvo();}
@@ -921,12 +1044,64 @@ function sub(){return '<span>'+esc(P().name)+'</span><span class="chip">Caso '+e
 var DISC='<div class="foot">Los cálculos y estimaciones son orientativos y no constituyen asesoramiento legal, tributario ni financiero. Los tipos de cambio son de ejemplo y se editan desde el ícono de moneda.</div>';
 
 /* ---------- Dashboard ---------- */
+function sxGuia(quien,txt){var L=quien==='legacy';return '<div class="sx-guia"><img class="sx-f" src="/'+(L?'legacy':'brick')+'.jpg" width="56" height="56" alt="Foto de '+(L?'la Señorita Legacy':'Brick')+'"><div><b>'+(L?'Señorita Legacy':'Brick')+' · tu guía</b><p>'+txt+'</p></div></div>'}
+function sxPasos(){var ab=S.demo?1:Math.max(1,Math.min(S.mods,PARTS.length));
+  return '<div class="sx-pasos" aria-hidden="true">'+PARTS.map(function(x,i){return '<i class="'+(i<ab-1?'ok':i===ab-1?'on':'')+'"></i>'}).join('')+'</div>'+
+   '<p class="sx-ptx">Paso '+ab+(ab<PARTS.length?'. Cuando termines, tu asesor te abre el siguiente.':' de '+PARTS.length+'. Ya tenés todos los pasos abiertos.')+'</p>'}
+function sxNombre(){return esc((S.user&&S.user.name||'').split(' ')[0])}
+function sxVacio(){
+  return '<div class="sx sx-wel"><h1 class="sx-hi">Hola, '+sxNombre()+'.</h1>'+sxGuia('brick','Empecemos por lo primero: anotá lo que tenés. Con un solo bien alcanza.')+
+   '<button class="sx-btn" data-act="sxstart" id="sx-start">Empezar mi diagnóstico</button>'+
+   (S.demo?'':'<button class="sx-link" data-act="demoenter">¿Cómo funciona? Ver un ejemplo</button>')+sxPasos()+'</div>';
+}
 function vDash(){
+  var p0=P();if(!p0.assets.length&&!p0.liabs.length&&!S.demo)return sxVacio();
+  var t0=tot(),ab=S.demo?1:Math.max(1,Math.min(S.mods,PARTS.length));
+  var top='<div class="sx-page"><h1 class="sx-hi sx-h2">Tu patrimonio hoy</h1>'+(activePats().length>1?'<div class="sub" style="margin:-10px 0 14px">'+esc(p0.name)+'</div>':'')+
+   '<div class="sx-cards"><div class="sx-c"><small>Total de activos · lo que tenés</small><strong class="num">'+kpi(t0.A)+'</strong></div>'+
+   '<div class="sx-c"><small>Total de pasivos · lo que debés</small><strong class="num">'+kpi(t0.L)+'</strong></div>'+
+   '<div class="sx-c neto"><small>Patrimonio neto · lo que te queda</small><strong class="num">'+kpi(t0.N)+'</strong></div></div>'+
+   '<details class="sx-det" id="dashdet"'+(S.dashDet?' open':'')+'><summary>Ver el detalle</summary>'+vDashDet()+'</details>'+
+   '<div class="sx-next">'+sxGuia('legacy','Tu patrimonio está ordenado en <strong>'+ordenScore().pct+' de 100</strong>. En «Ver el detalle» te digo qué falta. '+(ab<2?'Cuando termines el diagnóstico, tu asesor te abre el paso siguiente.':'Tu asesor te abrió el paso '+ab+': '+esc(PARTS[ab-1].n)+'. Lo encontrás en el menú, debajo de El diagnóstico.'))+
+   '<button class="sx-btn az" data-act="nav" data-v="'+(S.lastPart&&modOk(S.lastPart)?S.lastPart:'diagnostico')+'">'+(ab<2?'Seguir con mi diagnóstico':'Seguir con mi plan')+'</button></div></div>';
+  return top;
+}
+/* Nota de orden de 0 a 100 (idea tomada de Patrimonial y de las listas de Everplans).
+   Cada punto dice qué falta y lleva directo a cargarlo. Lo que está en un paso todavía cerrado lo completa con su asesor. */
+function ordenScore(){
+  var p=P(),t=tot(),inm=p.assets.filter(function(a){return a.cat==='inmueble'}),
+    tit=inm.filter(function(a){return a.tit&&a.tit.finca&&a.tit.cta}).length,
+    hp=heirs().reduce(function(s,h){return s+(+h.pct||0)},0),
+    sg=segs().filter(function(x){return x.tipo&&x.tipo!=='acc'}).length,
+    lev=t.A?t.L/t.A:0,legal=modOk('estructuracion');
+  var it=[
+   {t:'Tus bienes anotados',x:'Casas, terrenos, autos, cuentas y empresas.',max:20,pts:p.assets.length?20:0,a:{act:'new',k:'a',l:'Agregar un bien'}},
+   {t:'Los títulos de tus inmuebles',x:inm.length?tit+' de '+inm.length+' con número de finca y cuenta catastral.':'No anotaste inmuebles.',max:15,pts:inm.length?Math.round(15*tit/inm.length):15,a:{act:'nav',v:'titulos',l:'Completar los títulos'}},
+   {t:'El dinero que entra y sale',x:'Sueldos, alquileres y gastos de cada mes.',max:15,pts:flows().length?15:0,a:{act:'new',k:'f',l:'Agregar ingreso o gasto'}},
+   {t:'Los riesgos',x:'Un juicio, una garantía que firmaste por otro, una deuda que vence.',max:10,pts:risks().length?10:0,a:{act:'new',k:'r',l:'Agregar un riesgo'}},
+   {t:'Deudas bajo control',x:t.A?'Debés el '+nf(lev*100,0)+' % de lo que tenés.':'Primero anotá tus bienes.',max:10,pts:!t.A?0:lev<.35?10:lev<.6?5:0,a:null},
+   {t:'Herederos asignados al 100 %',x:hp?'Hoy está asignado el '+nf(hp,0)+' %.':'Todavía no hay herederos anotados.',max:15,pts:Math.round(15*Math.min(hp,100)/100),a:legal?{act:'nav',v:'sucesion',l:'Ver herederos'}:null,asesor:!legal},
+   {t:'Seguros anotados',x:sg?sg+' '+(sg===1?'seguro anotado':'seguros anotados')+'.':'Seguro de la casa, médico o de vida.',max:15,pts:sg?15:0,a:legal?{act:'nav',v:'seguridad',l:'Ver seguros'}:null,asesor:!legal}
+  ];
+  return {pct:it.reduce(function(s,x){return s+x.pts},0),items:it};
+}
+function ordenCard(){
+  var o=ordenScore(),c=o.pct>=80?'good':o.pct>=50?'warn':'bad';
+  return '<div class="card orden" id="orden"><div class="orden-h"><div class="orden-n"><b>'+o.pct+'</b><span>de 100</span></div><div><h2 style="margin:0 0 4px">¿Qué tan ordenado está tu patrimonio?</h2>'+
+   '<div class="pbar orden-bar"><div class="p-'+c+'" style="width:'+Math.max(o.pct,2)+'%"></div></div><small class="mut">Se calcula sola con lo que cargás. Cada punto que completes la sube.</small></div></div>'+
+   '<div class="orden-l">'+o.items.map(function(x){var ok=x.pts>=x.max;
+     return '<div class="orden-i'+(ok?' ok':'')+'"><span class="orden-k" aria-hidden="true">'+(ok?'✓':'')+'</span><div><b>'+esc(x.t)+'</b><small>'+esc(x.x)+'</small></div><span class="orden-p">'+x.pts+' de '+x.max+'</span>'+
+      (ok?'':x.a?'<button class="btn btn-sm" data-act="'+x.a.act+'"'+(x.a.k?' data-k="'+x.a.k+'"':'')+(x.a.v?' data-v="'+x.a.v+'"':'')+'>'+esc(x.a.l)+'</button>':x.asesor?'<small class="mut orden-as">Lo completás con tu asesor</small>':'')+'</div>'}).join('')+'</div></div>';
+}
+function vDashDet(){
   var t=tot(),se=evoSeries(),pv=se.length>1?se[se.length-2]:null,prev=pv?pv.A-pv.L:0,d=prev?(t.N-prev)/Math.abs(prev)*100:0;
   var dh=(d>=0?'<span class="up">▲ '+nf(d,1)+' %</span>':'<span class="dn">▼ '+nf(Math.abs(d),1)+' %</span>')+' frente a '+(pv?mlab(pv.k):'');if(!pv)dh='Primer mes registrado';
   var sh=t.A?t.Q/t.A*100:0;
-  var h=head('Panel de control',sub(),'<div class="tools"><button class="btn btn-pri" data-act="nav" data-v="'+(S.lastPart||'diagnostico')+'">'+ic('estructura')+' Volver al plan de estructuración</button><button class="btn" data-act="nav" data-v="altasbajas">'+ic('gobierno')+' Altas y bajas</button><button class="btn" data-act="tourstart">'+ic('informes')+' Guía de la app</button>'+(S.demo?'':'<button class="btn" data-act="demoenter">'+ic('dashboard')+' Ver un ejemplo</button>')+'</div>');
-  h+='<div class="grid g4">'+
+  var h=!verTodo()?'<div class="sub" style="margin-bottom:14px">'+sub()+'</div>':head('Panel de control',sub(),'<div class="tools"><button class="btn btn-pri" data-act="nav" data-v="'+(S.lastPart||'diagnostico')+'">'+ic('estructura')+' Volver al plan de estructuración</button><button class="btn" data-act="nav" data-v="altasbajas">'+ic('gobierno')+' Altas y bajas</button><button class="btn" data-act="tourstart">'+ic('informes')+' Guía de la app</button>'+(S.demo?'':'<button class="btn" data-act="demoenter">'+ic('dashboard')+' Ver un ejemplo</button>')+'</div>');
+  // Activos, pasivos y neto ya están en los tres cuadros grandes: en el detalle solo se suma el dinero disponible.
+  h+=ordenCard();
+  if(!verTodo())h+='<div class="grid g4"><div class="card kpi"><div class="lbl">Patrimonio líquido · dinero disponible</div><div class="val num">'+kpi(t.Q)+'</div><div class="sub">'+nf(sh,1)+' % de los activos · '+dh+'</div></div></div>';
+  else h+='<div class="grid g4">'+
    '<div class="card kpi main-kpi"><div class="lbl">Patrimonio neto'+(S.facil!==false?' · lo que tiene menos lo que debe':'')+'</div><div class="val num">'+kpi(t.N)+'</div><div class="sub">'+dh+'</div></div>'+
    '<div class="card kpi"><div class="lbl">Total de activos'+(S.facil!==false?' · lo que tiene':'')+'</div><div class="val num">'+kpi(t.A)+'</div><div class="sub">'+pl(P().assets.length,'bien registrado','bienes registrados')+'</div></div>'+
    '<div class="card kpi"><div class="lbl">Total de pasivos'+(S.facil!==false?' · lo que debe':'')+'</div><div class="val num">'+kpi(t.L)+'</div><div class="sub">'+pl(P().liabs.length,'obligación vigente','obligaciones vigentes')+'</div></div>'+
@@ -934,7 +1109,7 @@ function vDash(){
   h+=facilGuide();
   h+=vSecciones();
   h+=farCardDash();
-  h+=pathCard();
+  if(verTodo())h+=pathCard();
   h+='<div class="grid g2"><div class="card"><h2>Evolución patrimonial, últimos 12 meses</h2><div class="legend"><span><i style="background:var(--c1)"></i>Activos</span><span><i style="background:var(--c5)"></i>Pasivos</span><span><i style="background:var(--gold)"></i>Patrimonio neto</span></div><div class="chart-box" id="evo"></div><div class="sub" style="font-size:12px;color:var(--muted);margin-top:6px">Un punto por mes, guardado automáticamente. MM = miles de millones, M = millones, k = miles.</div></div>'+
    '<div class="card"><h2>Distribución de activos</h2>'+donut(t)+'</div></div>';
   h+='<div class="grid g2b"><div class="card"><h2>Indicadores financieros</h2>'+indicators(t)+'</div>'+
@@ -2404,7 +2579,8 @@ function locked(k){var i=pidx(k);if(i>=0&&!modOk(k))return true;if(i<1||S.solo||
    S.mods dice cuántos módulos tiene la cuenta (1 a N, siempre en orden). Lo decide el servidor.
    El enlace /instalar/N llega como ?instalar=N y se guarda hasta que la persona ingrese. */
 var MODX=['Anote sus bienes, deudas, ingresos y riesgos.','Defina objetivos, plazos y cuánto riesgo acepta.','Ordene a nombre de quién está cada bien y qué figuras usar.','Proyecte su patrimonio y prepare acuerdos con sus acreedores.','Ponga fechas, responsables y reglas para sostener el plan.'];
-function modOk(k){return !!S.demo||pidx(k)<S.mods}
+function verTodo(){return !!(S.user&&S.user.sup)}
+function modOk(k){return !!S.demo||verTodo()||pidx(k)<S.mods}
 function pendInst(){
   var n=+(new URLSearchParams(location.search).get('instalar')||0);
   try{if(n>=1&&n<=5)sessionStorage.setItem('ipatrimonio.instalar',n);else n=+(sessionStorage.getItem('ipatrimonio.instalar')||0)}catch(e){}
@@ -2425,10 +2601,11 @@ function instBody(n){
   return '<ol class="mods">'+PARTS.map(function(x,i){var st=i<S.mods?'ok':i===S.mods?'next':'wait';
     return '<li class="'+st+'"'+(i===n-1?' aria-current="step"':'')+'><span class="mods-n">'+(st==='ok'?ic('check'):i+1)+'</span><div><b>'+esc(x.n)+'</b><small>'+esc(MODX[i])+'</small></div><span class="mods-s">'+(st==='ok'?'Instalado':st==='next'?'Disponible':'Después del '+i)+'</span></li>'}).join('')+'</ol>'+
    (ok?'':'<p>Para instalar el módulo '+n+', '+esc(p.n)+', primero instale el módulo '+next+', '+esc(PARTS[next-1].n)+'.</p>')+
-   (canW()?'<div><button class="btn btn-pri" data-act="modinst" data-v="'+next+'">Descargar e instalar el módulo '+next+'</button></div>':'<div class="note">Su rol no permite instalar módulos. Pídalo a un administrador.</div>');
+   (next>=2&&!verTodo()?'<div class="note">Este paso lo abre tu asesor cuando revise tu diagnóstico.</div>':canW()?'<div><button class="btn btn-pri" data-act="modinst" data-v="'+next+'">Descargar e instalar el módulo '+next+'</button></div>':'<div class="note">Su rol no permite instalar módulos. Pídalo a un administrador.</div>');
 }
 function vInstall(k){
   var n=pidx(k)+1;
+  if(!verTodo()&&n>=2)return '<div class="sx"><h1 class="sx-hi">Este paso todavía no está abierto.</h1>'+sxGuia('legacy','Primero terminá tu diagnóstico. Después tu asesor lo revisa y te abre el paso siguiente.')+'<button class="sx-btn" data-act="nav" data-v="diagnostico">Ir a mi diagnóstico</button></div>';
   return head(VIEWS[k].n,sub())+'<div class="card soon"><div class="stage">'+(n===S.mods+1?'Instale el módulo '+n:'Primero, el módulo '+(S.mods+1))+'</div><p>Los módulos se suman a esta misma app, de a uno y en orden. Todos trabajan con los mismos datos.</p>'+instBody(n)+'</div>'+
    // Dar de alta usuarios es de la cuenta, no del módulo 5: el administrador lo tiene siempre a mano.
    (k==='gobernanza'&&S.user.role==='Administrador'?vPerm():'')+DISC;
@@ -2437,7 +2614,8 @@ function renderInstWelcome(n){
   if(n<=S.mods){S.inst=0;toast('El módulo '+n+' ya está instalado');renderWelcome();return}
   $('#app').innerHTML='<div class="login">'+loginArt()+'<section class="login-panel"><div class="login-card"><h2>'+(n===S.mods+1?'Instale el módulo '+n:'Primero, el módulo '+(S.mods+1))+'</h2><p class="mut">Los módulos se suman a esta misma app, de a uno y en orden.</p>'+instBody(n)+
    (S.mods>0?'<button class="btn" data-act="instlater">Seguir con lo que ya tengo</button>':'<button class="btn" data-act="demoenter">Ver primero un ejemplo con datos ficticios</button>')+
-   '<button class="btn btn-sm" data-act="logout">'+ic('out')+' Cerrar sesión</button></div></section></div><div id="overlay"></div>';
+   (S.user&&S.user.sup?'<button class="btn" data-act="supopen" id="wel-sup">'+ic('people')+' Supervisión de cuentas</button>':'')+
+   '<button class="btn btn-sm" data-act="logout">'+ic('out')+' Cerrar sesión</button></div></section>'+mcFoot()+'</div><div id="overlay"></div>';
 }
 function doInst(n,btn){
   btn.disabled=true;
@@ -3503,6 +3681,7 @@ document.addEventListener('click',function(e){
   if(a==='mclose'){if(e.target===t)closeModal();return}
   if(a==='install'){e.preventDefault();openInstall();return}
   if(a==='modinst'){doInst(+v,t);return}
+  if(a==='sxstart'){e.preventDefault();sxStart(t);return}
   if(a==='instlater'){S.inst=0;renderWelcome();return}
   if(a==='exitsolo'){e.preventDefault();S.solo=null;renderShell();return}
   if(a==='modo'){S.modo=v;savePrefs();toast(v==='ind'?(S.mods<5&&!S.demo?'Modo independiente: abiertos los módulos que ya instaló':'Modo independiente: todas las etapas abiertas'):'Modo encadenado: cada etapa se habilita al cerrar la anterior');renderView();return}
@@ -3553,6 +3732,7 @@ document.addEventListener('click',function(e){
   if(a==='demoexit'){e.preventDefault();tourEnd();exitDemo();return}
   if(a==='supopen'){e.preventDefault();openSup();return}
   if(a==='supver'){e.preventDefault();enterSup(t.dataset.id);return}
+  if(a==='suppaso'){e.preventDefault();supPaso(t.dataset.id,+t.dataset.n,t);return}
   if(a==='tourstart'){e.preventDefault();closeModal();if(drawerMode())closeMenu();tourStart();return}
   if(a==='tournext'){tourGo(S.tour+1);return}
   if(a==='tourprev'){tourGo(S.tour-1);return}
@@ -4123,7 +4303,7 @@ function exitDemo(silent){
 }
 function demoBar(){
   if(!S.demo)return '';
-  if(S.sup)return '<div class="demo-bar" role="status"><b>Supervisión · solo lectura.</b> <span>Está viendo la cuenta «'+esc(S.sup.nombre)+'». Puede mirar todo, pero no se puede cambiar nada.</span><button class="btn btn-sm" data-act="supopen">Ver otra cuenta</button><button class="btn btn-sm" data-act="demoexit">Volver a mi cuenta</button></div>';
+  if(S.sup)return '<div class="demo-bar" role="status"><b>Supervisión · solo lectura.</b> <span>Está viendo la cuenta «'+esc(S.sup.nombre)+'». Puede mirar todo, pero no se puede cambiar nada.'+(S.sup.pasos!=null?' Pasos abiertos: '+S.sup.pasos+' de '+PARTS.length+'.':'')+'</span>'+(S.sup.pasos!=null&&S.sup.pasos<PARTS.length?'<button class="btn btn-sm btn-pri" data-act="suppaso" data-id="'+esc(S.sup.id)+'" data-n="'+(S.sup.pasos+1)+'">Abrir el paso '+(S.sup.pasos+1)+'</button>':'')+'<button class="btn btn-sm" data-act="supopen">Ver otra cuenta</button><button class="btn btn-sm" data-act="demoexit">Volver a mi cuenta</button></div>';
   return '<div class="demo-bar" role="status"><b>Modo de ejemplo.</b> <span>Estos datos son ficticios. Lo que cambie aquí no se guarda y no toca sus datos reales.</span><button class="btn btn-sm" data-act="demoexit">Salir del ejemplo y volver a mis datos</button></div>';
 }
 
@@ -4132,6 +4312,11 @@ function demoBar(){
    modo de ejemplo: los datos propios se apartan en REAL, S.demo bloquea toda escritura en api() y en el
    guardado, y canW() es falso para que las pantallas queden en solo lectura. */
 function fmtFecha(iso){if(!iso)return '—';var d=new Date(iso),p=function(v){return String(v).padStart(2,'0')};return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()}
+// Aviso de inactividad (idea tomada de Kubera): si una cuenta no tiene cambios hace tiempo, el asesor la ve marcada para llamar.
+var SUP_DIAS=60;
+function supDias(iso){return iso?Math.floor((Date.now()-new Date(iso).getTime())/864e5):null}
+function supQuieto(c){if(c.propia||!(c.patrimonios||[]).length)return '';var d=supDias(c.actualizado);
+  return d!=null&&d>=SUP_DIAS?'<div class="pill p-bad" style="margin-top:6px;white-space:normal">Sin cambios hace '+d+' días: conviene llamar</div>':''}
 function openSup(){
   if(!S.user||!S.user.sup){toast('Su usuario no tiene permiso de supervisión.');return}
   $('#overlay').innerHTML='<div class="modal-bg" data-act="mclose"><div class="modal" role="dialog" aria-modal="true" aria-label="Supervisión de cuentas" style="max-width:860px"><h2>Supervisión de cuentas</h2><p class="mut">Cargando las cuentas…</p></div></div>';
@@ -4140,13 +4325,23 @@ function openSup(){
       var adm=(c.administradores||[]).map(function(a){return esc(a.nombre)+'<div class="mut" style="font-size:12px">'+esc(a.email)+'</div>'}).join('')||'—';
       var pats=(c.patrimonios||[]).length?(c.patrimonios||[]).map(esc).join('<br>'):'<span class="mut">Sin patrimonios</span>';
       var ver=c.propia?'':(c.patrimonios||[]).length?'<button class="btn btn-sm btn-pri" data-act="supver" data-id="'+esc(c.id)+'">Ver</button>':'';
-      return '<tr><td>'+esc(c.nombre)+(c.propia?'<div class="mut" style="font-size:12px">(es su propia cuenta)</div>':'')+'</td><td>'+adm+'</td><td>'+pats+'</td><td>'+fmtFecha(c.actualizado)+'</td><td>'+ver+'</td></tr>';
+      var ps=c.propia?'—':'<b>'+c.pasos+' de '+PARTS.length+'</b>'+(c.pasos<PARTS.length?'<div style="font-size:12px" class="mut">Sigue: '+esc(PARTS[c.pasos].n)+'</div><button class="btn btn-sm" style="margin-top:6px" data-act="suppaso" data-id="'+esc(c.id)+'" data-n="'+(c.pasos+1)+'">Abrir el paso '+(c.pasos+1)+'</button>':'<div style="font-size:12px" class="mut">Todos abiertos</div>')+(c.pasos>1?'<button class="btn btn-sm" style="margin-top:6px" data-act="suppaso" data-id="'+esc(c.id)+'" data-n="1" title="Los datos no se borran: solo se ocultan los pasos 2 a 5">Dejar solo el diagnóstico</button>':'');
+      return '<tr><td>'+esc(c.nombre)+(c.propia?'<div class="mut" style="font-size:12px">(es su propia cuenta)</div>':'')+'</td><td>'+adm+'</td><td>'+pats+'</td><td>'+ps+'</td><td>'+fmtFecha(c.actualizado)+supQuieto(c)+'</td><td>'+ver+'</td></tr>';
     }).join('');
     var m=$('#overlay .modal');if(!m)return;
-    m.innerHTML='<h2>Supervisión de cuentas</h2><p>Estas son todas las cuentas de iPatrimonio. Toque «Ver» para mirar una. <b>Es solo lectura:</b> no se puede cambiar nada, y en el historial de esa cuenta queda anotado que usted la consultó.</p>'+
-      '<div class="tbl-wrap" style="max-height:60vh;overflow:auto"><table style="min-width:620px"><thead><tr><th>Cuenta</th><th>Administrador</th><th>Patrimonios</th><th>Último cambio</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    m.innerHTML='<h2>Supervisión de cuentas</h2><p>Estas son todas las cuentas de iPatrimonio. Toque «Ver» para mirar una. <b>Es solo lectura:</b> no se puede cambiar nada, y en el historial de esa cuenta queda anotado que usted la consultó.</p><p>El usuario empieza solo con El diagnóstico. Cuando lo revise, toque «Abrir el paso» para habilitarle el siguiente; también queda anotado en su historial.</p>'+
+      (function(){var n=list.filter(function(c){return supQuieto(c)}).length;return n?'<p class="note"><b>'+n+' '+(n===1?'cuenta lleva':'cuentas llevan')+' '+SUP_DIAS+' días o más sin cambios.</b> Están marcadas en rojo: conviene llamar a esas personas.</p>':''})()+''+
+      '<div class="tbl-wrap" style="max-height:60vh;overflow:auto"><table style="min-width:760px"><thead><tr><th>Cuenta</th><th>Administrador</th><th>Patrimonios</th><th>Pasos abiertos</th><th>Último cambio</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
       '<div class="m-acts"><button class="btn" data-act="mclose2">Cerrar</button></div>';
   },function(e){var m=$('#overlay .modal');if(m)m.innerHTML='<h2>Supervisión de cuentas</h2><p>'+esc(e.message)+'</p><div class="m-acts"><button class="btn" data-act="mclose2">Cerrar</button></div>'});
+}
+function supPaso(id,n,btn){
+  if(btn)btn.disabled=true;
+  api('POST','/api/supervision/cuentas/'+encodeURIComponent(id)+'/pasos',{pasos:n}).then(function(r){
+    toast('Listo: esa cuenta ya tiene abierto el paso '+r.pasos+', '+PARTS[r.pasos-1].n+'.');
+    if(S.sup&&S.sup.id===id)S.sup.pasos=r.pasos;
+    if($('#overlay .modal'))openSup();else if(S.sup)renderShell();
+  },function(e){if(btn)btn.disabled=false;toast(e.message)});
 }
 function enterSup(id){
   api('GET','/api/supervision/cuentas/'+encodeURIComponent(id)).then(function(d){
@@ -4159,7 +4354,7 @@ function enterSup(id){
     return Promise.resolve(S.demo?null:syncNow()).then(function(){
     if(!S.demo)REAL={DB:DB,LOG:LOG,pid:S.pid,modo:S.modo,view:S.view};
     DB=nd;LOG=(d.historial||[]).map(function(h){return {t:fmtT(h.fecha),u:h.u,x:h.x,p:h.p||'—',f:h.fecha}});
-    S.demo=true;S.sup={id:d.cuenta.id,nombre:d.cuenta.nombre};S.modo='ind';S.pid=ids[0];
+    S.demo=true;S.sup={id:d.cuenta.id,nombre:d.cuenta.nombre,pasos:d.cuenta.pasos};S.modo='ind';S.pid=ids[0];
     S.view='dashboard';S.solo=null;S.aq='';S.lq='';S.acat='todos';S.sel=null;S.cvsel=null;S.dsel=null;
     try{history.replaceState(null,'',location.pathname+'#dashboard')}catch(x){}
     renderShell();
@@ -4246,12 +4441,40 @@ var TOUR=[
   x:'Ya conoce la app. Vaya despacio: puede corregir cualquier cosa con «Editar», y la app le avisa antes de borrar.',
   how:['Para ver esta guía de nuevo: abra el menú (☰ Menú) y toque «Guía de la app», en la sección «Aprender».','Para practicar sin tocar sus datos: en el mismo lugar toque «Ver un ejemplo».']}
 ];
+// Guía corta para el usuario normal: solo lo que ve en pantalla, sin nombrar los pasos que todavía no tiene.
+var TOURS=[
+ {v:'dashboard',intro:1,t:'Bienvenido a iPatrimonio',
+  x:'Esta guía te muestra, en pocos pasos, cómo usar la app. Lleva unos 2 minutos. En cada paso la app marca con un borde la parte de la pantalla de la que te hablamos.',
+  how:['Para avanzar tocá «Siguiente».','Para volver un paso atrás tocá «Anterior».','Podés cerrar la guía cuando quieras con la ✕ y volver a verla desde el menú, en «Guía de la app».']},
+ {v:'dashboard',sel:'#menubtn',t:'El botón ☰ Menú',
+  x:'Arriba a la izquierda está el botón «Menú». Desde ahí llegás a tu diagnóstico y a la ayuda.',
+  how:['Tocalo una vez para abrir el menú y otra vez para cerrarlo.']},
+ {v:'dashboard',sel:'.sx-cards',t:'Tu patrimonio en tres números',
+  x:'En la pantalla principal ves lo más importante, en tres cuadros grandes.',
+  how:['Total de activos: todo lo que tenés (casas, autos, cuentas, empresas).','Total de pasivos: todo lo que debés (préstamos, hipotecas, tarjetas).','Patrimonio neto: lo que te queda, es decir, lo que tenés menos lo que debés.']},
+ {v:'dashboard',sel:'#dashdet>summary',t:'Ver el detalle',
+  x:'Si querés ver más, tocá «Ver el detalle». Se despliega todo lo demás: tus bienes por sección, gráficos e indicadores.',
+  how:['Tocá «Ver el detalle» para abrirlo.','Tocalo otra vez para cerrarlo. Si no lo abrís, no pasa nada.']},
+ {v:'activos',sel:'.view [data-act=new][data-k=a]',t:'El diagnóstico: anotar tus bienes',
+  x:'En el diagnóstico anotás lo que tenés hoy: bienes, deudas, el dinero que entra y sale, y los riesgos. Cada cosa tiene su pestaña.',
+  how:['Tocá «Nuevo» para agregar un bien.','Se abre una ventana: escribí el nombre (por ejemplo «Casa de San Lorenzo»), el valor y la moneda.','Si te equivocás, después lo corregís con «Editar».']},
+ {v:'dashboard',sel:'#nav-next',menu:1,t:'Los pasos siguientes',
+  x:'El camino tiene más pasos. Los abre tu asesor cuando revisa tu diagnóstico, de a uno.',
+  how:['Cuando tu asesor te abra un paso, aparece con su nombre en el menú.','Mientras tanto, completá tu diagnóstico con calma.']},
+ {v:'dashboard',sel:'.side-foot',menu:1,t:'Se guarda solo. Para salir: «Cerrar sesión»',
+  x:'No hace falta guardar: cada cambio se guarda solo en pocos segundos. Podés entrar desde otra computadora o desde el celular y vas a ver lo mismo.',
+  how:['Cuando termines, abrí el menú y tocá «Cerrar sesión», abajo de todo.']},
+ {v:'dashboard',end:1,t:'¡Listo!',
+  x:'Ya conocés la app. Andá despacio: podés corregir cualquier cosa con «Editar», y la app te avisa antes de borrar.',
+  how:['Para ver esta guía de nuevo: abrí el menú y tocá «Guía de la app».','Para practicar sin tocar tus datos, tocá «Ver un ejemplo» en el mismo lugar.']}
+];
+function TG(){return verTodo()?TOUR:TOURS}
 var TOURMENU=false; // la guía abrió el menú y lo tiene que cerrar después
 function tourStart(){S.tour=0;tourShow()}
 function tourEnd(){S.tour=null;var e=$('#tour');if(e)e.remove();document.querySelectorAll('.tour-hl').forEach(function(x){x.classList.remove('tour-hl')});if(TOURMENU){TOURMENU=false;if(drawerMode()&&menuAbierto())closeMenu()}}
-function tourGo(i){if(i<0||i>=TOUR.length)return;S.tour=i;tourShow()}
+function tourGo(i){if(i<0||i>=TG().length)return;S.tour=i;tourShow()}
 function tourShow(){
-  var st=TOUR[S.tour];if(!st)return tourEnd();
+  var st=TG()[S.tour];if(!st)return tourEnd();
   if(S.pid){var r=route(st.v);if(r&&!locked(r)){S.view=r;try{history.replaceState(null,'',location.pathname+'#'+st.v)}catch(x){}renderView()}}
   // abrir el menú cuando el paso habla de él; cerrarlo después si lo abrió la guía
   if(st.menu){if(!menuAbierto()){openMenu();TOURMENU=true}}
@@ -4263,7 +4486,7 @@ function tourShow(){
     else{var tp=$('.top'),hh=tp&&getComputedStyle(tp).position==='sticky'?tp.getBoundingClientRect().height:0;
       if(el.closest('.top'))window.scrollTo(0,0);
       else{var y=el.getBoundingClientRect().top+window.scrollY-hh-14;try{window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}catch(x){window.scrollTo(0,Math.max(0,y))}}}}
-  var n=TOUR.length,b='';
+  var n=TG().length,b='';
   if(st.intro){
     b=(S.demo?'':'<button class="btn btn-pri" data-act="tourdemo">Hacer la guía con datos de ejemplo</button>')+'<button class="btn'+(S.demo?' btn-pri':'')+'" data-act="tournext">'+(S.demo?'Empezar':'Hacerla con mis datos')+'</button><button class="btn" data-act="tourend">Ahora no</button>';
   }else if(st.end){
