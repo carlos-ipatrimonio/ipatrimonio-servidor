@@ -3553,7 +3553,10 @@ document.addEventListener('click',function(e){
   if(a==='instlater'){S.inst=0;renderWelcome();return}
   if(a==='exitsolo'){e.preventDefault();S.solo=null;renderShell();return}
   if(a==='modo'){S.modo=v;savePrefs();toast(v==='ind'?(S.mods<5&&!S.demo?'Modo independiente: abiertos los módulos que ya instaló':'Modo independiente: todas las etapas abiertas'):'Modo encadenado: cada etapa se habilita al cerrar la anterior');renderView();return}
-  if(a==='stageclose'){var si=pidx(v),nx=PARTS[si+1];etapas()[v]={fecha:iso(TODAY)};log('Cerró la etapa «'+VIEWS[v].n+'»'+(nx?' y pasó los datos a «'+nx.n+'»':''));toast(nx?'Datos enviados a '+nx.n:'Gobernanza cerrada');renderView();return}
+  if(a==='stageclose'){var si=pidx(v),nx=PARTS[si+1];etapas()[v]={fecha:iso(TODAY)};log('Cerró la etapa «'+VIEWS[v].n+'»'+(nx?' y pasó los datos a «'+nx.n+'»':''));toast(nx?'Datos enviados a '+nx.n:'Gobernanza cerrada');renderView();
+    // Al cerrar una etapa, el paso siguiente se abre solo, en orden (sin que el usuario tenga que instalarlo).
+    if(nx&&!S.demo&&S.mods===si+1&&canW())api('POST','/api/modulos/'+(si+2)+'/instalar',{}).then(function(r){S.mods=r.modulos;toast('Se abrió el paso '+(si+2)+': '+nx.n+'. Ya lo tenés en el menú.');renderShell()},function(){});
+    return}
   if(a==='stagereopen'){delete etapas()[v];log('Reabrió la etapa «'+VIEWS[v].n+'»');toast('Etapa reabierta');renderView();return}
   if(a==='figpreset'){var casa=P().assets.find(function(x){return x.cat==='inmueble'});openFig(null,{name:'Protección de la casa para un hijo',tipo:'Donación con cláusulas',estado:'En evaluación',partes:{a:'',b:'',c:'',d:''},bienes:casa?[casa.id]:[],cl:{incom:true,inal:true,inemb:true,rev:true}});return}
   if(a==='cvsave'){estr().dec[id]=v;var ca=P().assets.find(function(x){return x.id===id});log('Registró la decisión de '+(v==='vender'?'vender y reinvertir':'conservar')+' «'+(ca?ca.name:'')+'»');toast('Decisión registrada');renderView();return}
