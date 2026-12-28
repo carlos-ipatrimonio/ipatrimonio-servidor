@@ -68,27 +68,6 @@ test('el supervisor ve todas las cuentas y sus datos, sin poder cambiarlos', asy
   assert.strictEqual((await sup.req('GET', '/api/supervision/cuentas/no-existe')).status, 404);
 });
 
-test('el asesor abre los pasos de una cuenta; nadie más puede', async () => {
-  const eva = await cuenta('Eva', 'eva@x.com');
-  await eva.req('POST', '/api/modulos/1/instalar', {});
-  const sup = new Client();
-  assert.strictEqual((await sup.req('POST', '/api/auth/login', { email: 'supervisora@ejemplo.com', password: 'clave-segura-1' })).status, 200);
-  const lista = (await sup.req('GET', '/api/supervision/cuentas')).body;
-  const deEva = lista.find(c => c.administradores.some(a => a.email === 'eva@x.com'));
-  assert.strictEqual(deEva.pasos, 1);
-  const url = '/api/supervision/cuentas/' + encodeURIComponent(deEva.id) + '/pasos';
-  assert.strictEqual((await sup.req('POST', url, { pasos: 2 })).body.pasos, 2);
-  assert.strictEqual((await eva.req('GET', '/api/datos')).body.modulos, 2, 'Eva ve el paso 2 abierto');
-  assert.strictEqual((await sup.req('POST', url, { pasos: 4 })).body.pasos, 4);
-  for (const v of [0, 6, 'x', 1.5]) assert.strictEqual((await sup.req('POST', url, { pasos: v })).status, 400);
-  assert.strictEqual((await eva.req('POST', url, { pasos: 5 })).status, 403, 'el usuario no puede abrirse pasos');
-  assert.strictEqual((await sup.req('POST', '/api/supervision/cuentas/no-existe/pasos', { pasos: 2 })).status, 404);
-  const h = (await eva.req('GET', '/api/datos')).body.historial;
-  assert.ok(h.some(x => /Abrió el paso 2/.test(x.x)) && h.some(x => /Abrió el paso 4/.test(x.x)));
-  // En su propia cuenta el supervisor instala todos los pasos.
-  for (let n = 1; n <= 5; n++) assert.strictEqual((await sup.req('POST', '/api/modulos/' + n + '/instalar', {})).status, 200);
-});
-
 test('sin la variable SUPERVISORES nadie es supervisor', async () => {
   const d2 = await open({ driver: 'sqlite', file: ':memory:' });
   const s2 = http.createServer(createApp({ publicUrl: 'http://127.0.0.1' }, d2, { error() {}, log() {} }));

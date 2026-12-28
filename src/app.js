@@ -53,7 +53,7 @@ const fail = (s, m, x) => { throw new HttpError(s, m, x); };
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
   '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
-  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webmanifest': 'application/manifest+json' };
+  '.webmanifest': 'application/manifest+json' };
 
 function createApp(cfg, db, log = console) {
   const seo = createSeo(cfg);
@@ -319,8 +319,6 @@ function createApp(cfg, db, log = console) {
       if (!Number.isInteger(n) || n < 1 || n > MODULOS.length) fail(404, 'Ese módulo no existe.');
       const tiene = await modulosInstalados(u.org);
       if (n <= tiene) return { modulos: tiene }; // ya estaba instalado
-      // Del paso 2 en adelante los abre el asesor (supervisor): el usuario va descubriendo el camino de a uno.
-      if (n >= 2 && !isSup(u)) fail(403, 'Este paso lo abre tu asesor.', { modulos: tiene, asesor: true });
       if (n > tiene + 1) fail(409, 'Primero instale el módulo ' + (tiene + 1) + ': ' + MODULOS[tiene] + '.', { modulos: tiene, falta: tiene + 1 });
       const who = u.name + ' · ' + u.role, now = ts();
       // La condición sobre el valor anterior evita saltos o registros dobles si dos personas instalan a la vez.
@@ -460,7 +458,7 @@ function createApp(cfg, db, log = console) {
         const pats = await db.all('SELECT nombre, actualizado FROM patrimonios WHERE org_id=? ORDER BY creado', [o.id]);
         let ult = null;
         for (const p of pats) { const t = parseTs(p.actualizado).toISOString(); if (!ult || t > ult) ult = t; }
-        out.push({ id: o.id, nombre: o.nombre, propia: o.id === u.org, pasos: await modulosInstalados(o.id), administradores: adm.map(a => ({ nombre: a.nombre, email: a.email })),
+        out.push({ id: o.id, nombre: o.nombre, propia: o.id === u.org, administradores: adm.map(a => ({ nombre: a.nombre, email: a.email })),
           patrimonios: pats.map(p => p.nombre), actualizado: ult });
       }
       return out;
@@ -476,26 +474,10 @@ function createApp(cfg, db, log = console) {
       if (o.id !== u.org) await db.run('INSERT INTO historial (org_id, usuario_id, usuario_txt, fecha, texto, patrimonio) VALUES (?,?,?,?,?,?)',
         [o.id, u.id, u.name + ' · Supervisor', ts(), 'Consultó la cuenta en modo supervisión (solo lectura)', '—']);
       return {
-        cuenta: { id: o.id, nombre: o.nombre, pasos: await modulosInstalados(o.id) },
+        cuenta: { id: o.id, nombre: o.nombre },
         patrimonios: pats.map(p => ({ id: p.id, version: Number(p.version), datos: JSON.parse(p.datos) })),
         historial: hist.map(h => ({ fecha: parseTs(h.fecha).toISOString(), u: h.usuario_txt, x: h.texto, p: h.patrimonio }))
       };
-    },
-
-    'POST /api/supervision/cuentas/:id/pasos': async (req, res, b, u, id) => {
-      needSup(u);
-      const o = await db.get('SELECT id FROM organizaciones WHERE id=?', [id]);
-      if (!o) fail(404, 'Cuenta no encontrada.');
-      const n = Number(b && b.pasos);
-      if (!Number.isInteger(n) || n < 1 || n > MODULOS.length) fail(400, 'Los pasos abiertos van de 1 a ' + MODULOS.length + '.');
-      const antes = await modulosInstalados(o.id);
-      if (n === antes) return { pasos: n };
-      const who = u.name + ' · Asesor', now = ts();
-      const r = await db.run('UPDATE org_modulos SET instalados=?, actualizado=?, actualizado_por=? WHERE org_id=?', [n, now, who, o.id]);
-      if (!r.changes) await db.run('INSERT INTO org_modulos (org_id, instalados, actualizado, actualizado_por) VALUES (?,?,?,?)', [o.id, n, now, who]);
-      await db.run('INSERT INTO historial (org_id, usuario_id, usuario_txt, fecha, texto, patrimonio) VALUES (?,?,?,?,?,?)',
-        [o.id, u.id, who, now, n > antes ? 'Abrió el paso ' + n + ': ' + MODULOS[n - 1] : 'Dejó abiertos los pasos hasta el ' + n + ': ' + MODULOS[n - 1], null]);
-      return { pasos: await modulosInstalados(o.id) };
     },
 
     'GET /api/usuarios': async (req, res, b, u) => (await db.all('SELECT * FROM usuarios WHERE org_id=? ORDER BY alta', [u.org])).map(rowUser),
@@ -562,8 +544,6 @@ function createApp(cfg, db, log = console) {
     if (m && routes[method + ' ' + m[1] + '/:id']) return [routes[method + ' ' + m[1] + '/:id'], method + ' ' + m[1] + '/:id', decodeURIComponent(m[2])];
     const sv = p.match(/^\/api\/supervision\/cuentas\/([^/]+)$/);
     if (sv && method === 'GET') return [routes['GET /api/supervision/cuentas/:id'], 'GET /api/supervision/cuentas/:id', decodeURIComponent(sv[1])];
-    const sp = p.match(/^\/api\/supervision\/cuentas\/([^/]+)\/pasos$/);
-    if (sp && method === 'POST') return [routes['POST /api/supervision/cuentas/:id/pasos'], 'POST /api/supervision/cuentas/:id/pasos', decodeURIComponent(sp[1])];
     const i = p.match(/^\/api\/modulos\/([^/]+)\/instalar$/);
     if (i && method === 'POST') return [routes['POST /api/modulos/:id/instalar'], 'POST /api/modulos/:id/instalar', i[1]];
     return [null];
