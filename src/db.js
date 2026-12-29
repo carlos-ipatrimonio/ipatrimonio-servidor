@@ -36,6 +36,15 @@ allowPublicKeyRetrieval: true,
     async all(sql, p = []) { const [rows] = await pool.query(sql, p); return rows; },
     async get(sql, p = []) { const [rows] = await pool.query(sql, p); return rows[0] || null; },
     async run(sql, p = []) { const [r] = await pool.query(sql, p); return { changes: r.affectedRows, insertId: r.insertId }; },
+    // Todo o nada: si algo falla, no queda un cambio sin su registro.
+    async tx(fn) {
+      const cn = await pool.getConnection();
+      try {
+        await cn.beginTransaction();
+        const out = await fn({ async run(sql, p = []) { const [r] = await cn.query(sql, p); return { changes: r.affectedRows }; } });
+        await cn.commit(); return out;
+      } catch (e) { try { await cn.rollback(); } catch (x) {} throw e; } finally { cn.release(); }
+    },
     async migrate() { for (const s of statements(SCHEMA)) await pool.query(s); },
     async close() { await pool.end(); }
   };
@@ -51,6 +60,10 @@ function openSqlite(file) {
     async all(sql, p = []) { return db.prepare(sql).all(...norm(p)); },
     async get(sql, p = []) { return db.prepare(sql).get(...norm(p)) || null; },
     async run(sql, p = []) { const r = db.prepare(sql).run(...norm(p)); return { changes: Number(r.changes), insertId: Number(r.lastInsertRowid) }; },
+    async tx(fn) {
+      db.exec('BEGIN');
+      try { const out = await fn(this); db.exec('COMMIT'); return out; } catch (e) { db.exec('ROLLBACK'); throw e; }
+    },
     async migrate() { for (const s of statements(SCHEMA)) db.exec(toSqlite(s)); },
     async close() { db.close(); }
   };

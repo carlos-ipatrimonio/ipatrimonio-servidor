@@ -7,6 +7,7 @@ const { URL } = require('url');
 const zlib = require('zlib');
 const { createSeo } = require('./seo');
 const { traerBcp, BCP_URL } = require('./bcp');
+const { describir } = require('./cambios');
 
 const ROLES = ['Administrador', 'Analista', 'Lector', 'Auditor'];
 const WRITE_ROLES = new Set(['Administrador', 'Analista']);
@@ -72,7 +73,8 @@ function createApp(cfg, db, log = console) {
   const bcpCfg = Object.assign({ url: (cfg.env && cfg.env.BCP_URL) || BCP_URL }, cfg.bcp || {});
   let bcpCache = null;
   const domains = (cfg.allowedDomains || []).map(d => d.toLowerCase());
-  // Supervisores: correos (variable SUPERVISORES) que pueden MIRAR todas las cuentas, sin cambiar nada.
+  // Supervisores: correos (variable SUPERVISORES) que pueden VER todas las cuentas y corregir sus datos.
+  // Nunca actúan como el usuario: cada cambio queda en el historial a nombre del supervisor.
   const supervisores = new Set((cfg.supervisores || []).map(s => String(s).trim().toLowerCase()).filter(Boolean));
   const isSup = u => !!u && supervisores.has(String(u.email || '').toLowerCase());
   function needSup(u) { if (!isSup(u)) fail(403, 'Solo un supervisor puede ver otras cuentas.'); }
@@ -272,7 +274,7 @@ function createApp(cfg, db, log = console) {
   }
 
   const routes = {
-    'GET /api/config': async () => ({ google: !!google, registro: allowSignup }),
+    'GET /api/config': async () => ({ google: !!google, registro: allowSignup, solo: cfg.soloDiagnostico !== false }),
 
     'POST /api/auth/register': async (req, res, b) => {
       if (!allowSignup) fail(403, 'El registro de cuentas nuevas está cerrado. Pida acceso a un administrador.');
@@ -448,7 +450,7 @@ function createApp(cfg, db, log = console) {
       return { ok: true };
     },
 
-    // ---------- Supervisión (solo lectura) ----------
+    // ---------- Supervisión: ver y corregir los datos de todas las cuentas ----------
     'GET /api/supervision/cuentas': async (req, res, b, u) => {
       needSup(u);
       const orgs = await db.all('SELECT id, nombre, creado FROM organizaciones ORDER BY creado', []);
@@ -472,12 +474,42 @@ function createApp(cfg, db, log = console) {
       const hist = await db.all('SELECT usuario_txt, fecha, texto, patrimonio FROM historial WHERE org_id=? ORDER BY fecha DESC, id DESC LIMIT 1000', [o.id]);
       // Queda constancia en el historial de la cuenta mirada: sus dueños ven quién la consultó y cuándo.
       if (o.id !== u.org) await db.run('INSERT INTO historial (org_id, usuario_id, usuario_txt, fecha, texto, patrimonio) VALUES (?,?,?,?,?,?)',
-        [o.id, u.id, u.name + ' · Supervisor', ts(), 'Consultó la cuenta en modo supervisión (solo lectura)', '—']);
+        [o.id, u.id, u.name + ' · Supervisor', ts(), 'Consultó la cuenta en modo supervisión', '—']);
       return {
         cuenta: { id: o.id, nombre: o.nombre },
         patrimonios: pats.map(p => ({ id: p.id, version: Number(p.version), datos: JSON.parse(p.datos) })),
         historial: hist.map(h => ({ fecha: parseTs(h.fecha).toISOString(), u: h.usuario_txt, x: h.texto, p: h.patrimonio }))
       };
+    },
+
+    // Única escritura del supervisor en una cuenta ajena: los datos de un patrimonio que ya existe. No puede crear ni
+    // eliminar patrimonios, cerrar etapas, tocar usuarios, módulos ni tipos de cambio. El servidor compara lo anterior
+    // con lo nuevo y anota cada diferencia a nombre del supervisor, en la misma transacción que el cambio.
+    'PUT /api/supervision/cuentas/:id/patrimonios/:pid': async (req, res, b, u, ids) => {
+      needSup(u);
+      const [org, pid] = ids;
+      if (org === u.org) fail(400, 'Esta es su propia cuenta: ábrala desde su inicio.');
+      const d = b.datos;
+      if (!d || typeof d !== 'object' || Array.isArray(d) || typeof d.name !== 'string') fail(400, 'Patrimonio inválido.');
+      const cur = await db.get('SELECT version, datos FROM patrimonios WHERE org_id=? AND id=?', [org, pid]);
+      if (!cur) fail(404, 'Ese patrimonio no existe.');
+      const base = Number(b.version || 0), antes = JSON.parse(cur.datos);
+      const conflicto = c => fail(409, 'Otra persona modificó este patrimonio.', { actual: { version: Number(c.version), datos: JSON.parse(c.datos) } });
+      if (Number(cur.version) !== base) conflicto(cur);
+      const mismo = k => JSON.stringify(antes[k] || {}) === JSON.stringify(d[k] || {});
+      if (!mismo('baja') || !mismo('etapas')) fail(403, 'El supervisor corrige datos, pero no cierra etapas ni da de baja un patrimonio.');
+      const cambios = describir(antes, d);
+      if (!cambios.length) return { version: base, historial: [] };
+      const now = ts(), who = u.name + ' · Supervisor', nom = d.name.slice(0, 200);
+      const ok = await db.tx(async q => {
+        const r = await q.run('UPDATE patrimonios SET datos=?, nombre=?, version=version+1, actualizado=?, actualizado_por=? WHERE org_id=? AND id=? AND version=?',
+          [JSON.stringify(d), nom, now, u.id, org, pid, base]);
+        if (!r.changes) return false;
+        for (const x of cambios) await q.run('INSERT INTO historial (org_id, usuario_id, usuario_txt, fecha, texto, patrimonio) VALUES (?,?,?,?,?,?)', [org, u.id, who, now, x, nom]);
+        return true;
+      });
+      if (!ok) { const c = await db.get('SELECT version, datos FROM patrimonios WHERE org_id=? AND id=?', [org, pid]); if (!c) fail(404, 'Ese patrimonio no existe.'); conflicto(c); }
+      return { version: base + 1, historial: cambios.map(x => ({ fecha: parseTs(now).toISOString(), u: who, x, p: nom })) };
     },
 
     'GET /api/usuarios': async (req, res, b, u) => (await db.all('SELECT * FROM usuarios WHERE org_id=? ORDER BY alta', [u.org])).map(rowUser),
@@ -544,6 +576,8 @@ function createApp(cfg, db, log = console) {
     if (m && routes[method + ' ' + m[1] + '/:id']) return [routes[method + ' ' + m[1] + '/:id'], method + ' ' + m[1] + '/:id', decodeURIComponent(m[2])];
     const sv = p.match(/^\/api\/supervision\/cuentas\/([^/]+)$/);
     if (sv && method === 'GET') return [routes['GET /api/supervision/cuentas/:id'], 'GET /api/supervision/cuentas/:id', decodeURIComponent(sv[1])];
+    const sp = p.match(/^\/api\/supervision\/cuentas\/([^/]+)\/patrimonios\/([^/]+)$/);
+    if (sp && method === 'PUT') return [routes['PUT /api/supervision/cuentas/:id/patrimonios/:pid'], 'PUT /api/supervision/cuentas/:id/patrimonios/:pid', [decodeURIComponent(sp[1]), decodeURIComponent(sp[2])]];
     const i = p.match(/^\/api\/modulos\/([^/]+)\/instalar$/);
     if (i && method === 'POST') return [routes['POST /api/modulos/:id/instalar'], 'POST /api/modulos/:id/instalar', i[1]];
     return [null];

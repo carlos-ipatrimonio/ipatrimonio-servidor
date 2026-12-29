@@ -1,4 +1,33 @@
 <!doctype html><html lang="es-PY"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Globos de El diagnóstico */
+.gl{--gb:#a9452a;font-size:17px;line-height:1.4}
+.gl h3{margin:0;font:800 clamp(25px,2.6vw,32px)/1.12 var(--font-body);letter-spacing:-.02em}.gl p{margin:6px 0 0}
+.gl-top,.gl-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px}
+.gl-tot{font-size:20px;margin-right:6px}
+.gl-g{display:flex;align-items:center;gap:10px}.gl-g span{flex:none;width:42px;height:42px;border-radius:50%;background:#f3dcc4;color:#6b2d1d;font-weight:800;display:grid;place-items:center}
+.gl-w{display:flex;gap:28px 48px;align-items:flex-start;margin-top:22px}.gl-w>div:first-child{flex:0 1 400px;min-width:0}.gl-p{flex:1 1 380px;min-width:0}
+.gl-m{position:relative;width:100%;aspect-ratio:358/366}
+.gl-b{position:absolute;aspect-ratio:1;box-sizing:border-box;border:0;border-radius:50%;padding:0;font-family:var(--font-body);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.gl-b b{font-size:clamp(19px,5.6vw,24px);font-weight:800;line-height:1.15}.gl-b span{font-size:17px}
+.gl-b.gl-soc{left:0;top:0;width:49.7%}.gl-b.gl-hol{left:56.4%;top:1.6%;width:43%}.gl-b.gl-fid{left:0;top:54.6%;width:43.6%}.gl-b.gl-cru{left:45.8%;top:47%;width:54.2%;border:3px solid var(--gb);background:#fff;color:#2b1712}
+.gl-b.on,.gl-l.on{box-shadow:0 0 0 2px var(--surface),0 0 0 6px #3f6fc4}
+.gl-soc{background:#a9452a;color:#fff}.gl-hol{background:#4a2018;color:#fff}.gl-fid{background:#f0c98d;color:#2b1712}.gl-per{background:#dfe6f3;color:#1c2f5c}.gl-suc{background:#1c2f5c;color:#fff}.gl-no{background:#eee6e0;color:#2b1712}
+.gl-t{border-radius:16px;padding:4px 12px;font-size:16px;font-weight:700;overflow-wrap:anywhere}.gl-ts{display:flex;flex-wrap:wrap;gap:6px}
+.gl-ls{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.gl-l{flex:1 1 170px;min-height:54px;border:1px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--surface-2);color:var(--fg);font:700 17px/1.25 var(--font-body);cursor:pointer}
+.gl-pi{border:2px solid var(--line);border-radius:24px;padding:22px 24px;background:var(--surface)}
+.gl-r{border-top:1px solid var(--line);padding:14px 0;margin-top:0;display:flex;flex-direction:column;gap:8px}.gl-pi>p+.gl-r{margin-top:14px}
+.gl-h>b,.gl-n{font-size:20px}.gl-c{color:#c4583a}.gl-v{color:var(--muted)}.gl .acts{gap:8px}.gl .btn-sm{font-size:15px;min-height:40px}
+.gl .gl-x{display:none}
+.gl-mas summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0}
+.lug-r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) 104px auto;gap:8px;align-items:center;margin-bottom:8px}.lug-p{display:flex;align-items:center;gap:4px}
+.lug-c{display:flex;align-items:center;gap:10px;min-height:44px;font-size:17px}.lug-c input{width:20px;height:20px;flex:none}
+@media (max-width:1100px){
+  .gl-w>div:first-child{flex:1 1 auto;max-width:420px;margin:0 auto}
+  .gl-p{display:none;position:fixed;inset:0;z-index:55;background:rgba(43,23,18,.55);align-items:flex-end;justify-content:center}.gl-p.open{display:flex}
+  .gl-pi{width:100%;max-width:640px;box-sizing:border-box;max-height:calc(100dvh - 40px);overflow-y:auto;border:0;border-radius:26px 26px 0 0;padding:24px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+  .gl .gl-x{display:flex;justify-content:center;width:100%;min-height:56px;margin-top:14px;border:0;border-radius:99px;background:#a03f26!important;color:#fff!important;font-size:19px;font-weight:800;position:sticky;bottom:0}
+}
+@media (max-width:560px){.lug-r{grid-template-columns:minmax(0,1fr) 104px;border-top:1px solid var(--line);padding-top:8px}.lug-r>:nth-child(1),.lug-r>:nth-child(2){grid-column:1/-1}}
 /* Panel: detalle desplegable y pie con el logo de Multicont */
 .dash-det{margin:4px 0 18px}
 .dash-det>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:16px 20px;font-size:19px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
@@ -614,7 +643,7 @@ function A(id,n,cat,cur,v,o,p,c){return {id:id,name:n,cat:cat,cur:cur,value:v,ow
 function L(id,n,cat,cur,b,r,e,cr,g){return {id:id,name:n,cat:cat,cur:cur,balance:b,rate:r,end:e,creditor:cr,guarantee:g}}
 var DB={};
 var LOG=[];
-var S={mods:5,inst:0,modo:'enc',solo:null,otab:'flujo',cvsel:null,mview:'arb',dtab:'act',stab:'map',ftab:'proy',gtab:'exp',itab:'bal',ptab:'proy',dsel:null,dext:2,dgr:6,drate:1,sel:null,garr:false,user:null,pid:'p1',cur:'PYG',view:'dashboard',acat:'todos',aq:'',lq:'',nots:false,sdrop:false};
+var S={mods:5,inst:0,modo:'enc',solo:null,otab:'flujo',glo:'cru',gloOpen:false,cvsel:null,mview:'arb',dtab:'glo',stab:'map',ftab:'proy',gtab:'exp',itab:'bal',ptab:'proy',dsel:null,dext:2,dgr:6,drate:1,sel:null,garr:false,user:null,pid:'p1',cur:'PYG',view:'dashboard',acat:'todos',aq:'',lq:'',nots:false,sdrop:false};
 var $=function(s,r){return (r||document).querySelector(s)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 function nf(v,d){return Number(v).toLocaleString('es-PY',{maximumFractionDigits:d||0,minimumFractionDigits:d||0})}
@@ -701,7 +730,7 @@ var USERS=[],CFG={google:false,registro:true};
 /* ---------- Servidor: API, sesión y guardado en MySQL ---------- */
 function api(method,url,body,opt){
   opt=opt||{};
-  if(S.demo&&method!=='GET'&&url!=='/api/auth/logout'){var de=new Error(S.sup?'En supervisión solo se puede mirar: no se cambia nada. Toque «Volver a mi cuenta» para trabajar con sus datos.':'En el modo de ejemplo no se guarda nada. Salga del ejemplo para trabajar con sus datos.');de.status=-1;return Promise.reject(de)}
+  if(S.demo&&method!=='GET'&&url!=='/api/auth/logout'&&!(S.sup&&url.indexOf('/api/supervision/')===0)){var de=new Error(S.sup?'Como supervisor podés corregir los datos, pero no hacer esto por el usuario.':'En el modo de ejemplo no se guarda nada. Salga del ejemplo para trabajar con sus datos.');de.status=-1;return Promise.reject(de)}
   var o={method:method,credentials:'same-origin',cache:'no-store',headers:{'X-iPatrimonio':'1','Accept':'application/json'}};
   if(body!==undefined){o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);if(o.body.length<60000)o.keepalive=true}
   return fetch(url,o).then(function(r){return r.text().then(function(t){var d={};try{d=t?JSON.parse(t):{}}catch(x){}
@@ -717,6 +746,7 @@ function enter(u){
   S.inst=takeInst();
   if(!S.pid){renderWelcome();return}
   var h0=location.hash.replace('#',''),r0=h0?route(h0):null;S.view=r0||'dashboard';
+  if(S.inst&&soloDiag())S.inst=0;
   if(S.inst)goInst(S.inst);
   renderShell();
 }
@@ -749,7 +779,8 @@ function renderOffline(msg){
 function onAuthLost(){if(!S.user)return;tourEnd();exitDemo(true);S.user=null;clearData();VER={};LAST={};LOGSENT=new Set();USERS=[];closeModal();toast('Su sesión terminó. Vuelva a iniciar sesión.');renderLogin()}
 /* Guardado: cada cambio se compara con lo último confirmado por el servidor y se envía solo lo modificado. */
 function pendingOps(){
-  var ops=[];if(!S.user||S.demo||!canW())return ops;
+  var ops=[];if(S.sup){if(S.supEd)Object.keys(DB).forEach(function(k){var s=JSON.stringify(DB[k]);if(LAST[k]!==undefined&&s!==LAST[k])ops.push({t:'put',id:k,s:s})});return ops}
+  if(!S.user||S.demo||!canW())return ops;
   Object.keys(DB).forEach(function(k){var s=JSON.stringify(DB[k]);if(s!==LAST[k])ops.push({t:'put',id:k,s:s})});
   Object.keys(LAST).forEach(function(k){if(!DB[k])ops.push({t:'del',id:k})});
   return ops;
@@ -761,15 +792,16 @@ function syncNow(){
   if(!S.user)return Promise.resolve();
   if(SYNC.busy){SYNC.again=true;return SYNC.p}
   SYNC.busy=true;clearTimeout(SYNC.timer);
-  var ops=pendingOps(),logs=newLogs(),chain=Promise.resolve();
+  var ops=pendingOps(),logs=newLogs(),chain=Promise.resolve(),sp=S.sup;
   ops.forEach(function(op){chain=chain.then(function(){
     if(op.t==='del')return api('DELETE','/api/patrimonios/'+encodeURIComponent(op.id)).then(function(){delete LAST[op.id];delete VER[op.id]});
-    return api('PUT','/api/patrimonios/'+encodeURIComponent(op.id),{version:VER[op.id]||0,datos:JSON.parse(op.s)}).then(function(r){VER[op.id]=r.version;LAST[op.id]=op.s},
+    return api('PUT',(sp?'/api/supervision/cuentas/'+encodeURIComponent(sp.id):'/api')+'/patrimonios/'+encodeURIComponent(op.id),{version:VER[op.id]||0,datos:JSON.parse(op.s)}).then(function(r){VER[op.id]=r.version;LAST[op.id]=op.s;if(sp)(r.historial||[]).forEach(function(h){LOG.unshift({t:fmtT(h.fecha),u:h.u,x:h.x,p:h.p,f:h.fecha})})},
       function(e){if(e.status===409)return onConflict(op.id,e.data&&e.data.actual);throw e});
   })});
   if(logs.length)chain=chain.then(function(){return api('POST','/api/historial',{entradas:logs.map(function(x){return {fecha:x.f,x:x.x,p:x.p}})}).then(function(){logs.forEach(function(x){LOGSENT.add(x)})})});
   SYNC.p=chain.then(function(){SYNC.fail=0;if(isDirty())SYNC.again=true},function(e){
     if(e.status===401)return;
+    if(sp&&(e.status===403||e.status===404||e.status===400)){S.supEd=false;toast(e.message);if(S.sup)enterSup(sp.id);return}
     if(e.status===403){toast(e.message);return reloadFromServer(true)}
     SYNC.fail++;if(SYNC.fail===1)toast('No se pudo guardar en el servidor ('+e.message+'). Se reintentará automáticamente.');schedSync(Math.min(30000,3000*SYNC.fail));
   }).then(function(){SYNC.busy=false;if(SYNC.again){SYNC.again=false;return syncNow()}});
@@ -778,10 +810,12 @@ function syncNow(){
 function onConflict(id,actual){
   if(actual){DB[id]=actual.datos;VER[id]=actual.version;LAST[id]=JSON.stringify(actual.datos)}else{delete DB[id];delete VER[id];delete LAST[id]}
   toast(actual?'Otra persona modificó «'+actual.datos.name+'» al mismo tiempo. Se cargó la versión más reciente: revise y repita su cambio.':'Otra persona eliminó este patrimonio.');
-  closeModal();fixPid();if(S.pid)renderShell();else renderWelcome();
+  closeModal();fixPid();if(S.pid)renderShell();else if(S.sup)exitDemo();else renderWelcome();
 }
 function doLogout(){
-  tourEnd();exitDemo(true);
+  tourEnd();
+  if(S.sup){leaveSup(function(){exitDemo(true);doLogout()});return}
+  exitDemo(true);
   var fin=function(){api('POST','/api/auth/logout',{},{auth:true}).catch(function(){}).then(function(){S.user=null;clearData();VER={};LAST={};LOGSENT=new Set();USERS=[];closeModal();try{history.replaceState(null,'',location.pathname)}catch(x){}renderLogin()})};
   Promise.resolve(syncNow()).then(function(){if(isDirty()&&!confirm('Hay cambios que no se pudieron guardar en el servidor (sin conexión). Si cierra la sesión ahora se perderán. ¿Cerrar igual?'))return;fin()});
 }
@@ -805,7 +839,7 @@ function renderLogin(mode){
   var note=gmsg?'<div class="note" role="alert" style="border-color:var(--bad,#c33)">'+esc(gmsg)+'</div>':'';
   if(pi)note+='<div class="note">Para instalar el módulo '+pi+', '+esc(PARTS[pi-1].n)+', ingrese o cree su cuenta.</div>';
   if(mode==='reg'){
-    $('#app').innerHTML='<div class="login">'+loginArt()+'<section class="login-panel"><form class="login-card" id="lf" novalidate><h2>Crear su cuenta</h2><p class="mut">Tendrá su propio espacio, vacío y privado. Usted será su administrador.</p>'+note+gBtn()+
+    $('#app').innerHTML='<div class="login">'+loginArt()+'<section class="login-panel"><form class="login-card" id="lf" novalidate><h2>Crear su cuenta</h2><p class="mut">Tendrá su propio espacio, vacío. Usted será su administrador.</p><div class="note" id="av-sup">Un supervisor de Multicont puede ver y corregir tus datos.</div>'+note+gBtn()+
      '<div class="field"><label for="nm">Nombre y apellido</label><input class="inp" id="nm" autocomplete="name" maxlength="80"><div class="err" id="nm-e"></div></div>'+
      '<div class="field"><label for="em">Correo electrónico</label><input class="inp" id="em" type="email" autocomplete="username" maxlength="120"><div class="err" id="em-e"></div></div>'+
      '<div class="field"><label for="pw">Contraseña</label><input class="inp" id="pw" type="password" autocomplete="new-password"><div class="err" id="pw-e"></div></div>'+
@@ -827,7 +861,7 @@ function renderLogin(mode){
    '<div class="field"><label for="em">Correo electrónico</label><input class="inp" id="em" type="email" autocomplete="username"><div class="err" id="em-e"></div></div>'+
    '<div class="field"><label for="pw">Contraseña</label><input class="inp" id="pw" type="password" autocomplete="current-password"><div class="err" id="pw-e"></div></div>'+
    '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="keep" checked> Mantener la sesión iniciada en este equipo</label>'+
-   '<button class="btn btn-pri" type="submit">Ingresar</button>'+(CFG.registro?'<button class="btn" type="button" data-act="toreg">Crear una cuenta nueva</button>':'')+'<button class="btn" type="button" data-act="forgot">¿Olvidó su contraseña?</button><div id="fg" hidden class="note">Pida a un administrador que la restablezca desde La gobernanza, pestaña «Usuarios y permisos». Si su cuenta es de Google, use «Continuar con Google».</div></form></section>'+mcFoot()+'</div><div id="overlay"></div>';
+   '<button class="btn btn-pri" type="submit">Ingresar</button>'+(CFG.registro&&CFG.google?'<div class="mut" style="font-size:13px">Si entrás con Google por primera vez, se crea tu cuenta. Un supervisor de Multicont puede ver y corregir tus datos.</div>':'')+(CFG.registro?'<button class="btn" type="button" data-act="toreg">Crear una cuenta nueva</button>':'')+'<button class="btn" type="button" data-act="forgot">¿Olvidó su contraseña?</button><div id="fg" hidden class="note">Pida a un administrador que la restablezca desde La gobernanza, pestaña «Usuarios y permisos». Si su cuenta es de Google, use «Continuar con Google».</div></form></section>'+mcFoot()+'</div><div id="overlay"></div>';
   setTimeout(function(){var i=$('#em');if(i)i.focus()},30);
   $('#keep').addEventListener('change',function(){var g=$('#gbtn');if(g)g.href='/auth/google?keep='+(this.checked?1:0)});
   $('#lf').addEventListener('submit',function(e){
@@ -839,8 +873,10 @@ function renderLogin(mode){
   });
 }
 function renderWelcome(){
-  if(!S.demo&&(S.mods<1||S.inst)){renderInstWelcome(S.inst||1);return}
-  $('#app').innerHTML='<div class="login"><section class="login-art"><div class="brand"><span class="brand-mark">'+ic('activos')+'</span>iPatrimonio</div><div><h1>Bienvenido, '+esc(S.user.name.split(' ')[0])+'.</h1><p>Empiece creando el primer patrimonio: una familia, una empresa o un grupo. Después cargue sus bienes, deudas y flujo de caja en El diagnóstico.</p></div><div class="login-foot">Puede cambiar de patrimonio o agregar otros cuando quiera.</div></section>'+
+  if(soloDiag()&&!S.demo){ // sin otros módulos a la vista, El diagnóstico se abre solo
+    S.inst=0;if(S.mods<1&&canW())api('POST','/api/modulos/1/instalar',{}).then(function(r){S.mods=r.modulos},function(){});
+  }else if(!S.demo&&(S.mods<1||S.inst)){renderInstWelcome(S.inst||1);return}
+  $('#app').innerHTML='<div class="login"><section class="login-art"><div class="brand"><span class="brand-mark">'+ic('activos')+'</span>iPatrimonio</div><div><h1>Bienvenido, '+esc(S.user.name.split(' ')[0])+'.</h1><p>Empiece creando el primer patrimonio: una familia, una empresa o un grupo. Después cargue sus bienes en El diagnóstico.</p></div><div class="login-foot">Puede cambiar de patrimonio o agregar otros cuando quiera.</div></section>'+
    '<section class="login-panel"><div class="login-card"><h2>Primeros pasos</h2>'+
    '<button class="btn btn-pri" data-act="patnew">'+ic('plus')+' Crear mi primer patrimonio</button>'+
    '<button class="btn" data-act="demoenter">'+ic('dashboard')+' Ver primero un ejemplo con datos ficticios</button>'+
@@ -893,7 +929,7 @@ function renderShell(){
   var nav=navHtml();
   var opts=activePats().map(function(k){return '<option value="'+k+'"'+(k===S.pid?' selected':'')+'>'+esc(DB[k].name)+'</option>'}).join('');
   $('#app').innerHTML=
-  '<div class="app"><aside class="side" id="side"><div class="brand"><span class="brand-mark">'+ic('activos')+'</span>iPatrimonio</div>'+(S.demo?'<div style="padding:0 8px;margin-top:-10px;font-size:12px;color:#E2B04F;font-weight:700">'+(S.sup?'SUPERVISIÓN · solo lectura':'EJEMPLO · datos ficticios')+'</div>':'')+
+  '<div class="app"><aside class="side" id="side"><div class="brand"><span class="brand-mark">'+ic('activos')+'</span>iPatrimonio</div>'+(S.demo?'<div style="padding:0 8px;margin-top:-10px;font-size:12px;color:#E2B04F;font-weight:700">'+(S.sup?'SUPERVISIÓN · podés corregir':'EJEMPLO · datos ficticios')+'</div>':'')+
   '<div class="side-ctl"><button class="btn btn-sm" id="sideclose" data-act="closeside" aria-controls="side"><span aria-hidden="true">✕</span><span class="tx"> Cerrar menú</span></button>'+
   '<button class="sw" id="menufijo" role="switch" aria-checked="false" data-act="menufijo"><span class="sw-k" aria-hidden="true"></span><span>Mantener el menú abierto</span><span class="sw-t">No</span></button>'+
   '<small id="menufijo-x"></small></div>'+(S.solo?'<div style="padding:0 8px;margin-top:-10px;font-size:12px;color:#D4AF72">App independiente · '+esc(VIEWS[S.solo].n)+'</div>':'')+'<nav class="nav" aria-label="Módulos">'+nav+'</nav>'+
@@ -903,7 +939,7 @@ function renderShell(){
   '<select class="sel" id="psel" aria-label="Patrimonio activo">'+opts+'</select><button class="btn btn-icon" data-act="patmgr" aria-label="Gestionar patrimonios" title="Gestionar patrimonios">'+ic('estructura')+'</button>'+
   '<div class="search"><span aria-hidden="true">'+ic('search')+'</span><input class="inp" id="gs" type="search" placeholder="Buscar activos, pasivos y módulos" autocomplete="off" aria-label="Buscador global"><div class="drop" id="sdrop" hidden></div></div>'+
   '<span class="spacer"></span>'+
-  '<button class="btn btn-pri" data-act="nav" data-v="dashboard" title="Ir al panel de control" aria-label="Ir al panel de control">'+ic('dashboard')+' Panel de control</button>'+
+  (soloDiag()?'':'<button class="btn btn-pri" data-act="nav" data-v="dashboard" title="Ir al panel de control" aria-label="Ir al panel de control">'+ic('dashboard')+' Panel de control</button>')+
   curSelHtml()+'<button class="btn btn-icon" id="tcbtn" data-act="curset" aria-label="Moneda y tipos de cambio" title="Moneda y tipos de cambio">'+ic('gobierno')+'<span class="fl">Tipo de cambio</span></button>'+
   '<button class="btn btn-sm facil-tg" id="facilbtn" data-act="facil" aria-pressed="'+(S.facil!==false)+'" title="Agranda la letra y los botones, y muestra explicaciones simples"><span style="font-weight:700">Aa</span> <span class="tx">'+(S.facil!==false?'Letra grande: sí':'Letra grande: no')+'</span></button>'+
   '<button class="btn btn-icon" data-act="theme" aria-label="Cambiar tema claro u oscuro">'+ic('sun')+'</button>'+
@@ -919,6 +955,7 @@ function renderShell(){
 }
 function navItem(k){var v=VIEWS[k],lk=v.num&&locked(k),cl=v.num&&closed(k);return '<a href="#'+k+'" data-nav="'+k+'"'+(lk?' class="nlock" title="'+(modOk(k)?'Se habilita al cerrar la etapa anterior':'Módulo sin instalar')+'"':'')+'>'+(v.col?'<span class="ndot" style="background:'+v.col+'"></span>':ic(v.ic))+'<span>'+esc(v.n)+'</span>'+(lk?'<span class="tag" aria-label="Bloqueada">'+ic('lock')+'</span>':cl?'<span class="tag" style="color:#D4AF72;border-color:#5C4A2A" aria-label="Etapa cerrada">'+ic('check')+'</span>':'')+'</a>'}
 function navHtml(){
+  if(soloDiag())return '<div class="nav-h">Tu patrimonio</div>'+navItem('diagnostico')+'<div class="nav-h">Apoyo</div><a href="#" data-act="install">'+ic('phone')+'<span>Instalar y respaldo</span></a><div class="nav-h">Aprender</div><a href="#" data-act="tourstart" id="nav-tour">'+ic('informes')+'<span>Guía de la app</span></a>'+(S.demo?'<a href="#" data-act="demoexit" class="on-demo">'+ic('out')+'<span>Salir del ejemplo</span></a>':'<a href="#" data-act="demoenter" id="nav-demo">'+ic('dashboard')+'<span>Ver un ejemplo</span></a>');
   if(S.solo)return '<div class="nav-h">Esta app</div>'+navItem(S.solo)+'<div class="nav-h">Apoyo</div>'+navItem('informes')+'<a href="#" data-act="install">'+ic('phone')+'<span>Instalar y respaldo</span></a><a href="#" data-act="exitsolo">'+ic('out')+'<span>Abrir iPatrimonio completo</span></a><a href="#" data-act="tourstart">'+ic('informes')+'<span>Guía de la app</span></a>';
   var n='<div class="nav-h">Resumen</div>'+navItem('dashboard')+'<div class="nav-h">Plan de estructuración</div><div class="modo" role="group" aria-label="Modo de trabajo"><button data-act="modo" data-v="enc" class="'+(S.modo!=='ind'?'on':'')+'" title="Cada etapa se habilita al cerrar la anterior">Encadenado</button><button data-act="modo" data-v="ind" class="'+(S.modo==='ind'?'on':'')+'" title="Todas las etapas abiertas">Independiente</button></div>';
   PARTS.forEach(function(p){n+=navItem(p.k)});
@@ -927,6 +964,7 @@ function navHtml(){
 function dueList(){return P().liabs.filter(function(l){return days(l)<=120}).sort(function(a,b){return days(a)-days(b)})}
 var VT={cur:null,prev:null};
 function renderView(){
+  if(soloDiag())S.view='diagnostico';
   if(VT.cur!==S.view){VT.prev=VT.cur;VT.cur=S.view}
   if(PARTS.some(function(x){return x.k===S.view}))S.lastPart=S.view;
   var nv=$('.nav');if(nv)nv.innerHTML=navHtml();
@@ -953,7 +991,7 @@ function renderView(){
   document.title='iPatrimonio';applyLocks();
   window.scrollTo(0,0);
 }
-function head(t,sub,extra){return '<div class="head"><div>'+(EB[t]?'<div class="eyebrow">'+EB[t]+'</div>':'')+'<h1>'+esc(t)+'</h1><div class="sub">'+sub+'</div></div>'+(extra||'')+'</div>'}
+function head(t,sub,extra){return '<div class="head"><div>'+(EB[t]&&!soloDiag()?'<div class="eyebrow">'+EB[t]+'</div>':'')+'<h1>'+esc(t)+'</h1><div class="sub">'+sub+'</div></div>'+(extra||'')+'</div>'}
 function sub(){return '<span>'+esc(P().name)+'</span><span class="chip">Caso '+esc(P().caso.toLowerCase())+'</span><span>Valores al '+hoyTxt()+'</span>'}
 var DISC='<div class="foot">Los cálculos y estimaciones son orientativos y no constituyen asesoramiento legal, tributario ni financiero. Los tipos de cambio son de ejemplo y se editan desde el ícono de moneda.</div>';
 
@@ -1477,10 +1515,15 @@ function plusvPct(){var r=0,v=0;P().assets.forEach(function(a){var g=a.cat==='in
 var RT=['Escritura','Registro público','Notificación a bancos','Contrato','Otro'];
 var LBL={y:'la regalía',a:'el activo',l:'el pasivo',h:'al beneficiario',g:'la meta',m:'el flujo de efectivo',v:'el elemento de gobernanza',f:'el movimiento de caja',r:'el riesgo',t:'la operación',n:'la propuesta',e:'la entidad',x:'la figura jurídica',c:'el objetivo propio',j:'el modelo de persona jurídica',s:'el seguro o acción',o:'la obligación'};
 var ROLES=['Administrador','Analista','Lector','Auditor'];
-var WR={psnew:1,psacc:1,newflowa:1,newriska:1,facil:0,titedit:1,stageclose:1,stagereopen:1,figpreset:1,cvsave:1,restore:1,new:1,edit:1,del:1,newlink:1,dellink:1,mstat:1,applyflow:1,newch:1,ebaja:1,ereac:1,patnew:1,patedit:1,patbaja:1,patreac:1,patdel:1,patdelok:1,ratereset:1,baja:1,reac:1,bdel:1,bdelok:1,newgasto:1,editlink:1,negodel:1,titdel:1,titdelok:1};
-function canW(){if(S.sup)return false;return !!S.user&&(!!S.demo||S.user.role==='Administrador'||S.user.role==='Analista')}
-function canHist(){return !!S.user&&(S.user.role==='Administrador'||S.user.role==='Auditor')}
+var WR={holdnew:1,holdedit:1,holddel:1,psnew:1,psacc:1,newflowa:1,newriska:1,facil:0,titedit:1,stageclose:1,stagereopen:1,figpreset:1,cvsave:1,restore:1,new:1,edit:1,del:1,newlink:1,dellink:1,mstat:1,applyflow:1,newch:1,ebaja:1,ereac:1,patnew:1,patedit:1,patbaja:1,patreac:1,patdel:1,patdelok:1,ratereset:1,baja:1,reac:1,bdel:1,bdelok:1,newgasto:1,editlink:1,negodel:1,titdel:1,titdelok:1};
+function canW(){if(S.sup)return true;return !!S.user&&(!!S.demo||S.user.role==='Administrador'||S.user.role==='Analista')}
+function canHist(){return !!S.user&&(!!S.sup||S.user.role==='Administrador'||S.user.role==='Auditor')}
+// Lo que el supervisor no hace en una cuenta ajena: corrige datos, pero no maneja la cuenta ni avanza etapas por el usuario.
+var SUPNO={patnew:1,patedit:1,patbaja:1,patreac:1,patdel:1,patdelok:1,stageclose:1,stagereopen:1,restore:1,wipeall:1,usernew:1,useredit:1,userdel:1,modinst:1};
+// El usuario normal ve solo El diagnóstico; el supervisor ve todo.
+function soloDiag(){return !!CFG.solo&&!!S.user&&!S.user.sup}
 function applyLocks(){
+  if(S.sup)document.querySelectorAll('[data-act]').forEach(function(b){if(SUPNO[b.getAttribute('data-act')]){b.classList.add('locked');b.setAttribute('aria-disabled','true');b.title='El supervisor corrige datos, pero no hace esto por el usuario'}});
   if(canW())return;
   document.querySelectorAll('[data-act]').forEach(function(b){if(WR[b.getAttribute('data-act')]){b.classList.add('locked');b.setAttribute('aria-disabled','true');b.title='Su rol no permite modificar datos'}});
 }
@@ -1701,7 +1744,7 @@ var PARTS=[
 ];
 var EB={};PARTS.forEach(function(p,i){EB[p.n]='Parte '+(i+1)+' de 5 · '+p.l});
 var ALIAS={
- activos:['diagnostico','dtab','act'],pasivos:['diagnostico','dtab','pas'],flujo:['diagnostico','dtab','flu'],riesgos:['diagnostico','dtab','rie'],
+ globos:['diagnostico','dtab','glo'],activos:['diagnostico','dtab','act'],pasivos:['diagnostico','dtab','pas'],flujo:['diagnostico','dtab','flu'],riesgos:['diagnostico','dtab','rie'],
  titulos:['diagnostico','dtab','tit'],titularidad:['estructuracion','stab','map'],multiempresa:['estructuracion','stab','mul'],vehiculos:['estructuracion','stab','veh'],impuestos:['estructuracion','stab','imp'],sucesion:['estructuracion','stab','suc'],seguridad:['estructuracion','stab','seg'],
  planificacion:['financiero','ftab','proy'],acreedores:['financiero','ftab','acre'],simulador:['financiero','ftab','rep'],
  'objetivos-flujo':['objetivos','otab','flujo'],metas:['objetivos','otab','obj'],horizontes:['objetivos','otab','hor'],diversificacion:['objetivos','otab','div'],ruta:['gobernanza','gtab','ruta'],
@@ -1759,13 +1802,15 @@ function famCard(){
   return '<div class="card"><h2>Datos familiares de la línea de base</h2><div class="frm"><div class="field"><label for="fam-reg">Régimen matrimonial</label><select class="inp" id="fam-reg">'+o+'</select></div><div class="field"><label>Herederos registrados</label><div style="padding:9px 0">'+heirs().length+' beneficiarios <button class="btn btn-sm" data-act="nav" data-v="sucesion" style="margin-left:8px">Ver sucesión</button></div></div></div><div class="sub" style="font-size:12px;color:var(--muted);margin-top:8px">El régimen define qué bienes son de cada cónyuge. Cárguelo tal como figura en los documentos y confírmelo con un escribano.</div></div>';
 }
 function vDiag(){
-  var tabs=[DTAB,['act','Activos'],['tit','Fincas, catastro y RUC'],['pas','Pasivos'],['flu','Flujo de caja'],['rie','Mapa de riesgos'],['abm','Altas, bajas y modificaciones']];
-  var h=head('El diagnóstico',sub())+stageCard('diagnostico');
-  h+=tabsHtml('dtab',tabs,S.dtab);
-  h+=S.dtab==='dash'?vDashMod('diagnostico'):S.dtab==='abm'?abmFull('diagnostico'):S.dtab==='tit'?vTit():S.dtab==='pas'?vLiabs():S.dtab==='flu'?vFlow():S.dtab==='rie'?vRisk():vAssets();
-  var extra=(S.dtab==='act'||!S.dtab?kpiStrip()+famCard():'')+(S.dtab==='abm'?'':abmCard('diagnostico'));
+  var tabs=[['glo','Tus globos'],DTAB,['act','Activos'],['tit','Fincas, catastro y RUC'],['pas','Pasivos'],['flu','Flujo de caja'],['rie','Mapa de riesgos'],['abm','Altas, bajas y modificaciones']];
+  var h=head('El diagnóstico',sub())+(S.dtab==='glo'||soloDiag()?'':stageCard('diagnostico'));
+  // Los globos van primero; el resto de las pestañas queda debajo para no cargar la pantalla.
+  if(S.dtab==='glo')h+=vGlobos()+'<details class="gl-mas"><summary>Ver y anotar más datos: deudas, dinero de cada mes, riesgos</summary>'+tabsHtml('dtab',tabs.slice(1),'')+'</details>';
+  else h+=tabsHtml('dtab',tabs,S.dtab);
+  h+=S.dtab==='glo'?'':S.dtab==='dash'?vDashMod('diagnostico'):S.dtab==='abm'?abmFull('diagnostico'):S.dtab==='tit'?vTit():S.dtab==='pas'?vLiabs():S.dtab==='flu'?vFlow():S.dtab==='rie'?vRisk():vAssets();
+  var extra=(S.dtab==='act'||!S.dtab?kpiStrip()+famCard():'')+(S.dtab==='abm'||S.dtab==='glo'?'':abmCard('diagnostico'));
   if(extra)h+='<details class="dash-det" id="diagdet"'+(S.diagDet?' open':'')+'><summary>Más datos del diagnóstico</summary>'+extra+'</details>';
-  return h+partNav(0)+DISC;
+  return h+(soloDiag()?'':partNav(0))+DISC;
 }
 function fval(f){return cv(f.amount,f.cur)*12}
 function dsvc(){var i=0,p=0;P().liabs.forEach(function(l){var b=lval(l),yrs=Math.max(days(l)/365,0.25);i+=b*l.rate/100;p+=Math.min(b,b/yrs)});return {i:i,p:p,t:i+p}}
@@ -2067,6 +2112,138 @@ function vTimeline(ms){
 }
 
 /* ---------- Ruta del caso en el resumen ---------- */
+/* ---------- Globos: dónde está cada bien ----------
+   Un bien puede estar a la vez a nombre de una persona, en una sociedad, en un fideicomiso y en sucesión.
+   a.lug=[{t:'per'|'soc'|'fid'|'suc', n:nombre, p:porcentaje}] suma 100. Sin a.lug, se deduce del titular.
+   a.emo es el valor emocional. P().holds=[{id,name,socs:[nombres]}] dice qué sociedades forman cada holding;
+   si nunca se armó uno, se toma de las entidades ya cargadas. El total suma cada bien una sola vez. */
+var EMOS=['Bajo','Medio','Alto','Altísimo'];
+var LUGT={per:'A nombre de una persona',soc:'Sociedad',fid:'Fideicomiso',suc:'En sucesión'};
+function lugDe(n){
+  var k=String(n||'').trim().toLowerCase(),j=pjs().find(function(x){return String(x.name).trim().toLowerCase()===k}),e=elist().find(function(x){return String(x.name).trim().toLowerCase()===k});
+  if(j)return j.cat==='fide'?'fid':'soc';
+  if(e)return /fideicomiso/i.test(e.kind)?'fid':'soc';
+  var x=etype(n);return x==='fideicomiso'?'fid':x==='empresa'?'soc':'per';
+}
+function lugs(a){return a.lug&&a.lug.length?a.lug:[{t:lugDe(a.owner),n:a.owner,p:100}]}
+function enL(a,t){return lugs(a).some(function(l){return l.t===t})}
+function socList(){
+  var s={},add=function(n){n=String(n||'').trim();if(n&&!s[n.toLowerCase()])s[n.toLowerCase()]=n};
+  P().assets.forEach(function(a){lugs(a).forEach(function(l){if(l.t==='soc')add(l.n)})});
+  pjs().forEach(function(j){if(j.cat!=='fide')add(j.name)});
+  elist().forEach(function(e){if(!e.baja&&e.kind==='Empresa')add(e.name)});
+  holds().forEach(function(h){h.socs.forEach(add)});
+  return Object.keys(s).map(function(k){return s[k]}).sort(function(a,b){return a.localeCompare(b,'es')});
+}
+function holds(){
+  if(P().holds)return P().holds;
+  return elist().filter(function(e){return !e.baja&&e.kind==='Empresa'}).map(function(e){
+    var ch=eKids(e.id).filter(function(c){return !c.baja&&c.kind==='Empresa'});
+    return ch.length?{id:'h-'+e.id,name:e.name,socs:[e.name].concat(ch.map(function(c){return c.name}))}:null}).filter(Boolean);
+}
+function enHold(n){var k=String(n||'').trim().toLowerCase();return holds().some(function(h){return h.socs.some(function(x){return x.trim().toLowerCase()===k})})}
+function glPill(c,x){return '<span class="gl-t gl-'+c+'">'+esc(x)+'</span>'}
+function glPills(a,solo){
+  return lugs(a).filter(function(l){return !solo||l.t===solo}).map(function(l){
+    var p=nf(l.p,l.p%1?2:0)+' % ';
+    return glPill(l.t,p+(l.t==='per'?(l.n?'a nombre de '+l.n:'a tu nombre'):l.t==='suc'?'en sucesión'+(l.n?' ('+l.n+')':''):l.n||LUGT[l.t].toLowerCase()))+(l.t==='soc'?(enHold(l.n)?glPill('hol','En el holding'):glPill('no','Fuera del holding')):'')}).join('');
+}
+function glBien(a,solo){
+  return '<div class="gl-r"><div class="gl-h"><b>'+esc(a.name)+'</b><span>Vale <b>'+full(aval(a))+'</b></span></div><div class="gl-ts">'+glPills(a,solo)+'</div>'+
+   '<div class="gl-h"><span><span class="gl-c" aria-hidden="true">♥</span> Valor emocional: <b>'+esc(a.emo||'sin anotar')+'</b></span>'+(canW()?'<span class="acts"><button class="btn btn-sm" data-act="edit" data-k="a" data-id="'+esc(a.id)+'">Corregir</button><button class="btn btn-sm" data-act="del" data-k="a" data-id="'+esc(a.id)+'">Borrar</button></span>':'')+'</div></div>';
+}
+function glNota(t,p,x){return '<div class="gl-r"><b class="gl-n">'+t+'</b><div class="gl-ts">'+p+'</div>'+(x?'<div>'+x+'</div>':'')+'</div>'}
+function gloData(){
+  var as=P().assets,so=socList(),hs=holds();
+  return {as:as,so:so,hs:hs,soc:as.filter(function(a){return enL(a,'soc')}),fid:as.filter(function(a){return enL(a,'fid')}),
+   cru:as.filter(function(a){return lugs(a).length>1}),per:as.filter(function(a){var l=lugs(a);return l.length===1&&l[0].t==='per'}),nh:so.filter(enHold).length};
+}
+function gloPanel(d){
+  var k=S.glo,w=canW(),nom=function(l){return l.map(function(a){return esc(a.name)}).join(', ')},L=function(l,t){return l.map(function(a){return glBien(a,t)}).join('')};
+  var V='<p class="gl-v">Todavía no hay nada acá.</p>';
+  if(k==='soc')return ['Sociedad','Si te pasa algo, estos bienes siguen en la sociedad. Tus acciones pasan a sucesión.',L(d.soc,'soc')||V];
+  if(k==='fid')return ['Fideicomiso','Si te pasa algo, esta parte sigue en el fideicomiso.',L(d.fid,'fid')||V];
+  if(k==='per')return ['Solo a tu nombre','Si te pasa algo, estos bienes pasan a sucesión.',L(d.per)||V];
+  if(k==='hol'){
+    var h=d.hs.map(function(x){return '<div class="gl-r"><div class="gl-h"><b>'+esc(x.name)+'</b>'+(w?'<span class="acts"><button class="btn btn-sm" data-act="holdedit" data-id="'+esc(x.id)+'">Corregir</button><button class="btn btn-sm" data-act="holddel" data-id="'+esc(x.id)+'">Borrar</button></span>':'')+'</div><div class="gl-ts">'+x.socs.map(function(n){return glPill('hol',n)}).join('')+'</div></div>'}).join('');
+    var f=d.so.filter(function(n){return !enHold(n)});
+    if(f.length)h+=glNota('Fuera del holding',f.map(function(n){return glPill('no',n)}).join(''));
+    return ['Holding','Son sociedades que se juntan. Elegí cuáles lo forman y cuáles no.',(h||V)+(w?'<button class="btn" data-act="holdnew" style="margin-top:12px">'+ic('plus')+' Armar un holding</button>':'')];
+  }
+  if(k==='si'){
+    var p=d.as.filter(function(a){return enL(a,'per')}),x='';
+    if(p.length)x+=glNota('Lo que está a tu nombre',glPill('suc','Pasa a sucesión'),nom(p)+(p.some(function(a){return lugs(a).length>1})?'. De los bienes repartidos, pasa solo tu parte.':'.'));
+    if(d.so.length)x+=glNota('Tus acciones',glPill('suc','Pasan a sucesión'),'Las acciones pasan, pero la sociedad sigue con sus bienes.');
+    if(d.soc.length)x+=glNota('Los bienes de tus sociedades',glPill('soc','Siguen en la sociedad'),nom(d.soc)+'.');
+    if(d.fid.length)x+=glNota('Lo que está en el fideicomiso',glPill('fid','Sigue en el fideicomiso'),nom(d.fid)+'.');
+    return ['Si te pasa algo','Mirá qué pasa a sucesión y qué sigue donde está.',(x||V)+'<p class="gl-v">Es una orientación. Confirmalo con un abogado.</p>'];
+  }
+  return ['Entreverado','Cada bien está repartido en más de un lugar.',L(d.cru)||'<p class="gl-v">Ningún bien está repartido. Para repartir uno, tocá «Corregir» en el bien y anotá cada parte.</p>'];
+}
+function vGlobos(){
+  var d=gloData(),n=d.as.length,add=canW()?addBtn('a','Agregar un bien'):'';
+  if(!n)return '<div class="card gl"><h3>Tu patrimonio</h3><p>Todavía no anotaste ningún bien. Empezá por uno: tu casa, el auto o algo que quieras mucho.</p><div class="tools">'+add+'</div></div>';
+  var b=function(k,c,t,s,x){return '<button type="button" class="gl-b gl-'+c+(S.glo===k?' on':'')+'" data-act="glo" data-v="'+k+'" aria-pressed="'+(S.glo===k)+'">'+(x||'')+'<b>'+t+'</b><span>'+s+'</span></button>'};
+  var q=gloPanel(d),bt=function(k,t){return '<button type="button" class="gl-l'+(S.glo===k?' on':'')+'" data-act="glo" data-v="'+k+'" aria-pressed="'+(S.glo===k)+'">'+t+'</button>'};
+  return '<div class="card gl"><div class="gl-top"><div><h3>Así está tu patrimonio</h3><p><b class="gl-tot">Total: '+kpi(tot().A)+'</b> '+pl(n,'bien','bienes')+'. Cada uno se cuenta una sola vez.</p></div>'+add+'</div>'+
+   '<p class="gl-g"><span aria-hidden="true">L</span>Soy Legacy. Tocá un globo y te muestro qué hay adentro.</p>'+
+   '<div class="gl-w"><div><div class="gl-m">'+b('soc','soc','Sociedad',pl(d.soc.length,'bien','bienes'))+b('hol','hol','Holding',pl(d.nh,'sociedad','sociedades'))+b('fid','fid','Fideicomiso',pl(d.fid.length,'bien','bienes'))+
+   b('cru','cru','Entreverado',pl(d.cru.length,'bien','bienes'),'<svg width="92" height="58" viewBox="0 0 104 66" aria-hidden="true"><circle cx="31" cy="25" r="23" fill="#a9452a"/><circle cx="73" cy="25" r="23" fill="#4a2018" fill-opacity=".85"/><circle cx="52" cy="42" r="23" fill="#f0c98d" fill-opacity=".85"/></svg>')+'</div>'+
+   '<div class="gl-ls">'+bt('per','Solo a tu nombre:<br>'+pl(d.per.length,'bien','bienes'))+bt('si','Si te pasa algo')+'</div></div>'+
+   '<div class="gl-p'+(S.gloOpen?' open':'')+'"><div class="gl-pi" role="region" aria-label="'+q[0]+'"><h3>'+q[0]+'</h3><p>'+q[1]+'</p>'+q[2]+'<button type="button" class="btn gl-x" data-act="gloclose">Volver a los globos</button></div></div></div></div>';
+}
+function gloClose(){S.gloOpen=false;var p=$('.gl-p');if(p)p.classList.remove('open');var b=$('.gl [data-v="'+S.glo+'"]');if(b)b.focus({preventScroll:true})}
+/* Dónde está el bien: filas del formulario */
+function lugRow(l){
+  l=l||{t:'soc',n:'',p:''};
+  return '<div class="lug-r"><select class="inp" data-l="t" aria-label="Lugar">'+Object.keys(LUGT).map(function(k){return '<option value="'+k+'"'+(k===l.t?' selected':'')+'>'+LUGT[k]+'</option>'}).join('')+'</select>'+
+   '<input class="inp" data-l="n" type="text" maxlength="80" list="lug-dl" aria-label="Nombre de la persona, sociedad o fideicomiso" placeholder="Nombre" value="'+esc(l.n||'')+'">'+
+   '<span class="lug-p"><input class="inp" data-l="p" type="number" min="0" max="100" step="any" inputmode="decimal" aria-label="Porcentaje" value="'+esc(l.p)+'"> %</span><button type="button" class="btn btn-sm" data-act="lugdel">Quitar</button></div>';
+}
+function lugHtml(d){
+  var fi=pjs().filter(function(j){return j.cat==='fide'}).map(function(j){return j.name});
+  return '<div class="full" id="lugbox"><div class="dh" style="margin-top:4px">¿Está repartido en más de un lugar?</div><p class="mut" style="margin:0 0 8px">Si está todo a nombre del titular, dejalo vacío. Si no, anotá cada parte: tienen que sumar 100 %.</p>'+
+   '<div id="lug-list">'+(d.lug||[]).map(lugRow).join('')+'</div><datalist id="lug-dl">'+socList().concat(fi).map(function(n){return '<option value="'+esc(n)+'">'}).join('')+'</datalist>'+
+   '<div class="tools" style="margin-top:8px"><button type="button" class="btn btn-sm" data-act="lugadd">'+ic('plus')+' Agregar un lugar</button><span id="lug-s" class="mut"></span></div><div class="err" id="e-lug" role="alert"></div></div>';
+}
+function lugRaw(){return [].map.call(document.querySelectorAll('#lug-list .lug-r'),function(r){var g=function(k){return r.querySelector('[data-l='+k+']').value.trim()};return {t:g('t'),n:g('n'),p:parseFloat(g('p'))}})}
+function lugSum(){var s=0,l=lugRaw();l.forEach(function(x){if(x.p>0)s+=x.p});var e=$('#lug-s');if(e)e.textContent=l.length?'Suman '+nf(s,s%1?2:0)+' % de 100 %':''}
+function lugAdd(){
+  var l=$('#lug-list');if(!l)return;
+  if(!l.children.length){var o=$('#f-owner').value.trim();l.insertAdjacentHTML('beforeend',lugRow({t:o?lugDe(o):'per',n:o,p:50}));l.insertAdjacentHTML('beforeend',lugRow({t:'soc',n:'',p:50}))}
+  else{var s=0;lugRaw().forEach(function(x){if(x.p>0)s+=x.p});l.insertAdjacentHTML('beforeend',lugRow({t:'soc',n:'',p:s<100?Math.round((100-s)*100)/100:''}))}
+  lugSum();
+}
+function lugBind(){var l=$('#lug-list');if(l){l.addEventListener('input',lugSum);lugSum()}}
+function lugRead(bad){
+  var l=lugRaw(),s=0,m={};if(!l.length)return null;
+  for(var i=0;i<l.length;i++){
+    if(!(l[i].p>0&&l[i].p<=100)){bad('lug','Escribí el porcentaje de cada lugar, mayor que cero.');return null}
+    if((l[i].t==='soc'||l[i].t==='fid')&&!l[i].n){bad('lug','Escribí el nombre de cada sociedad o fideicomiso.');return null}
+    var k=l[i].t+'|'+l[i].n.toLowerCase();if(m[k]){bad('lug','Hay un lugar repetido. Juntalo en una sola línea.');return null}m[k]=1;s+=l[i].p;
+  }
+  if(Math.abs(s-100)>0.05){bad('lug','Las partes suman '+nf(s,2)+' %. Tienen que sumar 100 %.');return null}
+  return l;
+}
+function openHold(id){
+  var it=id?holds().find(function(h){return h.id===id}):null,so=socList();
+  if(so.length<2){toast('Primero anotá por lo menos dos sociedades en tus bienes.');return}
+  showModal(it?'Corregir el holding':'Armar un holding','<div class="frm">'+ffld('name','Nombre',finp('name','text',it?it.name:'Holding','maxlength="80"'),'full')+'<fieldset class="full" style="border:0;padding:0;margin:0"><legend class="dh">¿Qué sociedades lo forman?</legend>'+so.map(function(n){return '<label class="lug-c"><input type="checkbox" value="'+esc(n)+'"'+(it&&it.socs.indexOf(n)>-1?' checked':'')+'> '+esc(n)+'</label>'}).join('')+'<div class="err" id="e-socs" role="alert"></div></fieldset></div>');
+  $('#mf').addEventListener('submit',function(e){
+    e.preventDefault();clearErr();var n=gv('name'),s=[].map.call(document.querySelectorAll('#mf input:checked'),function(x){return x.value});
+    if(!n)return bad('name','Escribí un nombre.');if(s.length<2)return bad('socs','Elegí por lo menos dos sociedades.');
+    if(!P().holds)P().holds=holds();
+    var o={id:it?it.id:'h'+Date.now(),name:n,socs:s},ix=P().holds.findIndex(function(h){return h.id===o.id});
+    if(ix>-1)P().holds[ix]=o;else P().holds.push(o);
+    log((it?'Modificó':'Armó')+' el holding «'+n+'» con '+s.join(', '));closeModal();toast('Holding guardado');gloRe();
+  });
+}
+function holdDel(id){
+  var h=holds().find(function(x){return x.id===id});if(!h||!confirm('¿Borrar el holding «'+h.name+'»? Las sociedades y sus bienes no se borran.'))return;
+  P().holds=holds().filter(function(x){return x.id!==id});log('Borró el holding «'+h.name+'»');toast('Holding borrado');gloRe();
+}
+function gloRe(){var y=window.scrollY;renderView();window.scrollTo(0,y)}
+
 function partChecks(){
   var ls=P().liabs,st=ls.filter(function(l){return days(l)<=365}),hs=0,types={};
   heirs().forEach(function(h){hs+=h.pct});road().forEach(function(m){types[m.type]=1});
@@ -2445,7 +2622,7 @@ function vAltas(){
 function pidx(k){for(var i=0;i<PARTS.length;i++)if(PARTS[i].k===k)return i;return -1}
 function etapas(){return P().etapas||(P().etapas={})}
 function closed(k){return !!etapas()[k]}
-function locked(k){var i=pidx(k);if(i>=0&&!modOk(k))return true;if(i<1||S.solo||S.modo==='ind')return false;return !closed(PARTS[i-1].k)}
+function locked(k){if(k==='diagnostico'&&soloDiag())return false;var i=pidx(k);if(i>=0&&!modOk(k))return true;if(i<1||S.solo||S.modo==='ind')return false;return !closed(PARTS[i-1].k)}
 /* ---------- Módulos instalados ----------
    S.mods dice cuántos módulos tiene la cuenta (1 a N, siempre en orden). Lo decide el servidor.
    El enlace /instalar/N llega como ?instalar=N y se guarda hasta que la persona ingrese. */
@@ -2532,7 +2709,7 @@ function vLocked(k){
 }
 
 /* ---------- Guardado en el servidor, instalación y respaldo ---------- */
-function saveData(){snapAll();schedSync(400)}
+function saveData(){if(S.sup)S.supEd=true;snapAll();schedSync(400)}
 function useData(d){
   if(!d||d.v!==1||!d.DB||typeof d.DB!=='object'||!Object.keys(d.DB).length)return false;
   Object.keys(DB).forEach(function(k){delete DB[k]});Object.keys(d.DB).forEach(function(k){DB[k]=d.DB[k]});
@@ -2803,6 +2980,8 @@ function openForm(kind,id,pre){
   var curSel=function(v){return '<select class="inp" id="f-cur">'+curOpts().map(function(o){return '<option value="'+o[0]+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select>'};
   var f,T=(isA&&d.tit)||{};
   if(isA){f=fld('name','Nombre',inp('name','text',d.name,'maxlength="80"'),'full')+fld('cat','Categoría','<select class="inp" id="f-cat">'+opt(CATA,d.cat)+'</select>')+fld('cur','Moneda',curSel(d.cur))+fld('value','Valor total',inp('value','number',d.value,'min="0" step="any"'))+fld('pct','Titularidad (%)',inp('pct','number',d.pct,'min="0" max="100" step="any"'))+fld('owner','Titular',inp('owner','text',d.owner,'maxlength="80"'))+fld('country','País',inp('country','text',d.country,'maxlength="60"'))+
+   fld('emo','Valor emocional',fsel('emo',[['','Sin anotar']].concat(EMOS.map(function(x){return [x,x]})),d.emo||''))+
+   lugHtml(d)+
    prodHtml(d)+
    '<div class="full" id="cribox"><div class="dh" style="margin-top:4px">Datos de la criptomoneda</div>'+
    '<div class="note" style="margin:6px 0 10px"><b>Por seguridad, nunca escriba aquí contraseñas, claves privadas ni las palabras de recuperación (frase semilla).</b> Solo anote qué tiene y dónde está guardado.</div><div class="frm">'+
@@ -2821,7 +3000,7 @@ function openForm(kind,id,pre){
   $('#overlay').innerHTML='<div class="modal-bg" data-act="mclose"><form class="modal" id="mf" novalidate role="dialog" aria-modal="true" aria-label="'+(it?'Editar':'Nuevo')+'"><h2>'+(it?'Editar ':'Nuevo ')+(isA?'activo':'pasivo')+'</h2><div class="frm">'+f+'</div><div class="m-acts"><button type="button" class="btn" data-act="mclose2">Cancelar</button><button type="submit" class="btn btn-pri">Guardar</button></div></form></div>';
   var fm=$('#mf');setTimeout(function(){var i=$('#f-name');if(i)i.focus()},30);
   if(isA){
-    var tb=function(){$('#titbox').hidden=$('#f-cat').value!=='inmueble';$('#cribox').hidden=$('#f-cat').value!=='cripto'};$('#f-cat').addEventListener('change',tb);tb();prodBind();
+    var tb=function(){$('#titbox').hidden=$('#f-cat').value!=='inmueble';$('#cribox').hidden=$('#f-cat').value!=='cripto'};$('#f-cat').addEventListener('change',tb);tb();prodBind();lugBind();
     $('#f-ccalc').addEventListener('click',function(){var q=parseFloat($('#f-cqty').value),pr=parseFloat($('#f-cprc').value);if(q>0&&pr>0){$('#f-value').value=Math.round(q*pr*100)/100;$('#f-ccalcmsg').textContent='Listo: valor total '+nf(q*pr,2)+'.'}else $('#f-ccalcmsg').textContent='Escriba la cantidad y el precio.'});
     $('#mf').style.maxWidth='640px';
     $('#f-parse').addEventListener('click',function(){
@@ -2842,6 +3021,7 @@ function openForm(kind,id,pre){
       if(!(o.value>0))bad('value','Ingrese un valor mayor que cero.');
       if(!(o.pct>=0&&o.pct<=100))bad('pct','Ingrese un porcentaje entre 0 y 100.');
       if(!o.owner)bad('owner','Indique quién es el titular.');
+      if(g('emo'))o.emo=g('emo');var lr=lugRead(bad);if(lr)o.lug=lr;
       var pq=prodRead(bad);o.prod=pq.prod;o.renta=pq.renta;o.compra=pq.compra;o.anio=pq.anio;if(pq.cot)o.cot=pq.cot;if(pq.desvm)o.desvm=pq.desvm;
       var feOn=$('#f-prodon').checked,feRows=feOn?feRead(bad):null,feAntes=it?flows().filter(function(f){return f.aid===it.id}).map(function(f){return f.id}):[];
       if(!ok&&$('#prodbox')&&$('#prodbox').querySelector('.err:not(:empty)')){var fe=$('#prodbox').querySelector('.err:not(:empty)');try{fe.scrollIntoView({block:'center'})}catch(x){}}
@@ -2868,7 +3048,8 @@ function openDel(kind,id){
   $('#overlay').innerHTML='<div class="modal-bg" data-act="mclose"><div class="modal" role="dialog" aria-modal="true" aria-label="Confirmar eliminación"><h2>¿Eliminar «'+esc(it.name)+'»?</h2><p>Se quitará del patrimonio «'+esc(P().name)+'». Queda registrado en el historial de cambios.</p><div class="m-acts"><button class="btn" data-act="mclose2">Cancelar</button><button class="btn btn-pri" data-act="delok" data-k="'+kind+'" data-id="'+id+'">Eliminar</button></div></div></div>';
 }
 function closeModal(){$('#overlay').innerHTML=''}
-function log(x){var n=new Date(),p=function(v){return String(v).padStart(2,'0')};LOG.unshift({t:p(n.getDate())+'/'+p(n.getMonth()+1)+' '+p(n.getHours())+':'+p(n.getMinutes()),u:S.user.name+' · '+S.user.role,x:x,p:P()?P().name:'—',f:n.toISOString()});saveData()}
+function log(x){if(S.sup){saveData();return} // en supervisión el historial lo escribe el servidor
+  var n=new Date(),p=function(v){return String(v).padStart(2,'0')};LOG.unshift({t:p(n.getDate())+'/'+p(n.getMonth()+1)+' '+p(n.getHours())+':'+p(n.getMinutes()),u:S.user.name+' · '+S.user.role,x:x,p:P()?P().name:'—',f:n.toISOString()});saveData()}
 var tt;function toast(m){document.querySelectorAll('.toast').forEach(function(x){x.remove()});var e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=m;document.body.appendChild(e);clearTimeout(tt);tt=setTimeout(function(){e.remove()},S.facil!==false?4500:2200)}
 
 /* ---------- Búsqueda y notificaciones ---------- */
@@ -2876,7 +3057,7 @@ function doSearch(){
   var q=$('#gs').value.trim().toLowerCase(),dr=$('#sdrop');
   if(!q){dr.hidden=true;return}
   var res=[];
-  Object.keys(VIEWS).forEach(function(k){if(VIEWS[k].n.toLowerCase().indexOf(q)>-1)res.push({t:VIEWS[k].n,s:'Módulo',v:k})});
+  Object.keys(VIEWS).forEach(function(k){if(soloDiag()&&k!=='diagnostico')return;if(VIEWS[k].n.toLowerCase().indexOf(q)>-1)res.push({t:VIEWS[k].n,s:'Módulo',v:k})});
   P().assets.forEach(function(a){if((a.name+' '+a.owner+' '+(a.tit?a.tit.finca+' '+a.tit.cta:'')).toLowerCase().indexOf(q)>-1)res.push({t:a.name,s:'Activo · '+CATA[a.cat].n+' · '+a.owner,v:'activos',f:a.name})});
   P().liabs.forEach(function(l){if((l.name+' '+l.creditor).toLowerCase().indexOf(q)>-1)res.push({t:l.name,s:'Pasivo · '+CATL[l.cat]+' · '+l.creditor,v:'pasivos',f:l.name})});
   elist().forEach(function(e){if((e.name+' '+e.kind+' '+e.ciudad+' '+e.pais).toLowerCase().indexOf(q)>-1)res.push({t:e.name,s:'Entidad · '+e.kind+' · '+e.pais,v:'multiempresa'})});
@@ -3545,6 +3726,7 @@ document.addEventListener('click',function(e){
   if(S.user){if(!inSearch){var sd=$('#sdrop');if(sd)sd.hidden=true}if(!inBell||(a&&a!=='bell')){var nd=$('#ndrop');if(nd&&a!=='bell')nd.hidden=true}}
   if(!a)return;
   var v=t.getAttribute('data-v'),k=t.getAttribute('data-k'),id=t.getAttribute('data-id');
+  if(S.sup&&SUPNO[a]){toast('Como supervisor podés corregir los datos, pero no hacer esto por el usuario.');return}
   if((WR[a]||a==='delok')&&!canW()){toast('Su rol no permite modificar datos');return}
   if(a==='mclose'){if(e.target===t)closeModal();return}
   if(a==='install'){e.preventDefault();openInstall();return}
@@ -3600,7 +3782,7 @@ document.addEventListener('click',function(e){
   if(a==='bell'){showNots();return}
   if(a==='acat'){S.acat=v;renderView();return}
   if(a==='demoenter'){e.preventDefault();closeModal();enterDemo();return}
-  if(a==='demoexit'){e.preventDefault();tourEnd();exitDemo();return}
+  if(a==='demoexit'){e.preventDefault();tourEnd();if(S.sup)leaveSup(function(){exitDemo()});else exitDemo();return}
   if(a==='supopen'){e.preventDefault();openSup();return}
   if(a==='supver'){e.preventDefault();enterSup(t.dataset.id);return}
   if(a==='tourstart'){e.preventDefault();closeModal();if(drawerMode())closeMenu();tourStart();return}
@@ -3608,8 +3790,15 @@ document.addEventListener('click',function(e){
   if(a==='tourprev'){tourGo(S.tour-1);return}
   if(a==='tourend'){tourEnd();return}
   if(a==='tourdemo'){enterDemo();tourGo(1);return}
-  if(a==='tourexit'){tourEnd();exitDemo();return}
+  if(a==='tourexit'){tourEnd();if(S.sup)leaveSup(function(){exitDemo()});else exitDemo();return}
   if(a==='facil'){S.facil=S.facil===false;applyFacil();savePrefs();toast(S.facil?'Letra grande y explicaciones simples activadas':'Vista compacta activada');renderView();return}
+  if(a==='lugadd'){lugAdd();return}
+  if(a==='lugdel'){var lx=t.closest('.lug-r');if(lx)lx.remove();lugSum();return}
+  if(a==='glo'){S.glo=v;S.gloOpen=true;var gy=window.scrollY;renderView();window.scrollTo(0,gy);var gb=$('.gl-p.open .gl-x');if(gb&&gb.getClientRects().length)gb.focus();return}
+  if(a==='gloclose'){gloClose();return}
+  if(a==='holdnew'){openHold();return}
+  if(a==='holdedit'){openHold(id);return}
+  if(a==='holddel'){holdDel(id);return}
   if(a==='feadd'){feAdd();return}
   if(a==='fedel'){feDel(v);return}
   if(a==='otadd'){otAdd();return}
@@ -3691,7 +3880,7 @@ document.addEventListener('change',function(e){
   else if(id==='dl-gr'){S.dgr=isNaN(v)?0:cl(Math.round(v),0,36);rv()}
   else if(id==='dl-rate'){S.drate=isNaN(v)?0:cl(v,0,20);rv()}
 });
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();var s=$('#side');if(s&&s.classList.contains('open')){s.classList.remove('open');$('#scrim').classList.remove('open');applyMenu()}}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(S.gloOpen&&!$('#overlay').innerHTML)gloClose();closeModal();var s=$('#side');if(s&&s.classList.contains('open')){s.classList.remove('open');$('#scrim').classList.remove('open');applyMenu()}}});
 window.addEventListener('resize',function(){applyMenu()});
 document.addEventListener('keydown',function(e){var t=e.target;if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&t.getAttribute('data-act')==='node'){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 window.addEventListener('hashchange',function(){
@@ -4154,7 +4343,7 @@ function enterDemo(view){
   if(!S.user)return;
   if(!S.demo){
     try{syncNow()}catch(e){}
-    REAL={DB:DB,LOG:LOG,pid:S.pid,modo:S.modo,view:S.view};
+    REAL={DB:DB,LOG:LOG,pid:S.pid,modo:S.modo,view:S.view,VER:VER,LAST:LAST,LOGSENT:LOGSENT};
     DB=demoDB();LOG=demoLog();S.demo=true;S.modo='ind';S.pid='demo1';
   }
   S.view=view||'dashboard';S.solo=null;S.aq='';S.lq='';S.acat='todos';S.sel=null;S.cvsel=null;S.dsel=null;
@@ -4164,24 +4353,24 @@ function enterDemo(view){
 }
 function exitDemo(silent){
   if(!S.demo)return;
-  var eraSup=!!S.sup;S.sup=null;
+  var eraSup=!!S.sup;S.sup=null;S.supEd=false;VER=REAL.VER;LAST=REAL.LAST;LOGSENT=REAL.LOGSENT;
   DB=REAL.DB;LOG=REAL.LOG;S.pid=REAL.pid;S.modo=REAL.modo;S.demo=false;var v=REAL.view;REAL=null;S.solo=null;S.aq='';S.lq='';S.acat='todos';S.sel=null;S.cvsel=null;S.dsel=null;
   if(silent)return;
   fixPid();S.view=v&&VIEWS[v]?v:'dashboard';
   try{history.replaceState(null,'',location.pathname+(S.pid?'#'+S.view:''))}catch(x){}
   if(S.pid)renderShell();else renderWelcome();
-  toast(eraSup?'Volvió a su cuenta. En la supervisión no se cambió nada.':'Volvió a sus datos reales. El ejemplo no cambió nada.');
+  toast(eraSup?'Volviste a tu cuenta.':'Volvió a sus datos reales. El ejemplo no cambió nada.');
 }
 function demoBar(){
   if(!S.demo)return '';
-  if(S.sup)return '<div class="demo-bar" role="status"><b>Supervisión · solo lectura.</b> <span>Está viendo la cuenta «'+esc(S.sup.nombre)+'». Puede mirar todo, pero no se puede cambiar nada.</span><button class="btn btn-sm" data-act="supopen">Ver otra cuenta</button><button class="btn btn-sm" data-act="demoexit">Volver a mi cuenta</button></div>';
+  if(S.sup)return '<div class="demo-bar" role="status"><b>Supervisión.</b> <span>Estás en la cuenta «'+esc(S.sup.nombre)+'». Podés ver y corregir los datos. Todo lo que cambies queda anotado a tu nombre.</span><button class="btn btn-sm" data-act="supopen">Ver otra cuenta</button><button class="btn btn-sm" data-act="demoexit">Volver a mi cuenta</button></div>';
   return '<div class="demo-bar" role="status"><b>Modo de ejemplo.</b> <span>Estos datos son ficticios. Lo que cambie aquí no se guarda y no toca sus datos reales.</span><button class="btn btn-sm" data-act="demoexit">Salir del ejemplo y volver a mis datos</button></div>';
 }
 
-/* ---------- Supervisión: mirar otras cuentas sin cambiar nada ----------
+/* ---------- Supervisión: ver y corregir otras cuentas ----------
    Solo para correos habilitados en el servidor (variable SUPERVISORES). Usa el mismo aislamiento que el
-   modo de ejemplo: los datos propios se apartan en REAL, S.demo bloquea toda escritura en api() y en el
-   guardado, y canW() es falso para que las pantallas queden en solo lectura. */
+   modo de ejemplo: los datos propios se apartan en REAL y api() solo deja salir escrituras hacia
+   /api/supervision/. El supervisor corrige datos; SUPNO lista lo que no hace por el usuario. */
 function fmtFecha(iso){if(!iso)return '—';var d=new Date(iso),p=function(v){return String(v).padStart(2,'0')};return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()}
 function openSup(){
   if(!S.user||!S.user.sup){toast('Su usuario no tiene permiso de supervisión.');return}
@@ -4194,27 +4383,30 @@ function openSup(){
       return '<tr><td>'+esc(c.nombre)+(c.propia?'<div class="mut" style="font-size:12px">(es su propia cuenta)</div>':'')+'</td><td>'+adm+'</td><td>'+pats+'</td><td>'+fmtFecha(c.actualizado)+'</td><td>'+ver+'</td></tr>';
     }).join('');
     var m=$('#overlay .modal');if(!m)return;
-    m.innerHTML='<h2>Supervisión de cuentas</h2><p>Estas son todas las cuentas de iPatrimonio. Toque «Ver» para mirar una. <b>Es solo lectura:</b> no se puede cambiar nada, y en el historial de esa cuenta queda anotado que usted la consultó.</p>'+
+    m.innerHTML='<h2>Supervisión de cuentas</h2><p>Estas son todas las cuentas de iPatrimonio. Tocá «Ver» para abrir una. Podés ver y corregir los datos. <b>Todo queda anotado a tu nombre</b> en el historial de esa cuenta.</p>'+
       '<div class="tbl-wrap" style="max-height:60vh;overflow:auto"><table style="min-width:620px"><thead><tr><th>Cuenta</th><th>Administrador</th><th>Patrimonios</th><th>Último cambio</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
       '<div class="m-acts"><button class="btn" data-act="mclose2">Cerrar</button></div>';
   },function(e){var m=$('#overlay .modal');if(m)m.innerHTML='<h2>Supervisión de cuentas</h2><p>'+esc(e.message)+'</p><div class="m-acts"><button class="btn" data-act="mclose2">Cerrar</button></div>'});
 }
+// Antes de salir de una cuenta ajena se termina de guardar lo corregido.
+function leaveSup(fn){Promise.resolve(syncNow()).then(function(){if(S.sup&&isDirty()&&!confirm('Hay correcciones que no se pudieron guardar (sin conexión). Si salís ahora se pierden. ¿Salir igual?'))return;fn()})}
 function enterSup(id){
+  if(S.sup&&isDirty()){leaveSup(function(){S.supEd=false;enterSup(id)});return}
   api('GET','/api/supervision/cuentas/'+encodeURIComponent(id)).then(function(d){
-    var nd={};(d.patrimonios||[]).forEach(function(p){nd[p.id]=p.datos});
+    var nd={},nv={},nl={};(d.patrimonios||[]).forEach(function(p){nd[p.id]=p.datos;nv[p.id]=p.version;nl[p.id]=JSON.stringify(p.datos)});
     var ids=Object.keys(nd).filter(function(k){return !nd[k].baja});
     if(!ids.length){toast('Esa cuenta no tiene patrimonios para mirar.');return}
     tourEnd();closeModal();
     if(S.demo&&!S.sup)exitDemo(true);
-    // Primero se termina de guardar lo propio; recién después se pasa a solo lectura.
+    // Primero se termina de guardar lo propio; recién después se abre la otra cuenta.
     return Promise.resolve(S.demo?null:syncNow()).then(function(){
-    if(!S.demo)REAL={DB:DB,LOG:LOG,pid:S.pid,modo:S.modo,view:S.view};
-    DB=nd;LOG=(d.historial||[]).map(function(h){return {t:fmtT(h.fecha),u:h.u,x:h.x,p:h.p||'—',f:h.fecha}});
+    if(!S.demo)REAL={DB:DB,LOG:LOG,pid:S.pid,modo:S.modo,view:S.view,VER:VER,LAST:LAST,LOGSENT:LOGSENT};
+    DB=nd;VER=nv;LAST=nl;LOGSENT=new Set();S.supEd=false;LOG=(d.historial||[]).map(function(h){return {t:fmtT(h.fecha),u:h.u,x:h.x,p:h.p||'—',f:h.fecha}});
     S.demo=true;S.sup={id:d.cuenta.id,nombre:d.cuenta.nombre};S.modo='ind';S.pid=ids[0];
     S.view='dashboard';S.solo=null;S.aq='';S.lq='';S.acat='todos';S.sel=null;S.cvsel=null;S.dsel=null;
     try{history.replaceState(null,'',location.pathname+'#dashboard')}catch(x){}
     renderShell();
-    toast('Está mirando la cuenta «'+d.cuenta.nombre+'». Es solo lectura: no se cambia nada.');
+    toast('Estás en la cuenta «'+d.cuenta.nombre+'». Lo que corrijas queda anotado a tu nombre.');
     });
   },function(e){toast(e.message)});
 }
@@ -4298,7 +4490,9 @@ var TOUR=[
   how:['Para ver esta guía de nuevo: abra el menú (☰ Menú) y toque «Guía de la app», en la sección «Aprender».','Para practicar sin tocar sus datos: en el mismo lugar toque «Ver un ejemplo».']}
 ];
 var TOURMENU=false; // la guía abrió el menú y lo tiene que cerrar después
-function tourStart(){S.tour=0;tourShow()}
+var TOURALL=TOUR,TOURNO={'.view .grid.g4':1,'#ps-secc .ps-title':1,'.guia':1,'#far-dash':1,'#side .nav':1};
+function tourPick(){TOUR=soloDiag()?TOURALL.filter(function(x){var a=ALIAS[x.v],k=a?a[0]:x.v;return (k==='diagnostico'||k==='dashboard')&&!TOURNO[x.sel]}):TOURALL}
+function tourStart(){tourPick();S.tour=0;tourShow()}
 function tourEnd(){S.tour=null;var e=$('#tour');if(e)e.remove();document.querySelectorAll('.tour-hl').forEach(function(x){x.classList.remove('tour-hl')});if(TOURMENU){TOURMENU=false;if(drawerMode()&&menuAbierto())closeMenu()}}
 function tourGo(i){if(i<0||i>=TOUR.length)return;S.tour=i;tourShow()}
 function tourShow(){
