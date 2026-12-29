@@ -252,6 +252,7 @@ function createApp(cfg, db, log = console) {
   // Se instalan en orden: el N exige el N-1. Una organización sin fila es anterior a esta función y tiene los cinco.
   const MODULOS = ['El diagnóstico', 'La estrategia', 'La arquitectura legal', 'El plan financiero', 'La gobernanza'];
   async function modulosInstalados(org) {
+    if (cfg.todosLosModulos) return MODULOS.length;
     const r = await db.get('SELECT instalados FROM org_modulos WHERE org_id=?', [org]);
     return r ? Number(r.instalados) : MODULOS.length;
   }
@@ -274,7 +275,7 @@ function createApp(cfg, db, log = console) {
   }
 
   const routes = {
-    'GET /api/config': async () => ({ google: !!google, registro: allowSignup, solo: cfg.soloDiagnostico !== false }),
+    'GET /api/config': async () => ({ google: !!google, registro: allowSignup, solo: !!cfg.soloDiagnostico }),
 
     'POST /api/auth/register': async (req, res, b) => {
       if (!allowSignup) fail(403, 'El registro de cuentas nuevas está cerrado. Pida acceso a un administrador.');

@@ -26,8 +26,10 @@ const cfg = {
   allowSignup: E.PERMITIR_REGISTRO === undefined ? true : yes(E.PERMITIR_REGISTRO),
   allowedDomains: (E.DOMINIOS_PERMITIDOS || '').split(',').map(s => s.trim()).filter(Boolean),
   supervisores: (E.SUPERVISORES || '').split(',').map(s => s.trim()).filter(Boolean),
-  // El usuario normal ve solo El diagnóstico; el supervisor ve todo. SOLO_DIAGNOSTICO=no vuelve a mostrar los cinco módulos a todos.
-  soloDiagnostico: E.SOLO_DIAGNOSTICO === undefined ? true : yes(E.SOLO_DIAGNOSTICO),
+  // Todos ven los cinco módulos, ya habilitados. SOLO_DIAGNOSTICO=si deja al usuario normal solo con El diagnóstico;
+  // MODULOS_EN_ORDEN=si vuelve a pedir que se instalen de a uno.
+  soloDiagnostico: yes(E.SOLO_DIAGNOSTICO),
+  todosLosModulos: !yes(E.MODULOS_EN_ORDEN),
   google: { clientId: E.GOOGLE_CLIENT_ID, clientSecret: E.GOOGLE_CLIENT_SECRET, authUrl: E.GOOGLE_AUTH_URL, tokenUrl: E.GOOGLE_TOKEN_URL },
   db: E.DB_DRIVER === 'sqlite'
     ? { driver: 'sqlite', file: E.SQLITE_FILE || path.join(__dirname, 'datos-prueba.sqlite') }

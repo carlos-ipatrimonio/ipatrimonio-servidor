@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prueba en navegador real: globos de El diagnóstico, usuario normal con un solo módulo y supervisor que corrige.
+"""Prueba en navegador real: globos de El diagnóstico, usuario normal con los cinco módulos y supervisor que corrige.
 Uso: python3 test/e2e_globos_supervisor.py   (requiere Playwright para Python y Chrome). Datos ficticios."""
 import os, subprocess, time, json, sqlite3, tempfile, urllib.request
 from playwright.sync_api import sync_playwright
@@ -50,11 +50,11 @@ try:
     check('supervisor de Multicont puede ver y corregir tus datos' in a, 'aviso al crear la cuenta')
     nav = pg.locator('#side .nav').inner_text() if pg.locator('#side .nav').count() else ''
     nav = pg.evaluate("document.querySelector('#side .nav').textContent")
-    check('El diagnóstico' in nav and not any(x in nav for x in ('estrategia', 'arquitectura', 'financiero', 'gobernanza', 'Informes')), 'el menú muestra solo El diagnóstico')
-    for v in ('gobernanza', 'financiero', 'dashboard', 'informes'):
-        pg.evaluate("v=>location.hash=v", v); pg.wait_for_timeout(150)
-        if pg.locator('main h1').inner_text() != 'El diagnóstico': check(False, 'se abrió ' + v)
-    check(True, 'por dirección tampoco se abren los otros módulos')
+    check(all(x in nav for x in ('El diagnóstico', 'La estrategia', 'La arquitectura legal', 'El plan financiero', 'La gobernanza')), 'el usuario normal tiene los cinco módulos en el menú')
+    check(pg.locator('#side .nav .nlock').count() == 0, 'los cinco están abiertos, sin candado')
+    for v in ('objetivos', 'estructuracion', 'financiero', 'gobernanza', 'dashboard'):
+        pg.evaluate("v=>location.hash=v", v); pg.wait_for_timeout(250)
+        x = pg.locator('main.view').inner_text(); check(len(x) > 150 and 'NaN' not in x and 'undefined' not in x and 'Instalá el módulo' not in x and pg.evaluate('document.documentElement.scrollWidth') <= 390, 'abre ' + v + ': ' + pg.locator('main h1').inner_text())
     pg.evaluate("location.hash='globos'"); pg.wait_for_timeout(200)
     bien(pg, 'El campo', 2400000000, 'Rosa', [('per', '', 20), ('soc', 'Sociedad Ganadera', 40), ('fid', 'Fideicomiso Familiar', 20), ('suc', '', 20)], 'Alto')
     bien(pg, 'El local del centro', 900000000, 'Rosa', [('per', '', 50), ('soc', 'Sociedad Inmobiliaria', 50)], 'Bajo')

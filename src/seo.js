@@ -76,18 +76,18 @@ function jsonLd(S, pg) {
 }
 
 // ---------- HTML ----------
-const CSS = `:root{--navy:#0B1F3A;--gold:#A8803F;--gold-soft:#F4EBDA;--fg:#1F2733;--muted:#4A5466;--line:#E2E5EB;--bg:#F6F7F9}
+const CSS = `:root{--navy:#8A3520;--gold:#A8803F;--gold-soft:#F4EBDA;--fg:#1F2733;--muted:#4A5466;--line:#E2E5EB;--bg:#F6F7F9}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:18px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--fg);background:var(--bg)}
 a{color:#16315B}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .top{background:var(--navy);color:#fff}.top .in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.brand{font:600 26px Georgia,'Times New Roman',serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand{font:600 26px Inter,system-ui,sans-serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
 .brand i{width:30px;height:30px;border:1.5px solid #D4AF72;border-radius:7px;display:inline-grid;place-items:center;color:#D4AF72;font-style:normal;font-size:16px}
 nav.m{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}nav.m a{color:#E9EEF7;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:16px}nav.m a[aria-current]{background:#16315B}
 .cta{background:#D4AF72;color:var(--navy)!important;font-weight:700}
 main{max-width:860px;margin:0 auto;padding:28px 20px 48px}
 .migas{font-size:15px;color:var(--muted)}.migas a{color:var(--muted)}
-h1{font:600 clamp(32px,5vw,46px)/1.12 Georgia,'Times New Roman',serif;margin:10px 0 18px;color:var(--navy)}
-h2{font:600 26px/1.25 Georgia,'Times New Roman',serif;margin:34px 0 10px;color:var(--navy)}
+h1{font:600 clamp(32px,5vw,46px)/1.12 Inter,system-ui,sans-serif;margin:10px 0 18px;color:var(--navy)}
+h2{font:600 26px/1.25 Inter,system-ui,sans-serif;margin:34px 0 10px;color:var(--navy)}
 .respuesta{background:var(--gold-soft);border-left:5px solid var(--gold);padding:16px 20px;border-radius:8px;font-size:19px;margin:0 0 8px}
 .respuesta b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#7A5A22;margin-bottom:4px}
 ol.pasos{padding-left:0;list-style:none;counter-reset:p}ol.pasos li{counter-increment:p;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 64px;margin:10px 0;position:relative}
@@ -106,7 +106,7 @@ function head(S, o) {
 <title>${esc(o.title)}</title><meta name="description" content="${esc(o.description)}"><meta name="robots" content="${robots}">
 ${o.url ? `<link rel="canonical" href="${esc(o.url)}"><link rel="alternate" hreflang="es-PY" href="${esc(o.url)}"><link rel="alternate" hreflang="x-default" href="${esc(o.url)}">` : ''}
 ${o.md ? `<link rel="alternate" type="text/markdown" href="${esc(o.md)}" title="Versión en Markdown">` : ''}
-<meta name="theme-color" content="#0B1F3A"><link rel="icon" type="image/png" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#4A2018"><link rel="icon" type="image/png" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${NOMBRE}"><meta property="og:locale" content="es_PY">
 <meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.description)}">${o.url ? `<meta property="og:url" content="${esc(o.url)}">` : ''}
 <meta property="og:image" content="${esc(S.base)}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="iPatrimonio: todo su patrimonio, ordenado en un solo lugar">
