@@ -5,13 +5,13 @@
 .aj{display:flex;flex-direction:column;gap:8px;padding:0 8px}.aj .sel{width:100%;max-width:none!important;flex:none;height:50px}.app .side .aj .btn,.app .side .aj .sel{background:#fff!important;color:#2b1712!important;border-color:#fff}
 .app.simple #menufijo,.app.simple #menufijo-x{display:none}.app.simple .head .chip{display:none}.app.simple .top{flex-wrap:nowrap}@media (max-width:359px){.app.simple .avatar{display:none}.app.simple .top{gap:6px}.top-b{font-size:18px}}
 .mas-d>summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0}.mas-d>.frm{margin-top:8px}
-.brk{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:17px}.brk>span{flex:none;width:42px;height:42px;border-radius:50%;background:#a9452a;color:#fff;font-weight:800;display:grid;place-items:center}
+.brk{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:17px}
 /* Globos de El diagnóstico */
 .gl{--gb:#a9452a;font-size:17px;line-height:1.4}
 .gl h3{margin:0;font:800 clamp(25px,2.6vw,32px)/1.12 var(--font-body);letter-spacing:-.02em}.gl p{margin:6px 0 0}
 .gl-top,.gl-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px}
 .gl-tot{font-size:20px;margin-right:6px}
-.gl-g{display:flex;align-items:center;gap:10px}.gl-g span{flex:none;width:42px;height:42px;border-radius:50%;background:#f3dcc4;color:#6b2d1d;font-weight:800;display:grid;place-items:center}
+.gl-g{display:flex;align-items:center;gap:10px}.gl-g img,.brk img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;background:#f3dcc4;border:2px solid #a9452a;box-sizing:border-box}
 .gl-w{display:flex;gap:28px 48px;align-items:flex-start;margin-top:22px}.gl-w>div:first-child{flex:0 1 400px;min-width:0}.gl-p{flex:1 1 380px;min-width:0}
 .gl-m{position:relative;width:100%;aspect-ratio:358/366}
 .gl-b{position:absolute;aspect-ratio:1;box-sizing:border-box;border:0;border-radius:50%;padding:0;font-family:var(--font-body);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
@@ -2196,11 +2196,11 @@ function gloPanel(d){
 function vGlobos(){
   var d=gloData();if(S.glo==='cru'&&!S.gloOpen&&!d.cru.length&&d.per.length)S.glo='per'; // sin cruces, empieza por lo que sí hay
   var n=d.as.length,add=canW()?addBtn('a','Agregar un bien'):'';
-  if(!n)return '<div class="card gl"><h3>Tu patrimonio</h3><p class="brk" style="margin:12px 0"><span aria-hidden="true">B</span>Soy Brick. Todavía no anotaste ningún bien. Empezá por uno: tu casa, el auto o algo que quieras mucho.</p><div class="tools">'+add+'</div></div>';
+  if(!n)return '<div class="card gl"><h3>Tu patrimonio</h3><p class="brk" style="margin:12px 0"><img src="/brick.jpg" width="56" height="56" alt="Brick">Soy Brick. Todavía no anotaste ningún bien. Empezá por uno: tu casa, el auto o algo que quieras mucho.</p><div class="tools">'+add+'</div></div>';
   var b=function(k,c,t,s,x){return '<button type="button" class="gl-b gl-'+c+(S.glo===k?' on':'')+'" data-act="glo" data-v="'+k+'" aria-pressed="'+(S.glo===k)+'">'+(x||'')+'<b>'+t+'</b><span>'+s+'</span></button>'};
   var q=gloPanel(d),bt=function(k,t){return '<button type="button" class="gl-l'+(S.glo===k?' on':'')+'" data-act="glo" data-v="'+k+'" aria-pressed="'+(S.glo===k)+'">'+t+'</button>'};
   return '<div class="card gl"><div class="gl-top"><div><h3>Así está tu patrimonio</h3><p><b class="gl-tot">Total: '+kpi(tot().A)+'</b> '+pl(n,'bien','bienes')+'. Cada uno se cuenta una sola vez.</p></div>'+add+'</div>'+
-   '<p class="gl-g"><span aria-hidden="true">L</span>Soy Legacy. Tocá un globo y te muestro qué hay adentro.</p>'+
+   '<p class="gl-g"><img src="/legacy.jpg" width="56" height="56" alt="Legacy">Soy Legacy. Tocá un globo y te muestro qué hay adentro.</p>'+
    '<div class="gl-w"><div><div class="gl-m">'+b('soc','soc','Sociedad',pl(d.soc.length,'bien','bienes'))+b('hol','hol','Holding',pl(d.nh,'sociedad','sociedades'))+b('fid','fid','Fideicomiso',pl(d.fid.length,'bien','bienes'))+
    b('cru','cru','Entreverado',pl(d.cru.length,'bien','bienes'),'<svg width="92" height="58" viewBox="0 0 104 66" aria-hidden="true"><circle cx="31" cy="25" r="23" fill="#a9452a"/><circle cx="73" cy="25" r="23" fill="#4a2018" fill-opacity=".85"/><circle cx="52" cy="42" r="23" fill="#f0c98d" fill-opacity=".85"/></svg>')+'</div>'+
    '<div class="gl-ls">'+bt('per','Solo a tu nombre:<br>'+pl(d.per.length,'bien','bienes'))+bt('si','Si te pasa algo')+'</div></div>'+
@@ -3012,7 +3012,7 @@ function openForm(kind,id,pre){
    fld('fecha','Fecha del título',inp('fecha','date',T.fecha||''))+fld('escr','Escribanía',inp('escr','text',T.escr||'','maxlength="80"'))+
    fld('doc','Documento del título (foto o PDF)','<input class="inp" id="f-doc" type="file" accept="image/*,application/pdf">'+(T.doc?'<small class="mut">Adjunto actual: '+esc(T.doc)+'</small>':''),'full')+'</div></div>'}
   else{f=fld('name','Nombre',inp('name','text',d.name,'maxlength="80"'),'full')+fld('cat','Tipo','<select class="inp" id="f-cat">'+opt(CATL,d.cat)+'</select>')+fld('cur','Moneda',curSel(d.cur))+fld('balance','Saldo',inp('balance','number',d.balance,'min="0" step="any"'))+fld('rate','Tasa anual (%)',inp('rate','number',d.rate,'min="0" max="100" step="any"'))+fld('end','Vencimiento',inp('end','date',d.end))+fld('creditor','Acreedor',inp('creditor','text',d.creditor,'maxlength="80"'))+fld('guarantee','Garantía',inp('guarantee','text',d.guarantee,'maxlength="80"'),'full')}
-  $('#overlay').innerHTML='<div class="modal-bg" data-act="mclose"><form class="modal" id="mf" novalidate role="dialog" aria-modal="true" aria-label="'+(it?'Editar':'Nuevo')+'"><h2>'+(isA?(it?'Corregir el bien':'Agregar un bien'):(it?'Editar pasivo':'Nuevo pasivo'))+'</h2>'+(isA&&!it&&!S.sup?'<p class="brk"><span aria-hidden="true">B</span>Soy Brick. Anotá un bien por vez. Lo que no sepas, dejalo para después.</p>':'')+'<div class="frm">'+f+'</div><div class="m-acts"><button type="button" class="btn" data-act="mclose2">Cancelar</button><button type="submit" class="btn btn-pri">Guardar</button></div></form></div>';
+  $('#overlay').innerHTML='<div class="modal-bg" data-act="mclose"><form class="modal" id="mf" novalidate role="dialog" aria-modal="true" aria-label="'+(it?'Editar':'Nuevo')+'"><h2>'+(isA?(it?'Corregir el bien':'Agregar un bien'):(it?'Editar pasivo':'Nuevo pasivo'))+'</h2>'+(isA&&!it&&!S.sup?'<p class="brk"><img src="/brick.jpg" width="56" height="56" alt="Brick">Soy Brick. Anotá un bien por vez. Lo que no sepas, dejalo para después.</p>':'')+'<div class="frm">'+f+'</div><div class="m-acts"><button type="button" class="btn" data-act="mclose2">Cancelar</button><button type="submit" class="btn btn-pri">Guardar</button></div></form></div>';
   var fm=$('#mf');setTimeout(function(){var i=$('#f-name');if(i)i.focus()},30);
   if(isA){
     var tb=function(){$('#titbox').hidden=$('#f-cat').value!=='inmueble';$('#cribox').hidden=$('#f-cat').value!=='cripto'};if(simple())masDatos();$('#f-cat').addEventListener('change',tb);tb();prodBind();lugBind();
