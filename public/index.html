@@ -32,6 +32,7 @@
 .ag-g{width:100%;max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .ag-k{border-radius:28px;padding:18px;display:flex;align-items:center;gap:16px;background:#f3dcc4;color:#2b1712}.ag-k.br{background:#a03f26;color:#fff}.ag-k.no{opacity:.62}
 .ag-k img{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;background:#fff}.ag-k>div{min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start;overflow-wrap:anywhere}
+.ag [data-ha]{transition:box-shadow .2s}.ag-k.ha{box-shadow:0 0 0 5px #fff,0 0 0 10px #d9a441}.ag-c.ha .gl-g img{box-shadow:0 0 0 4px #d9a441}.ag-o[hidden]{display:none}
 .ag-k .ag-o{background:#fff;color:#a03f26;margin-top:4px}
 .ag-m{width:min(56vw,220px);height:min(56vw,220px);border-radius:50%;background:#a03f26;color:#fff;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:24px;font-weight:800}.ag-m svg{width:90px;height:90px}
 .ag-m.on{animation:agl 1.6s ease-in-out infinite}@keyframes agl{50%{box-shadow:0 0 0 16px rgba(160,63,38,.16)}}@media (prefers-reduced-motion:reduce){.ag-m.on{animation:none}}
@@ -3813,62 +3814,87 @@ function agComp(id){
   m.addEventListener('submit',function(){if(listFor(x.k).length>n){P().agp=(P().agp||[]).filter(function(p){return p.id!==id});saveData();renderView()}});
 }
 function agDesc(id){var x=(P().agp||[]).find(function(p){return p.id===id});if(!x||!confirm('¿Descartar «'+nameOf(x.it)+'»? No se va a cargar.'))return;P().agp=P().agp.filter(function(p){return p.id!==id});log('Descartó el dato pendiente «'+nameOf(x.it)+'»');toast('Descartado');renderView();if(AG&&AG.v==='listo'){AG.res=AG.res.filter(function(r){return r.pid!==id});agDraw()}}
-/* Voz de los agentes */
-function agCalla(){if(AGA){try{AGA.pause()}catch(x){}AGA=null}if(AG)AG.son=''}
-function agOir(k){
-  var seguia=AG.son===k;agCalla();if(seguia){agSon();return}
-  var a=AGA=new Audio('/voces/'+k+'.mp3');AG.son=k;agSon();
-  a.onended=function(){if(AGA===a){agCalla();agSon()}};
-  a.play().catch(function(){if(AGA===a){agCalla();agSon();toast('No pudimos reproducir la voz.')}});
+/* Voz de los agentes: hablan solos y de corrido, uno después del otro. «Parar» los calla hasta que se toque «Oír».
+   Se usa siempre el mismo reproductor: el iPhone solo deja sonar solo al que ya sonó con un toque. */
+function agCalla(){if(AG){AG.son='';AG.cola=[]}if(AGA){AGA.onended=AGA.onerror=null;try{AGA.pause()}catch(x){}}}
+function agSuena(l){agCalla();AG.cola=l.slice();agSigue()}
+function agSigue(){
+  if(!AG)return;var k=AG.cola.shift();AG.son=k||'';agSon();if(!k)return;
+  var a=AGA||(AGA=new Audio()),pasa=function(){if(AG&&AG.son===k)agSigue()};
+  a.onended=a.onerror=pasa;a.src='/voces/'+k+'.mp3';
+  var p=a.play();if(p)p.catch(function(e){if(e&&e.name==='NotAllowedError'&&AG&&AG.son===k){agCalla();agSon()}}); // el navegador no dejó: queda el botón «Oír»
 }
-function agSon(){document.querySelectorAll('#ag [data-act=agoir]').forEach(function(b){var on=AG&&AG.son===b.getAttribute('data-v');b.querySelector('span').textContent=on?'Parar':b.getAttribute('data-t');b.setAttribute('aria-label',(on?'Parar a':'Escuchar a')+b.getAttribute('data-q'))})}
-function agO(k,q,t){return '<button type="button" class="ag-o" data-act="agoir" data-v="'+k+'" data-q="'+q+'" data-t="'+t+'" aria-label="Escuchar a'+q+'">'+AGI.oir+'<span>'+t+'</span></button>'}
+/* Qué dicen en cada pantalla, en orden: Director, Brick, Legacy */
+function agDice(){
+  var v=AG.v,p=AG.plan,h=function(f){return ['d-'+f].concat(p.brick.hay?['b-'+f]:[],p.legacy.hay?['l-'+f]:[])},t=function(q){return AG.res.some(function(x){return x.q===q&&x.t!=='ya'})};
+  if(v==='formato')return [AG.f?'d-'+AG.f:'d-hola'];
+  if(v==='aviso')return [AG.m==='pdf'?'d-aviso-pdf':'d-aviso-imagen'];
+  if(v==='reparto'||v==='trabajando')return h(v);
+  if(v==='listo'&&!AG.desh)return ['d-listo'].concat(t('brick')?['b-listo']:[],t('legacy')?['l-listo']:[]);
+  return [];
+}
+function agAuto(){
+  var k=[AG.v,AG.f,AG.m,AG.desh?1:0].join('|');if(k===AG.dijo)return;AG.dijo=k;
+  var l=AG.mudo||AG.err||CFG.agentes===false?[]:agDice();
+  if((AG.v==='leyendo'||AG.v==='listo')&&!AG.desh&&AG.son){AG.cola=l;return} // termina la frase que está diciendo y después sigue
+  agSuena(l);
+}
+function agVoz(){if(AG.son){AG.mudo=true;agCalla();agSon()}else{AG.mudo=false;agSuena(agDice())}}
+function agOir(k){if(AG.son===k){agCalla();agSon();return}AG.mudo=false;agSuena([k])}
+function agSon(){
+  if(!AG)return;var s=AG.son;
+  document.querySelectorAll('#ag [data-act=agoir]').forEach(function(b){var on=s===b.getAttribute('data-v');b.querySelector('span').textContent=on?'Parar':'Escuchar';b.setAttribute('aria-label',(on?'Parar a':'Escuchar a')+b.getAttribute('data-q'))});
+  document.querySelectorAll('#ag [data-act=agvoz]').forEach(function(b){b.querySelector('span').textContent=s?'Parar':'Oír'; b.setAttribute('aria-label',s?'Parar la voz':'Oír a los agentes');b.hidden=!s&&!agDice().length});
+  document.querySelectorAll('#ag [data-ha]').forEach(function(b){b.classList.toggle('ha',!!s&&b.getAttribute('data-ha')===s.charAt(0))});
+}
+function agO(k,q){return '<button type="button" class="ag-o" data-act="agoir" data-v="'+k+'" data-q="'+q+'">'+AGI.oir+'<span>Escuchar</span></button>'}
+function agV(){return '<button type="button" class="ag-o" data-act="agvoz">'+AGI.oir+'<span>Oír</span></button>'}
 /* Pantalla */
 function agOpen(){
   if(S.demo){toast('En el modo de ejemplo no se guarda nada. Salí del ejemplo para usar los agentes.');return}
   if(!P()||!canW())return;
-  AG={v:'formato',f:'',m:'',en:null,plan:null,res:[],err:'',son:'',n:0,pid:S.pid};
+  AG={v:'formato',f:'',m:'',en:null,plan:null,res:[],err:'',son:'',cola:[],mudo:false,dijo:'',n:0,pid:S.pid};
   document.querySelectorAll('.toast').forEach(function(x){x.remove()});closeModal();var d=document.createElement('div');d.id='ag';d.className='ag';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Cargar datos con agentes');
   AG.foco=document.activeElement;($('#ag')||{remove:function(){}}).remove();document.body.appendChild(d);document.body.style.overflow='hidden';
   try{history.pushState({ag:1},'')}catch(x){}
-  agDraw();
+  agDraw();agAuto();
 }
 function agClose(){if(!AG)return;agCalla();agMicOff();AG=null;var d=$('#ag');if(d)d.remove();document.body.style.overflow='';if(S.pid&&S.user)renderView()}
 window.addEventListener('popstate',function(){if(AG)agClose()});
-function agIr(o){if(!AG)return;agCalla();Object.keys(o).forEach(function(k){AG[k]=o[k]});agDraw()}
-function agTop(k){return '<div class="ag-t"><span>iPatrimonio</span>'+(k?agO(k,'l Director','Oír al Director'):'')+'</div>'}
+function agIr(o){if(!AG)return;Object.keys(o).forEach(function(k){AG[k]=o[k]});agDraw();agAuto()}
+function agTop(k){return '<div class="ag-t"><span>iPatrimonio</span>'+(k?agV():'')+'</div>'}
 function agDraw(){
   var d=$('#ag');if(!d||!AG)return;var v=AG.v,h='',F=AGF[AG.f]||AGF.pdf,M=AGF[AG.m]||AGF.imagen,no=!CFG.agentes;
   var err=AG.err?'<div class="ag-av" role="alert">'+esc(AG.err)+'</div>':'';
   if(v==='formato'||v==='aviso'){
-    h=agTop(v==='formato'?(AG.f?'d-'+AG.f:'d-hola'):'')+'<div class="ag-c ce"><h1 tabindex="-1">¿Qué me vas a mandar?</h1><p>Soy el Director. Elegí una opción.</p>'+(no?'<div class="ag-av" role="status"><b>Todavía no estamos conectados.</b> Podés mirar la pantalla, pero por ahora cargá tus datos a mano.</div>':CFG.agentesPrueba?'<div class="ag-av" role="note"><b>Versión de prueba: mandá solo documentos inventados.</b> Google puede leer y usar lo que mandes.</div>':'')+err+'</div>'+
+    h=agTop(v==='formato')+'<div class="ag-c ce"><h1 tabindex="-1">¿Qué me vas a mandar?</h1><p>Soy el Director. Elegí una opción.</p>'+(no?'<div class="ag-av" role="status"><b>Todavía no estamos conectados.</b> Podés mirar la pantalla, pero por ahora cargá tus datos a mano.</div>':CFG.agentesPrueba?'<div class="ag-av" role="note"><b>Versión de prueba: mandá solo documentos inventados.</b> Google puede leer y usar lo que mandes.</div>':'')+err+'</div>'+
      '<div class="ag-f" role="group" aria-label="Formato">'+[['pdf','PDF','Un documento'],['imagen','Imagen','Una foto'],['voz','Voz','Me lo contás hablando']].map(function(x){return '<button type="button" class="ag-b" data-act="agfmt" data-v="'+x[0]+'" aria-pressed="'+(AG.f===x[0])+'">'+AGI[x[0]]+'<span><b>'+x[1]+'</b>'+x[2]+'</span>'+AGI.ok+'</button>'}).join('')+'</div>'+
      '<div class="ag-ab"><button type="button" class="ag-x" data-act="agsend"'+(AG.f&&!no?'':' disabled')+'>'+(AG.f?F.b:'Adjuntar')+'</button><div>'+(no?'Se va a prender cuando estemos conectados.':AG.f?'El Director espera '+F.un+'.':'Se prende cuando elijas arriba.')+'</div>'+
      '<p class="ag-n">Lo que mandes lo lee una inteligencia artificial externa'+(CFG.agentesPrueba?' (Gemini, de Google)':'')+' para sacar los datos. iPatrimonio no guarda el archivo.</p><button type="button" class="ag-x l" data-act="agclose">Volver</button></div>'+
      '<input type="file" id="ag-file" hidden accept="'+(AG.f==='imagen'?'image/*,application/pdf':'application/pdf,image/*')+'">';
-    if(v==='aviso')h+='<div class="ag-w"><div role="alertdialog" aria-modal="true" aria-label="El formato no coincide">'+agO(AG.m==='pdf'?'d-aviso-pdf':'d-aviso-imagen','l Director','Oír al Director')+'<h2 tabindex="-1">Dijiste '+F.n+' y mandaste '+M.un+', ¿lo cambio?</h2><p>Todavía no procesé nada. Espero tu respuesta.</p><div class="ag-r"><button type="button" class="ag-x r" data-act="agcambia">Sí, cambialo a '+M.n+'</button><button type="button" class="ag-x w" data-act="agotro">No, busco '+F.el+'</button></div></div></div>';
+    if(v==='aviso')h+='<div class="ag-w"><div role="alertdialog" aria-modal="true" aria-label="El formato no coincide">'+agV()+'<h2 tabindex="-1">Dijiste '+F.n+' y mandaste '+M.un+', ¿lo cambio?</h2><p>Todavía no procesé nada. Espero tu respuesta.</p><div class="ag-r"><button type="button" class="ag-x r" data-act="agcambia">Sí, cambialo a '+M.n+'</button><button type="button" class="ag-x w" data-act="agotro">No, busco '+F.el+'</button></div></div></div>';
   }else if(v==='voz'){
     h=agTop('')+'<div class="ag-m'+(AG.mic?' on':'')+'">'+AGI.voz+(AG.mic?'Te escucho':'En pausa')+'</div><div class="ag-c ce"><h1 tabindex="-1">'+(AG.mic?'Te escucho':'¿Está bien así?')+'</h1><p>'+(AG.mic?'Hablá con calma. Por ejemplo: «Mi papá dejó un testamento y una casa en Luque».':AG.nomic||'Corregí lo que haga falta.')+'</p>'+err+
      '<label for="ag-txt" class="ag-n">Esto es lo que entendí:</label><textarea id="ag-txt" maxlength="8000"'+(AG.mic?' readonly':'')+' placeholder="Acá aparece lo que decís. También podés escribirlo.">'+esc(AG.txt||'')+'</textarea></div>'+
      '<div class="ag-r">'+(AG.mic?'<button type="button" class="ag-x" data-act="agmicoff">Ya terminé</button>':'<button type="button" class="ag-x" data-act="agtxt">Mandar al Director</button>'+(AG.nomic?'':'<button type="button" class="ag-x w" data-act="agmic">Seguir hablando</button>'))+'<button type="button" class="ag-x l" data-act="agvolver">Cancelar</button></div>';
   }else if(v==='leyendo'){
-    h=agTop('')+'<div class="ag-c ce" role="status"><h1 tabindex="-1">Estoy leyendo '+F.tu+'</h1><p>Soy el Director. Tardo un ratito: no cierres esta pantalla.</p></div><div class="ag-ab"><button type="button" class="ag-x l" data-act="agvolver">Cancelar</button></div>';
+    h=agTop(1)+'<div class="ag-c ce" role="status"><h1 tabindex="-1">Estoy leyendo '+F.tu+'</h1><p>Soy el Director. Tardo un ratito: no cierres esta pantalla.</p></div><div class="ag-ab"><button type="button" class="ag-x l" data-act="agvolver">Cancelar</button></div>';
   }else if(v==='reparto'||v==='trabajando'){
-    var t=v==='trabajando',p=AG.plan,card=function(q,n,foto,cl,k,x){var st=AG['st_'+q];return '<div class="ag-k '+cl+(x.hay?'':' no')+'"><img src="'+foto+'" width="150" height="150" alt="Foto de '+n+'"><div><h2>'+n+'</h2><div>'+(x.hay?esc(x.tarea||'Tiene trabajo.'):'Esta vez no le toca nada.')+'</div>'+(t&&x.hay?'<b role="status">'+(st||'Trabajando…')+'</b>':'')+(x.hay?agO(k+(t?'-trabajando':'-reparto'),' '+n,'Escuchar'):'')+'</div></div>'};
-    h=agTop(t?'d-trabajando':'d-reparto')+'<div class="ag-c ce"><h1 tabindex="-1">'+(t?'Ya están trabajando':'Así reparto el trabajo')+'</h1><p>'+(t?'Te aviso cuando terminen o si falta un dato.':'Recibí '+F.tu+'. '+esc(p.resumen)+' ¿Empiezan?')+'</p>'+err+'</div><div class="ag-g">'+card('brick','Brick','/brick.jpg','br','b',p.brick)+card('legacy','Legacy','/legacy.jpg','','l',p.legacy)+'</div>'+
+    var t=v==='trabajando',p=AG.plan,card=function(q,n,foto,cl,k,x){var st=AG['st_'+q];return '<div data-ha="'+k+'" class="ag-k '+cl+(x.hay?'':' no')+'"><img src="'+foto+'" width="150" height="150" alt="Foto de '+n+'"><div><h2>'+n+'</h2><div>'+(x.hay?esc(x.tarea||'Tiene trabajo.'):'Esta vez no le toca nada.')+'</div>'+(t&&x.hay?'<b role="status">'+(st||'Trabajando…')+'</b>':'')+(x.hay?agO(k+(t?'-trabajando':'-reparto'),' '+n):'')+'</div></div>'};
+    h=agTop(1)+'<div class="ag-c ce"><h1 tabindex="-1">'+(t?'Ya están trabajando':'Así reparto el trabajo')+'</h1><p>'+(t?'Te aviso cuando terminen o si falta un dato.':'Recibí '+F.tu+'. '+esc(p.resumen)+' ¿Empiezan?')+'</p>'+err+'</div><div class="ag-g">'+card('brick','Brick','/brick.jpg','br','b',p.brick)+card('legacy','Legacy','/legacy.jpg','','l',p.legacy)+'</div>'+
      '<div class="ag-r">'+(t?'':'<button type="button" class="ag-x r" data-act="agok">Sí, que empiecen</button>')+'<button type="button" class="ag-x l" data-act="agvolver">Cancelar</button></div>';
   }else if(v==='nada'){
     h=agTop('')+'<div class="ag-c ce"><h1 tabindex="-1">No encontré datos para cargar</h1><p>'+esc(AG.plan.resumen)+'</p></div><div class="ag-r"><button type="button" class="ag-x" data-act="agvolver">Mandar otra cosa</button><button type="button" class="ag-x l" data-act="agclose">Volver</button></div>';
   }else if(v==='listo'){
     var si=AG.res.filter(function(r){return r.t==='si'}),pe=AG.res.filter(function(r){return r.t==='pe'}),ya=AG.res.filter(function(r){return r.t==='ya'}),de=AG.desh;
     var li=function(r){return '<li'+(r.t==='pe'?' class="pe"':'')+'><div><b>'+esc(nameOf(r.it))+'</b><small>'+(r.t==='pe'?agFal(r.falta):r.t==='ya'?'Ya estaba cargado. No lo repetí.':esc(kdesc(r.k,r.it)))+(r.t!=='ya'&&r.notas.length?'<br>'+esc(r.notas.join(' ')):'')+'</small></div>'+(r.t==='pe'?'<button type="button" class="ag-y" data-act="agcomp" data-id="'+r.pid+'">Completar</button>':'')+'</li>'};
-    var bl=function(q,n,f){var l=AG.res.filter(function(r){return r.q===q});return l.length?'<div class="ag-c"><p class="gl-g"><img src="'+f+'" width="56" height="56" alt=""><b>'+n+'</b></p><ul class="ag-l">'+l.map(li).join('')+'</ul>'+(l.some(function(r){return r.k==='w'||r.k==='h'})?'<p class="ag-n">Los testamentos y los herederos los ves en La arquitectura legal, en Seguridad jurídica.</p>':'')+'</div>':''};
-    h=agTop(de?'':'d-listo')+'<div class="ag-c ce"><h1 tabindex="-1">'+(de?'Listo, lo deshice':si.length?'Listo, '+(si.length===1?'cargamos 1 dato':'cargamos '+si.length+' datos'):pe.length?'Falta que completes algo':'No hubo nada nuevo')+'</h1><p>'+(de?'Tu patrimonio quedó como estaba antes.':(si.length?'Revisá que esté bien. ':'')+(pe.length?(pe.length===1?'A 1 le falta un dato.':'A '+pe.length+' les falta un dato.'):''))+'</p>'+err+'</div>'+(de?'':bl('brick','Brick','/brick.jpg')+bl('legacy','Legacy','/legacy.jpg'))+
+    var bl=function(q,n,f){var l=AG.res.filter(function(r){return r.q===q});return l.length?'<div class="ag-c" data-ha="'+q.charAt(0)+'"><p class="gl-g"><img src="'+f+'" width="56" height="56" alt=""><b>'+n+'</b></p><ul class="ag-l">'+l.map(li).join('')+'</ul>'+(l.some(function(r){return r.k==='w'||r.k==='h'})?'<p class="ag-n">Los testamentos y los herederos los ves en La arquitectura legal, en Seguridad jurídica.</p>':'')+'</div>':''};
+    h=agTop(!de)+'<div class="ag-c ce"><h1 tabindex="-1">'+(de?'Listo, lo deshice':si.length?'Listo, '+(si.length===1?'cargamos 1 dato':'cargamos '+si.length+' datos'):pe.length?'Falta que completes algo':'No hubo nada nuevo')+'</h1><p>'+(de?'Tu patrimonio quedó como estaba antes.':(si.length?'Revisá que esté bien. ':'')+(pe.length?(pe.length===1?'A 1 le falta un dato.':'A '+pe.length+' les falta un dato.'):''))+'</p>'+err+'</div>'+(de?'':bl('brick','Brick','/brick.jpg')+bl('legacy','Legacy','/legacy.jpg'))+
      '<div class="ag-r"><button type="button" class="ag-x" data-act="agclose">Ver mi patrimonio</button>'+(!de&&(si.length||pe.length)?'<button type="button" class="ag-x w" data-act="agundo">Deshacer</button>':'')+'<button type="button" class="ag-x l" data-act="agvolver">Mandar otra cosa</button></div>';
   }
   d.innerHTML='<div class="ag-p">'+h+'</div>';if(v!==AG.dib){d.scrollTop=0;var f=d.querySelector('.ag-w h2,h1');AG.dib=v;if(f)f.focus({preventScroll:true})}
   var fi=$('#ag-file');if(fi)fi.addEventListener('change',function(){var x=this.files[0];this.value='';if(x)agFile(x)});
-  var ta=$('#ag-txt');if(ta)ta.addEventListener('input',function(){AG.txt=this.value});
+  var ta=$('#ag-txt');if(ta)ta.addEventListener('input',function(){AG.txt=this.value});agSon();
 }
 /* Archivo: se mira qué es de verdad por sus primeros bytes, no por el nombre */
 function agTipo(b){var s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);
@@ -3955,7 +3981,7 @@ function agAct(a,v,id){
   if(a==='agcomp'){agComp(id);return}if(a==='agdesc'){agDesc(id);return}
   if(!AG)return;
   if(a==='agclose'){agClose();try{if(history.state&&history.state.ag)history.back()}catch(x){}return}
-  if(a==='agoir'){agOir(v);return}
+  if(a==='agoir'){agOir(v);return}if(a==='agvoz'){agVoz();return}
   if(a==='agfmt'){agIr({f:v,err:''});var b=document.querySelector('#ag [data-act=agfmt][data-v='+v+']');if(b)b.focus({preventScroll:true});return}
   if(a==='agsend'){if(AG.f==='voz'){agCalla();AG.txt='';agMic()}else $('#ag-file').click();return}
   if(a==='agcambia'){AG.f=AG.m;agProc();return}

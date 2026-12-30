@@ -1,7 +1,7 @@
 // iPatrimonio: guarda la aplicación (no los datos) para abrirla rápido y sin conexión.
 // Los datos viven en el servidor (MySQL): /api y /auth nunca se guardan en caché.
 // /voces (audio) va directo a la red: el teléfono lo pide por partes.
-var C='ipatrimonio-v38',F=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png','multicont.png','legacy.jpg','brick.jpg'];
+var C='ipatrimonio-v39',F=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png','multicont.png','legacy.jpg','brick.jpg'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){

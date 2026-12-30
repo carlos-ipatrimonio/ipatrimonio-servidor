@@ -30,7 +30,7 @@ errors = []
 def pagina(br, w, h, u=URL):
     cx = br.new_context(viewport={'width': w, 'height': h}, color_scheme='light', service_workers='block'); pg = cx.new_page()
     pg.on('console', lambda m: m.type == 'error' and 'status of 4' not in m.text and 'fonts.g' not in m.text + str(m.location) and errors.append(m.text)); pg.on('pageerror', lambda e: errors.append(str(e)))
-    pg.add_init_script("(()=>{const A=window.Audio;window.Audio=function(u){return window.__au=new A(u)};if(sessionStorage.voz==='no'){delete window.SpeechRecognition;window.SpeechRecognition=window.webkitSpeechRecognition=undefined}else{window.SpeechRecognition=function(){const t=this;t.start=()=>setTimeout(()=>t.onresult({results:[Object.assign([{transcript:'mi papá dejó una casa en Luque'}],{isFinal:true})]}),100);t.stop=()=>t.onend&&t.onend()}}})()")
+    pg.add_init_script("(()=>{const A=window.Audio;window.__dijo=[];window.Audio=function(u){const a=window.__au=new A(u);a.addEventListener('playing',()=>{__dijo.push(a.src.split('/').pop().replace('.mp3',''));a.playbackRate=window.__vel||1});return a};if(sessionStorage.voz==='no'){delete window.SpeechRecognition;window.SpeechRecognition=window.webkitSpeechRecognition=undefined}else{window.SpeechRecognition=function(){const t=this;t.start=()=>setTimeout(()=>t.onresult({results:[Object.assign([{transcript:'mi papá dejó una casa en Luque'}],{isFinal:true})]}),100);t.stop=()=>t.onend&&t.onend()}}})()")
     pg.calls = []; pg.on('request', lambda r: '/api/agentes/' in r.url and pg.calls.append((r.url.split('/')[-1], json.loads(r.post_data)['formato'])))
     pg.goto(u); pg.wait_for_timeout(500); return pg
 def shot(pg, n):
@@ -45,6 +45,10 @@ A = lambda pg, a, x='': pg.locator('#ag [data-act=%s]%s' % (a, x))
 def adjuntar(pg, f):
     with pg.expect_file_chooser() as fc: A(pg, 'agsend').click()
     fc.value.set_files(f); pg.wait_for_timeout(300)
+def espera(pg, js):
+    for _ in range(200):
+        if pg.evaluate(js): return
+        pg.wait_for_timeout(100)
 def sin_desborde(pg): return pg.evaluate("(()=>{const d=document.querySelector('#ag');return d.scrollWidth<=d.clientWidth})()")
 def recorrido(br, w, h, n):
     print('%s (%d px)' % (n, w)); N = 'P ' + n
@@ -66,17 +70,21 @@ def recorrido(br, w, h, n):
     pg.locator('#ag h1', has_text='Así reparto').wait_for(); x = pg.locator('#ag').inner_text()
     check(pg.calls == [('director', 'imagen')] and 'Hay una casa en Luque' in x and 'Carga la casa de Luque' in x and sin_desborde(pg), 'reparte y todavía no carga nada'); shot(pg, n + '-5-reparto')
     # 4. voces
-    for v in ('d-reparto', 'b-reparto', 'l-reparto'):
-        A(pg, 'agoir', '[data-v=%s]' % v).click(); pg.wait_for_timeout(700)
-        check(pg.evaluate('!!window.__au&&!__au.paused&&__au.currentTime>0') and A(pg, 'agoir', '[data-v=%s]' % v).inner_text() == 'Parar', 'suena ' + v)
+    dijo = lambda: pg.evaluate('__dijo'); calla = lambda: pg.evaluate('!window.__au||__au.paused')
+    pg.wait_for_timeout(300); espera(pg, "__dijo.includes('b-reparto')"); check(pg.locator('.ag-k.br.ha').count() == 1 and pg.locator('.ag-k.ha').count() == 1, 'Brick habla solo después del Director, y se marca quién habla'); shot(pg, n + '-5b-habla')
+    espera(pg, "__dijo.includes('l-reparto')"); espera(pg, '__au.ended||__au.paused'); pg.wait_for_timeout(200)
+    d = dijo(); check(d[-3:] == ['d-reparto', 'b-reparto', 'l-reparto'] and d[0] == 'd-hola' and 'd-pdf' in d and 'd-aviso-imagen' in d, 'hablan de corrido, sin tocar nada: ' + ' '.join(d))
+    check(A(pg, 'agvoz').inner_text() == 'Oír', 'al terminar queda «Oír»'); A(pg, 'agvoz').click(); pg.wait_for_timeout(500); check(not calla() and A(pg, 'agvoz').inner_text() == 'Parar', '«Oír» lo repite')
+    A(pg, 'agvoz').click(); pg.wait_for_timeout(300); check(calla(), '«Parar» los calla'); A(pg, 'agoir', '[data-v=l-reparto]').click(); pg.wait_for_timeout(500); check(not calla() and dijo()[-1] == 'l-reparto', 'también se puede oír a uno solo')
     # 5. OK, trabajan y cargan
-    A(pg, 'agok').click(); pg.wait_for_timeout(200); check('Ya están trabajando' in pg.locator('#ag').inner_text() and pg.evaluate('__au.paused'), 'empiezan y la voz se calla'); shot(pg, n + '-6-trabajando')
+    A(pg, 'agok').click(); pg.wait_for_timeout(400); check('Ya están trabajando' in pg.locator('#ag').inner_text() and dijo()[-1] == 'd-trabajando', 'empiezan y el Director lo dice'); shot(pg, n + '-6-trabajando')
     pg.locator('#ag h1', has_text='Listo').wait_for(); x = pg.locator('#ag').inner_text()
     check(sorted(pg.calls) == [('brick', 'imagen'), ('director', 'imagen'), ('legacy', 'imagen')], 'trabajan los dos agentes'); check('cargamos 4 datos' in x and 'Falta: valor' in x and 'Falta: tasa, vencimiento' in x and sin_desborde(pg), 'muestra lo cargado y lo que falta'); shot(pg, n + '-7-listo')
     pg.wait_for_timeout(1200); d = datos(N)
     check([a['name'] for a in d['assets']] == ['Casa en Luque'] and d['assets'][0]['tit']['finca'] == '12345' and len(d['heirs']) == 2 and d['tests'][0]['persona'] == 'Ramón Benítez' and len(d['agp']) == 2, 'quedó guardado en la base')
+    espera(pg, "__dijo.includes('l-listo')"); d = dijo(); check(d[-3:] == ['d-listo', 'b-listo', 'l-listo'], 'al terminar presentan de corrido lo que cargaron')
     # 6. deshacer
-    A(pg, 'agundo').click(); pg.wait_for_timeout(1300); d = datos(N); check(not d['assets'] and not d['heirs'] and not d['tests'] and not d['agp'], '«Deshacer» deja todo como estaba')
+    A(pg, 'agundo').click(); pg.wait_for_timeout(1300); d = datos(N); check(not d['assets'] and not d['heirs'] and not d['tests'] and not d['agp'], '«Deshacer» deja todo como estaba'); check(calla(), 'y se callan')
     # 7. de nuevo, con PDF, desde Diagnóstico
     A(pg, 'agclose').click(); pg.wait_for_timeout(300); check(not pg.locator('#ag').count() and pg.locator('main [data-act=agopen]:visible').count() == 1, 'vuelve a El diagnóstico, con el botón'); shot(pg, n + '-8-diagnostico')
     def pasar():
@@ -107,6 +115,7 @@ try:
     A(pg, 'agtxt').click(); pg.locator('#ag h1', has_text='Así reparto').wait_for(); check(pg.calls[-1] == ('director', 'voz'), 'manda el texto al Director'); A(pg, 'agvolver').click()
     pg.evaluate("sessionStorage.voz='no'"); pg.reload(); pg.wait_for_timeout(900); abrir(); A(pg, 'agfmt', '[data-v=voz]').click(); A(pg, 'agsend').click(); check('Este navegador no sabe escuchar' in pg.locator('#ag').inner_text() and pg.locator('#ag-txt').is_editable(), 'si el navegador no escucha, deja escribir')
     pg.go_back(); pg.wait_for_timeout(300); check(not pg.locator('#ag').count(), 'el botón Atrás cierra la pantalla')
+    n0 = len(pg.evaluate('__dijo')); abrir(); pg.wait_for_timeout(300); A(pg, 'agvoz').click(); A(pg, 'agfmt', '[data-v=imagen]').click(); pg.wait_for_timeout(600); check(pg.evaluate('__au.paused') and len(pg.evaluate('__dijo')) == n0 + 1, 'si toca «Parar», no vuelven a hablar solos'); A(pg, 'agclose').click()
     print('Sin conectar')
     pg = pagina(br, 390, 844, SIN); cuenta(pg, 'Sinclave'); pg.fill('#f-name', 'P sin'); pg.locator('#mf [data-act=agnew]').click(); pg.wait_for_timeout(300); A(pg, 'agfmt', '[data-v=pdf]').click()
     check('Todavía no estamos conectados' in pg.locator('#ag').inner_text() and A(pg, 'agsend').is_disabled(), 'avisa que falta conectar y no deja mandar'); shot(pg, 'Sin-conectar')
