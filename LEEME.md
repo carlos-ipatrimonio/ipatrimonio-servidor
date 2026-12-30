@@ -22,6 +22,10 @@ Instalación manual (cualquier sistema): `npm install` → copiar `.env.example`
 Siga `docs/GOOGLE-OAUTH.md` y complete `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` en `.env`.
 Sin eso, la app funciona igual con correo y contraseña (el botón de Google no aparece).
 
+## Agentes (Director, Brick y Legacy)
+Para conectarlos hace falta una clave de inteligencia artificial: siga `docs/AGENTES.md`.
+Sin la clave, la app funciona igual y avisa que los agentes todavía no están conectados.
+
 ## Comprobar que todo funciona
 - `npm run verificar-mysql` → conecta a MySQL, escribe, reconecta, lee, edita y borra un registro de prueba.
 - `npm test` → 17 pruebas de la API (inicio y cierre de sesión, Google, guardado, aislamiento, roles, reinicio).

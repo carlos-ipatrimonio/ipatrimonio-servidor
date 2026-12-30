@@ -6,6 +6,48 @@
 .app.simple #menufijo,.app.simple #menufijo-x{display:none}.app.simple .head .chip{display:none}.app.simple .top{flex-wrap:nowrap}@media (max-width:359px){.app.simple .avatar{display:none}.app.simple .top{gap:6px}.top-b{font-size:18px}}
 .mas-d>summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0}.mas-d>.frm{margin-top:8px}
 .brk{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:17px}
+/* Agentes: Director, Brick y Legacy */
+.ag-in{box-sizing:border-box;min-height:74px;border:2px solid #a03f26;border-radius:10px;padding:10px 20px 10px 14px;background:#f9ead6;color:#2b1712;font-family:var(--font-body);text-align:left;cursor:pointer;display:flex;align-items:center;gap:14px}
+.ag-in:hover{background:#f3dcc4}.ag-in b{display:block;font-size:18px;line-height:1.2;font-weight:700}.ag-in small{display:block;font-size:16px;line-height:1.25;margin-top:2px}
+.ag-fs{flex:none;display:flex}.ag-fs img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #fff;box-sizing:border-box}.ag-fs img+img{margin-left:-16px}
+.gl-ac{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}.gl-ac .btn-pri{min-height:56px}
+.ag-pen{margin:18px 0;border:2px solid #d9a441;border-radius:14px;background:#fdf6e6;color:#2b1712;padding:14px 16px}.ag-pen ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.ag-pen li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.ag-pen li span{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}.ag-pen .tools{margin:0}
+.ag-nw{margin-top:18px;display:grid;gap:8px;justify-items:start}
+.ag{position:fixed;inset:0;z-index:55;overflow:auto;background:#fff;color:#2b1712;font:500 18px/1.35 var(--font-body);-webkit-text-size-adjust:100%}
+.ag *{box-sizing:border-box}.ag button{font-family:inherit;cursor:pointer}.ag button:focus-visible{outline:4px solid #1c2f5c;outline-offset:3px}
+.ag-p{min-height:100%;padding:20px 16px 22px;padding-bottom:max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.ag-t{min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:12px}.ag-t>span{font-size:24px;font-weight:800;letter-spacing:-.02em;color:#a03f26}
+.ag-o{min-height:46px;border:0;border-radius:999px;padding:0 18px 0 14px;background:#f3dcc4;color:#2b1712;font-size:17px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+.ag h1{margin:0;font:800 34px/1.08 var(--font-body);letter-spacing:-.02em;color:inherit}.ag h2{margin:0;font:800 28px/1.15 var(--font-body);letter-spacing:-.01em;color:inherit}.ag p{margin:0}
+.ag-c{width:100%;max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.ag-f{width:100%;max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.ag-b{position:relative;min-height:112px;border:3px solid #dccfc7;border-radius:24px;padding:0 20px;background:#f6f1ed;color:#2b1712;text-align:left;display:flex;align-items:center;gap:18px;font-size:18px}
+.ag-b svg{flex:none;width:50px;height:50px}.ag-b .ok{display:none;width:34px;height:34px;margin-left:auto}.ag-b b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+.ag-b[aria-pressed=true]{background:#a03f26;border-color:#a03f26;color:#fff}.ag-b[aria-pressed=true] .ok{display:block}
+.ag-ab{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.ag-x{width:min(100%,420px);min-height:74px;border:0;border-radius:999px;padding:0 28px;background:#2b1712;color:#fff;font-size:23px;font-weight:800}
+.ag-x[disabled]{background:#e9e3df;color:#6a5850;cursor:default}.ag-x.r{background:#a03f26}.ag-x.w{background:#fff;color:#a03f26;border:3px solid #a03f26}.ag-x.l{background:transparent;color:#a03f26;min-height:56px;font-size:20px}
+.ag-n{font-size:16px;color:#5d4a43;max-width:620px}.ag-av{border:2px solid #d9a441;background:#fdf6e6;border-radius:18px;padding:14px 18px;font-size:18px}
+.ag-g{width:100%;max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.ag-k{border-radius:28px;padding:18px;display:flex;align-items:center;gap:16px;background:#f3dcc4;color:#2b1712}.ag-k.br{background:#a03f26;color:#fff}.ag-k.no{opacity:.62}
+.ag-k img{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;background:#fff}.ag-k>div{min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start;overflow-wrap:anywhere}
+.ag-k .ag-o{background:#fff;color:#a03f26;margin-top:4px}
+.ag-m{width:min(56vw,220px);height:min(56vw,220px);border-radius:50%;background:#a03f26;color:#fff;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:24px;font-weight:800}.ag-m svg{width:90px;height:90px}
+.ag-m.on{animation:agl 1.6s ease-in-out infinite}@keyframes agl{50%{box-shadow:0 0 0 16px rgba(160,63,38,.16)}}@media (prefers-reduced-motion:reduce){.ag-m.on{animation:none}}
+.ag textarea{width:100%;min-height:130px;border:3px solid #dccfc7;border-radius:18px;padding:14px 16px;font:500 18px/1.4 var(--font-body);color:#2b1712;background:#fff}
+.ag-r{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.ag-r .ag-x{width:auto;flex:1 1 220px;max-width:420px}
+.ag-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ag-l li{border-radius:18px;background:#f6f1ed;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.ag-l li>div{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}.ag-l b{font-size:19px}.ag-l small{display:block;font-size:16px;color:#5d4a43}.ag-l li.pe{background:#fdf6e6;border:2px solid #d9a441}
+.ag-y{min-height:50px;border:0;border-radius:999px;padding:0 22px;background:#a03f26;color:#fff;font-size:18px;font-weight:800}
+.ag-w{position:fixed;inset:0;background:rgba(43,23,18,.6);padding:16px;display:flex;align-items:center;justify-content:center;overflow:auto}
+.ag-w>div{width:100%;max-width:760px;background:#fff;border-radius:28px;padding:24px 20px;display:flex;flex-direction:column;gap:16px;align-items:flex-start;margin:auto}.ag-w .ag-r{justify-content:flex-start;width:100%}
+@media (min-width:760px){
+.ag{font-size:21px}.ag-p{padding:26px clamp(16px,4vw,56px) 24px;gap:24px}.ag-t>span{font-size:28px}.ag-o{min-height:52px;font-size:19px}
+.ag h1{font-size:clamp(34px,4.2vw,52px)}.ag h2{font-size:clamp(28px,3vw,38px)}.ag-c.ce{text-align:center;align-items:center}
+.ag-f{flex-direction:row;gap:24px}.ag-b{flex:1 1 0;min-height:270px;border-radius:32px;flex-direction:column;justify-content:center;text-align:center;font-size:21px;padding:28px 16px;gap:16px}.ag-b svg{width:92px;height:92px}.ag-b b{font-size:40px;margin-bottom:4px}.ag-b .ok{position:absolute;top:20px;right:22px;width:34px;height:34px}
+.ag-g{flex-direction:row;gap:24px}.ag-k{flex:1 1 0;border-radius:32px;padding:32px;gap:28px}.ag-k img{width:150px;height:150px}.ag-w>div{padding:40px 48px;border-radius:32px;gap:22px}
+}
 /* Globos de El diagnóstico */
 .gl{--gb:#a9452a;font-size:17px;line-height:1.4}
 .gl h3{margin:0;font:800 clamp(25px,2.6vw,32px)/1.12 var(--font-body);letter-spacing:-.02em}.gl p{margin:6px 0 0}
@@ -1391,8 +1433,8 @@ function vHeirs(){
    (hs.length?'<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--surface-2);margin-bottom:14px">'+stack+'</div><div class="tbl-wrap"><table style="min-width:620px"><thead><tr><th>Beneficiario</th><th>Relación</th><th class="r">Porcentaje</th><th class="r">Valor ilustrativo</th><th></th></tr></thead><tbody>'+body+'</tbody><tfoot><tr><td colspan="2">Total</td><td class="r num">'+nf(sum,1)+' %</td><td class="r num">'+full(Math.max(t.N,0)*sum/100)+'</td><td></td></tr></tfoot></table></div>':'<div class="empty-st">Todavía no hay beneficiarios. Agregá el primero para ver cómo se distribuiría el patrimonio.</div>')+
    '<div class="sub" style="font-size:12px;color:var(--muted);margin-top:10px">El valor ilustrativo aplica el porcentaje al patrimonio neto actual ('+full(t.N)+'). Las reglas de herencia, como las porciones que la ley reserva a ciertos herederos, deben revisarse con un abogado antes de definir porcentajes.</div></div>';
 }
-function openHeir(id){
-  var it=id?heirs().find(function(x){return x.id===id}):null,d=it||{name:'',rel:'Hijo/a',pct:''};
+function openHeir(id,pre){
+  var it=id?heirs().find(function(x){return x.id===id}):null,d=it||Object.assign({name:'',rel:'Hijo/a',pct:''},pre||{});
   var ro=RELS.map(function(r){return '<option'+(r===d.rel?' selected':'')+'>'+esc(r)+'</option>'}).join('');
   $('#overlay').innerHTML='<div class="modal-bg" data-act="mclose"><form class="modal" id="mf" novalidate role="dialog" aria-modal="true" aria-label="Beneficiario"><h2>'+(it?'Editar':'Nuevo')+' beneficiario</h2><div class="frm"><div class="field full"><label for="f-name">Nombre</label><input class="inp" id="f-name" maxlength="80" value="'+esc(d.name)+'"><div class="err" id="e-name"></div></div><div class="field"><label for="f-rel">Relación</label><select class="inp" id="f-rel">'+ro+'</select></div><div class="field"><label for="f-pct">Porcentaje (%)</label><input class="inp" id="f-pct" type="number" min="0" max="100" step="any" value="'+esc(d.pct)+'"><div class="err" id="e-pct"></div></div><div class="field full"><label for="f-forz">Heredero forzoso</label><select class="inp" id="f-forz"><option value="si"'+(forzoso(d)?' selected':'')+'>Sí</option><option value="no"'+(forzoso(d)?'':' selected')+'>No</option></select></div></div><div class="m-acts"><button type="button" class="btn" data-act="mclose2">Cancelar</button><button type="submit" class="btn btn-pri">Guardar</button></div></form></div>';
   setTimeout(function(){var i=$('#f-name');if(i)i.focus()},30);
@@ -1524,13 +1566,13 @@ function mname(g){return g.metric==='cus'?(g.cname||'Indicador propio'):MET[g.me
 function rentPct(){var r=0,v=0;P().assets.forEach(function(a){if(rentab(a)!=null){r+=cv(a.renta*12*a.pct/100,a.cur);v+=aval(a)}});return v?r/v*100:0}
 function plusvPct(){var r=0,v=0;P().assets.forEach(function(a){var g=a.cat==='inmueble'?plusv(a):null;if(g!=null){r+=aval(a)*g;v+=aval(a)}});return v?r/v*100:0}
 var RT=['Escritura','Registro público','Notificación a bancos','Contrato','Otro'];
-var LBL={y:'la regalía',a:'el activo',l:'el pasivo',h:'al beneficiario',g:'la meta',m:'el flujo de efectivo',v:'el elemento de gobernanza',f:'el movimiento de caja',r:'el riesgo',t:'la operación',n:'la propuesta',e:'la entidad',x:'la figura jurídica',c:'el objetivo propio',j:'el modelo de persona jurídica',s:'el seguro o acción',o:'la obligación'};
+var LBL={y:'la regalía',a:'el activo',l:'el pasivo',h:'al beneficiario',g:'la meta',m:'el flujo de efectivo',v:'el elemento de gobernanza',f:'el movimiento de caja',r:'el riesgo',t:'la operación',n:'la propuesta',e:'la entidad',x:'la figura jurídica',c:'el objetivo propio',j:'el modelo de persona jurídica',s:'el seguro o acción',o:'la obligación',w:'el testamento'};
 var ROLES=['Administrador','Analista','Lector','Auditor'];
-var WR={holdnew:1,holdedit:1,holddel:1,psnew:1,psacc:1,newflowa:1,newriska:1,facil:0,titedit:1,stageclose:1,stagereopen:1,figpreset:1,cvsave:1,restore:1,new:1,edit:1,del:1,newlink:1,dellink:1,mstat:1,applyflow:1,newch:1,ebaja:1,ereac:1,patnew:1,patedit:1,patbaja:1,patreac:1,patdel:1,patdelok:1,ratereset:1,baja:1,reac:1,bdel:1,bdelok:1,newgasto:1,editlink:1,negodel:1,titdel:1,titdelok:1};
+var WR={holdnew:1,holdedit:1,holddel:1,psnew:1,psacc:1,newflowa:1,newriska:1,facil:0,titedit:1,stageclose:1,stagereopen:1,figpreset:1,cvsave:1,restore:1,new:1,edit:1,del:1,newlink:1,dellink:1,mstat:1,applyflow:1,newch:1,ebaja:1,ereac:1,patnew:1,patedit:1,patbaja:1,patreac:1,patdel:1,patdelok:1,ratereset:1,baja:1,reac:1,bdel:1,bdelok:1,newgasto:1,agopen:1,agnew:1,agok:1,agundo:1,agcomp:1,agdesc:1,editlink:1,negodel:1,titdel:1,titdelok:1};
 function canW(){if(S.sup)return true;return !!S.user&&(!!S.demo||S.user.role==='Administrador'||S.user.role==='Analista')}
 function canHist(){return !!S.user&&(!!S.sup||S.user.role==='Administrador'||S.user.role==='Auditor')}
 // Lo que el supervisor no hace en una cuenta ajena: corrige datos, pero no maneja la cuenta ni avanza etapas por el usuario.
-var SUPNO={patnew:1,patedit:1,patbaja:1,patreac:1,patdel:1,patdelok:1,stageclose:1,stagereopen:1,restore:1,wipeall:1,usernew:1,useredit:1,userdel:1,modinst:1};
+var SUPNO={patnew:1,patedit:1,patbaja:1,patreac:1,patdel:1,patdelok:1,stageclose:1,stagereopen:1,restore:1,wipeall:1,usernew:1,useredit:1,userdel:1,modinst:1,agopen:1,agnew:1};
 // El usuario normal ve solo El diagnóstico; el supervisor ve todo.
 function soloDiag(){return !!CFG.solo&&!!S.user&&!S.user.sup}
 // Diseño simple (menos botones, formularios cortos) para el usuario normal, vea uno o los cinco módulos.
@@ -1543,8 +1585,8 @@ function applyLocks(){
 function goals(){return P().goals||(P().goals=[])}
 function road(){return P().road||(P().road=[])}
 function govs(){return P().gov||(P().gov=[])}
-function listFor(k){return k==='y'?regs():k==='a'?P().assets:k==='l'?P().liabs:k==='h'?heirs():k==='g'?goals():k==='m'?road():k==='f'?flows():k==='r'?risks():k==='t'?taxops():k==='n'?nego():k==='e'?elist():k==='x'?figs():k==='c'?cobjs():k==='j'?pjs():k==='s'?segs():k==='o'?obls():govs()}
-function openByKind(k,id){if(k==='y')openReg(id);else if(k==='h')openHeir(id);else if(k==='g')openGoal(id);else if(k==='m')openMile(id);else if(k==='v')openGov(id);else if(k==='f')openFlow(id);else if(k==='r')openRisk(id);else if(k==='t')openTax(id);else if(k==='n')openNego(id);else if(k==='e')openEnt(id);else if(k==='x')openFig(id);else if(k==='c')openObjC(id);else if(k==='j')openPJ(id);else if(k==='s')openSeg(id);else if(k==='o')openObl(id);else openForm(k,id)}
+function listFor(k){return k==='y'?regs():k==='a'?P().assets:k==='l'?P().liabs:k==='h'?heirs():k==='g'?goals():k==='m'?road():k==='f'?flows():k==='r'?risks():k==='t'?taxops():k==='n'?nego():k==='e'?elist():k==='x'?figs():k==='c'?cobjs():k==='j'?pjs():k==='s'?segs():k==='o'?obls():k==='w'?tests():govs()}
+function openByKind(k,id){if(k==='y')openReg(id);else if(k==='h')openHeir(id);else if(k==='g')openGoal(id);else if(k==='m')openMile(id);else if(k==='v')openGov(id);else if(k==='f')openFlow(id);else if(k==='r')openRisk(id);else if(k==='t')openTax(id);else if(k==='n')openNego(id);else if(k==='e')openEnt(id);else if(k==='x')openFig(id);else if(k==='c')openObjC(id);else if(k==='j')openPJ(id);else if(k==='s')openSeg(id);else if(k==='o')openObl(id);else if(k==='w')openTest(id);else openForm(k,id)}
 function cobjs(){return P().cobj||(P().cobj=[])}
 function objs(){var c=P().caso,b=c==='Empresarial'?OBJ_E:c==='Familiar'?OBJ_F:OBJ_E.concat(OBJ_F);return b.concat(cobjs().filter(function(x){return x.caso==='Ambos'||c==='Mixto'||x.caso===c}).map(function(x){return [x.id,x.name]}))}
 function openObjC(id,setMain){
@@ -2196,10 +2238,10 @@ function gloPanel(d){
 function vGlobos(){
   var d=gloData();if(S.glo==='cru'&&!S.gloOpen&&!d.cru.length&&d.per.length)S.glo='per'; // sin cruces, empieza por lo que sí hay
   var n=d.as.length,add=canW()?addBtn('a','Agregar un bien'):'';
-  if(!n)return '<div class="card gl"><h3>Tu patrimonio</h3><p class="brk" style="margin:12px 0"><img src="/brick.jpg" width="56" height="56" alt="Brick">Soy Brick. Todavía no anotaste ningún bien. Empezá por uno: tu casa, el auto o algo que quieras mucho.</p><div class="tools">'+add+'</div></div>';
+  if(!n)return '<div class="card gl"><h3>Tu patrimonio</h3><p class="brk" style="margin:12px 0"><img src="/brick.jpg" width="56" height="56" alt="Brick">Soy Brick. Todavía no anotaste ningún bien. Empezá por uno: tu casa, el auto o algo que quieras mucho.</p><div class="gl-ac">'+add+agBtn()+'</div>'+agPen()+'</div>';
   var b=function(k,c,t,s,x){return '<button type="button" class="gl-b gl-'+c+(S.glo===k?' on':'')+'" data-act="glo" data-v="'+k+'" aria-pressed="'+(S.glo===k)+'">'+(x||'')+'<b>'+t+'</b><span>'+s+'</span></button>'};
   var q=gloPanel(d),bt=function(k,t){return '<button type="button" class="gl-l'+(S.glo===k?' on':'')+'" data-act="glo" data-v="'+k+'" aria-pressed="'+(S.glo===k)+'">'+t+'</button>'};
-  return '<div class="card gl"><div class="gl-top"><div><h3>Así está tu patrimonio</h3><p><b class="gl-tot">Total: '+kpi(tot().A)+'</b> '+pl(n,'bien','bienes')+'. Cada uno se cuenta una sola vez.</p></div>'+add+'</div>'+
+  return '<div class="card gl"><div class="gl-top"><div><h3>Así está tu patrimonio</h3><p><b class="gl-tot">Total: '+kpi(tot().A)+'</b> '+pl(n,'bien','bienes')+'. Cada uno se cuenta una sola vez.</p></div><div class="gl-ac">'+add+agBtn()+'</div></div>'+agPen()+
    '<p class="gl-g"><img src="/legacy.jpg" width="56" height="56" alt="Legacy">Soy Legacy. Tocá un globo y te muestro qué hay adentro.</p>'+
    '<div class="gl-w"><div><div class="gl-m">'+b('soc','soc','Sociedad',pl(d.soc.length,'bien','bienes'))+b('hol','hol','Holding',pl(d.nh,'sociedad','sociedades'))+b('fid','fid','Fideicomiso',pl(d.fid.length,'bien','bienes'))+
    b('cru','cru','Entreverado',pl(d.cru.length,'bien','bienes'),'<svg width="92" height="58" viewBox="0 0 104 66" aria-hidden="true"><circle cx="31" cy="25" r="23" fill="#a9452a"/><circle cx="73" cy="25" r="23" fill="#4a2018" fill-opacity=".85"/><circle cx="52" cy="42" r="23" fill="#f0c98d" fill-opacity=".85"/></svg>')+'</div>'+
@@ -2482,6 +2524,7 @@ function openPatForm(id){
    ffld('proposito','Propósito central (opcional)',finp('proposito','text',d.proposito,'maxlength="300"'),'full')+'</div>',
    'Patrimonio');
   if(simple()){var pm=document.createElement('details');pm.className='mas-d full';pm.innerHTML='<summary>Más datos (opcional)</summary><div class="frm"></div>';['#f-caso','#f-pais','#f-moneda','#f-objetivo','#ow','#f-proposito'].forEach(function(s){pm.lastChild.appendChild($(s).closest('.field'))});$('#mf .frm').appendChild(pm)}
+  if(!it&&agBtnNew())$('#mf .frm').insertAdjacentHTML('afterend',agBtnNew());
   function ow(){$('#ow').hidden=$('#f-objetivo').value!=='__propio'}
   $('#f-caso').addEventListener('change',function(){var keep=$('#f-objetivo').value==='__propio';$('#f-objetivo').innerHTML=objOpts(this.value,'');if(!keep)$('#f-objetivo').selectedIndex=1;ow()});
   $('#f-objetivo').addEventListener('change',ow);ow();
@@ -2495,7 +2538,7 @@ function openPatForm(id){
     function setOwn(pt){pt.cobj=pt.cobj||[];var c=own&&pt.cobj.find(function(x){return x.id===own.id});if(c){c.name=ot;c.caso=o.caso}else{c={id:'c'+Date.now(),name:ot,caso:o.caso,ind:''};pt.cobj.push(c)}pt.objetivo=c.id}
     if(it){if(ob==='__propio'){if(ot)delete o.objetivo;else o.objetivo=''}var old=it.name;Object.keys(o).forEach(function(k){it[k]=o[k]});if(ob==='__propio'&&ot)setOwn(it);log('Modificó el patrimonio «'+old+'»'+(old!==nm?' (ahora «'+nm+'»)':''));toast('Patrimonio actualizado')}
     else{var nid='p'+Date.now();if(ob==='__propio')o.objetivo='';DB[nid]=blankPat(o);if(ob==='__propio'&&ot)setOwn(DB[nid]);S.pid=nid;S.sel=null;S.aq='';S.lq='';S.acat='todos';S.view='diagnostico';S.dtab=simple()?'glo':'act';log('Dio de alta el patrimonio «'+nm+'»');toast(simple()?'Listo. Ahora anotá tu primer bien.':'Patrimonio creado. Empezá cargando activos y pasivos.')}
-    closeModal();renderShell();
+    var ag=!it&&S.agNew;S.agNew=0;closeModal();renderShell();if(ag)agOpen();
   });
 }
 function openPatBaja(id){
@@ -2988,7 +3031,7 @@ loadData();
 var CUSTO=['Exchange (plataforma de compra y venta)','Billetera propia en un dispositivo (fría)','Billetera propia en el celular o la computadora','Otra'];
 function openForm(kind,id,pre){
   var isA=kind==='a',list=isA?P().assets:P().liabs,it=id?list.find(function(x){return x.id===id}):null;
-  var d=it||(isA?Object.assign({name:'',cat:'inmueble',cur:P().moneda||'PYG',value:'',owner:'',pct:100,country:'Paraguay'},pre||{}):{name:'',cat:'prestamo',cur:P().moneda||'PYG',balance:'',rate:'',end:'',creditor:'',guarantee:''});
+  var d=it||(isA?Object.assign({name:'',cat:'inmueble',cur:P().moneda||'PYG',value:'',owner:'',pct:100,country:'Paraguay'},pre||{}):Object.assign({name:'',cat:'prestamo',cur:P().moneda||'PYG',balance:'',rate:'',end:'',creditor:'',guarantee:''},pre||{}));
   function opt(map,sel){return Object.keys(map).map(function(k){var n=typeof map[k]==='string'?map[k]:map[k].n;return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+esc(n)+'</option>'}).join('')}
   function fld(id,lab,inner,cls){return '<div class="field '+(cls||'')+'"><label for="f-'+id+'">'+lab+'</label>'+inner+'<div class="err" id="e-'+id+'"></div></div>'}
   function inp(id,type,val,extra){return '<input class="inp" id="f-'+id+'" type="'+type+'" value="'+esc(val)+'" '+(extra||'')+'>'}
@@ -3138,6 +3181,7 @@ function vSeg(part){
   var hs=heirs(),fz=hs.filter(forzoso);
   h+='<div class="dh">Herederos forzosos</div>'+(hs.length?'<div class="tbl-wrap"><table style="min-width:560px"><thead><tr><th>Heredero</th><th>Relación</th><th class="r">Porcentaje asignado</th><th>Forzoso</th><th></th></tr></thead><tbody>'+hs.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+esc(x.rel)+'</td><td class="r num">'+nf(x.pct,x.pct%1?1:0)+' %</td><td>'+(forzoso(x)?pillh('good','Sí'):pillh('mute','No'))+'</td><td>'+actBtns('h',x.id,x.name)+'</td></tr>'}).join('')+'</tbody></table></div>'+
    '<div class="note" style="margin-top:10px">'+fz.length+' de '+hs.length+' herederos marcados como forzosos. La ley reserva a los herederos forzosos (en general descendientes, ascendientes y cónyuge) una porción del patrimonio que no se puede asignar libremente: confirmá los porcentajes con un abogado antes de definir el destino.</div>':'<div class="empty-st">Sin herederos registrados. <button class="btn btn-sm" data-act="new" data-k="h">Agregar heredero</button></div>');
+  h+='<div class="tools" style="margin-top:18px"><div class="dh" style="margin:0">Testamentos</div><span class="spacer"></span>'+(canW()?'<button class="btn btn-sm" data-act="new" data-k="w">'+ic('plus')+' Agregar testamento</button>':'')+'</div>'+(testList()||'<div class="empty-st">Sin testamentos registrados.</div>');
   h+='</div>';
   }
   return h;
@@ -3568,7 +3612,7 @@ function vSecciones(){
   var hsOk=Math.abs(hs-100)<0.001;
   h+=psCard('h',ic('people'),'Herederos y beneficiarios',H.length?'Asignado: <b class="'+(hsOk?'up':'dn')+'">'+nf(hs,hs%1?1:0)+' %</b> de 100 % · '+pl(H.length,'persona','personas'):'',addB('new','h','Agregar heredero'),
     (H.length?'<div class="dh">Herederos</div><ul class="ps-list">'+hr+'</ul>'+psMore('h',H.length,lim)+(hsOk?'':'<div class="ps-foot ps-warn">La suma debería dar 100 %. Revisá los porcentajes con «Editar».</div>'):psEmpty('Todavía no anotó herederos ni beneficiarios.',''))+
-    (BE.length?'<div class="dh">Beneficiarios en seguros, acciones y contratos</div><ul class="ps-list">'+bl+'</ul>'+psMore('b',BE.length,lim):''),
+    (BE.length?'<div class="dh">Beneficiarios en seguros, acciones y contratos</div><ul class="ps-list">'+bl+'</ul>'+psMore('b',BE.length,lim):'')+(tests().length?'<div class="dh">Testamentos</div>'+testList():''),
     '<div class="ps-foot">Los porcentajes y los herederos forzosos son orientativos: confírmelos con su abogado o escribano.</div>');
   // 5. Criptomonedas
   var CR=P().assets.filter(function(a){return a.cat==='cripto'}),ct=0;CR.forEach(function(a){ct+=aval(a)});
@@ -3667,8 +3711,8 @@ function vFAR(){
 }
 
 /* ---------- Altas, bajas y modificaciones en cada módulo ---------- */
-var KN={y:['Regalías','Nueva regalía'],e:['Entidades del grupo (multiempresa)','Nueva entidad'],c:['Objetivos propios','Nuevo objetivo'],a:['Activos','Nuevo activo'],l:['Pasivos','Nuevo pasivo'],f:['Movimientos de caja','Nuevo movimiento'],r:['Riesgos','Nuevo riesgo'],g:['Metas','Nueva meta'],x:['Figuras jurídicas','Nueva figura'],j:['Modelos de persona jurídica','Nuevo modelo'],s:['Seguros y acciones','Nuevo seguro o acción'],o:['Obligaciones sobre el patrimonio','Nueva obligación'],h:['Beneficiarios y herederos','Nuevo beneficiario'],t:['Operaciones con costo fiscal','Nueva operación'],m:['Flujos de efectivo de la hoja de ruta','Nuevo flujo de efectivo'],v:['Roles y reglas','Nuevo elemento']};
-var MODK={diagnostico:['a','l','f','y','r'],objetivos:['c','g','x'],estructuracion:['e','j','s','o','h','t'],financiero:['l','f','y','r'],gobernanza:['m','v','f']};
+var KN={y:['Regalías','Nueva regalía'],e:['Entidades del grupo (multiempresa)','Nueva entidad'],c:['Objetivos propios','Nuevo objetivo'],a:['Activos','Nuevo activo'],l:['Pasivos','Nuevo pasivo'],f:['Movimientos de caja','Nuevo movimiento'],r:['Riesgos','Nuevo riesgo'],g:['Metas','Nueva meta'],x:['Figuras jurídicas','Nueva figura'],j:['Modelos de persona jurídica','Nuevo modelo'],s:['Seguros y acciones','Nuevo seguro o acción'],o:['Obligaciones sobre el patrimonio','Nueva obligación'],h:['Beneficiarios y herederos','Nuevo beneficiario'],w:['Testamentos','Nuevo testamento'],t:['Operaciones con costo fiscal','Nueva operación'],m:['Flujos de efectivo de la hoja de ruta','Nuevo flujo de efectivo'],v:['Roles y reglas','Nuevo elemento']};
+var MODK={diagnostico:['a','l','f','y','r'],objetivos:['c','g','x'],estructuracion:['e','j','s','o','h','w','t'],financiero:['l','f','y','r'],gobernanza:['m','v','f']};
 var NOBAJA={e:1,n:1};
 function bajas(){return P().bajas||(P().bajas=[])}
 function nameOf(x){return x.name||x.nombre||'(sin nombre)'}
@@ -3719,6 +3763,8 @@ function kdesc(k,x){
   if(k==='s')return SEGT[x.tipo]+(x.ven?' · vence '+fdate(x.ven):'')+' · '+money(x.capital,x.cur);
   if(k==='o')return x.figura+' · '+(x.persona||'')+(x.benef?' · beneficiario '+x.benef:'');
   if(k==='h')return (x.rel||'')+' · '+nf(x.pct,x.pct%1?1:0)+' %'+(forzoso(x)?' · forzoso':'');
+  if(k==='w')return 'De '+(x.persona||'—')+(x.fecha?' · '+fdate(x.fecha):'')+(x.donde?' · guardado en '+x.donde:'');
+  if(k==='y')return (x.pagador?'Paga: '+x.pagador+' · ':'')+money(x.amount,x.cur)+' '+((REGP.find(function(g){return g[0]===x.peri})||['',''])[1]).toLowerCase();
   if(k==='t')return x.type||'';
   if(k==='m')return (x.date?fdate(x.date):'')+' · '+(x.type||'')+' · '+(x.owner||'');
   if(k==='v')return (x.kind==='rol'?'Quién administra':'Regla o protocolo')+' · '+(x.detail||'');
@@ -3740,6 +3786,202 @@ function abmFull(mod){
   return h;
 }
 
+/* ---------- Agentes: el Director reparte, Brick y Legacy cargan ----------
+   Orden: elegir formato → se prende el botón → llega el archivo → si no coincide, pregunta y NO procesa →
+   el Director lee y reparte → el usuario da el OK → Brick y Legacy cargan → resultado, con «Deshacer».
+   Lo que falta no se inventa: queda en P().agp hasta que el usuario lo complete. Servidor: src/agentes.js */
+var AG=null,AGA=null;
+var AGF={pdf:{n:'PDF',un:'un PDF',el:'el PDF',tu:'tu PDF',b:'Adjuntar PDF'},imagen:{n:'imagen',un:'una imagen',el:'la imagen',tu:'tu imagen',b:'Adjuntar imagen'},voz:{n:'voz',un:'tu voz',el:'el audio',tu:'lo que me contaste',b:'Grabar mi voz'}};
+var AGSVG='<svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+var AGI={pdf:AGSVG+'<path d="M11 5h19l10 10v30H11zM30 5v10h10M18 26h15M18 34h15"/></svg>',imagen:AGSVG+'<rect x="5" y="9" width="40" height="32" rx="5"/><circle cx="16" cy="19" r="3.5"/><path d="M6 36l12-10 8 7 9-10 10 9"/></svg>',voz:AGSVG+'<rect x="17" y="4" width="16" height="26" rx="8"/><path d="M9 23c0 9 7 15 16 15s16-6 16-15M25 38v8M17 46h16"/></svg>',
+ ok:'<svg class="ok" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18l8 8L28 9"/></svg>',
+ oir:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h4l5-4.500v14l-5-4.500H4zM17 9c1.500 1.800 1.500 4.200 0 6M19.800 6.500c3 3.300 3 7.700 0 11"/></svg>'};
+function tests(){return P().tests||(P().tests=[])}
+function agBtn(){return canW()&&!S.sup?'<button type="button" class="ag-in" data-act="agopen"><span class="ag-fs"><img src="/brick.jpg" width="46" height="46" alt=""><img src="/legacy.jpg" width="46" height="46" alt=""></span><span><b>Cargar datos con agentes</b><small>Con un PDF, una foto o tu voz</small></span></button>':''}
+function agBtnNew(){return S.demo||S.sup?'':'<div class="ag-nw"><b>¿Tenés los papeles a mano?</b>'+'<button type="button" class="ag-in" data-act="agnew"><span class="ag-fs"><img src="/brick.jpg" width="46" height="46" alt=""><img src="/legacy.jpg" width="46" height="46" alt=""></span><span><b>Cargar datos con agentes</b><small>Con un PDF, una foto o tu voz</small></span></button></div>'}
+/* Pendientes: lo que los agentes encontraron pero le falta un dato */
+function agPen(){
+  var l=P().agp||[];if(!l.length)return '';
+  return '<div class="ag-pen"><b>'+(l.length===1?'Falta un dato para terminar de cargar esto:':'Faltan datos para terminar de cargar esto:')+'</b><ul>'+l.map(function(x){return '<li><span><b>'+esc(nameOf(x.it))+'</b>. '+agFal(x.falta)+'</span>'+(canW()?'<div class="tools"><button type="button" class="btn btn-pri" data-act="agcomp" data-id="'+esc(x.id)+'">Completar</button><button type="button" class="btn" data-act="agdesc" data-id="'+esc(x.id)+'">Descartar</button></div>':'')+'</li>'}).join('')+'</ul></div>';
+}
+function agFal(f){return 'Falta: '+esc((f||[]).join(', '))+'.'}
+function agComp(id){
+  var x=(P().agp||[]).find(function(p){return p.id===id});if(!x)return;
+  agClose();var it=JSON.parse(JSON.stringify(x.it)),n=listFor(x.k).length;if(!it.cur)delete it.cur;
+  if(x.k==='y')openReg(null,it);else if(x.k==='h')openHeir(null,it);else if(x.k==='w')openTest(null,it);else openForm(x.k,null,it);
+  var m=$('#mf');if(!m)return;m.querySelector('.frm').insertAdjacentHTML('beforebegin','<div class="note" style="margin-bottom:12px"><b>'+agFal(x.falta)+'</b> Lo demás ya está escrito. Revisalo y tocá Guardar.</div>');
+  m.addEventListener('submit',function(){if(listFor(x.k).length>n){P().agp=(P().agp||[]).filter(function(p){return p.id!==id});saveData();renderView()}});
+}
+function agDesc(id){var x=(P().agp||[]).find(function(p){return p.id===id});if(!x||!confirm('¿Descartar «'+nameOf(x.it)+'»? No se va a cargar.'))return;P().agp=P().agp.filter(function(p){return p.id!==id});log('Descartó el dato pendiente «'+nameOf(x.it)+'»');toast('Descartado');renderView();if(AG&&AG.v==='listo'){AG.res=AG.res.filter(function(r){return r.pid!==id});agDraw()}}
+/* Voz de los agentes */
+function agCalla(){if(AGA){try{AGA.pause()}catch(x){}AGA=null}if(AG)AG.son=''}
+function agOir(k){
+  var seguia=AG.son===k;agCalla();if(seguia){agSon();return}
+  var a=AGA=new Audio('/voces/'+k+'.mp3');AG.son=k;agSon();
+  a.onended=function(){if(AGA===a){agCalla();agSon()}};
+  a.play().catch(function(){if(AGA===a){agCalla();agSon();toast('No pudimos reproducir la voz.')}});
+}
+function agSon(){document.querySelectorAll('#ag [data-act=agoir]').forEach(function(b){var on=AG&&AG.son===b.getAttribute('data-v');b.querySelector('span').textContent=on?'Parar':b.getAttribute('data-t');b.setAttribute('aria-label',(on?'Parar a':'Escuchar a')+b.getAttribute('data-q'))})}
+function agO(k,q,t){return '<button type="button" class="ag-o" data-act="agoir" data-v="'+k+'" data-q="'+q+'" data-t="'+t+'" aria-label="Escuchar a'+q+'">'+AGI.oir+'<span>'+t+'</span></button>'}
+/* Pantalla */
+function agOpen(){
+  if(S.demo){toast('En el modo de ejemplo no se guarda nada. Salí del ejemplo para usar los agentes.');return}
+  if(!P()||!canW())return;
+  AG={v:'formato',f:'',m:'',en:null,plan:null,res:[],err:'',son:'',n:0,pid:S.pid};
+  document.querySelectorAll('.toast').forEach(function(x){x.remove()});closeModal();var d=document.createElement('div');d.id='ag';d.className='ag';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Cargar datos con agentes');
+  AG.foco=document.activeElement;($('#ag')||{remove:function(){}}).remove();document.body.appendChild(d);document.body.style.overflow='hidden';
+  try{history.pushState({ag:1},'')}catch(x){}
+  agDraw();
+}
+function agClose(){if(!AG)return;agCalla();agMicOff();AG=null;var d=$('#ag');if(d)d.remove();document.body.style.overflow='';if(S.pid&&S.user)renderView()}
+window.addEventListener('popstate',function(){if(AG)agClose()});
+function agIr(o){if(!AG)return;agCalla();Object.keys(o).forEach(function(k){AG[k]=o[k]});agDraw()}
+function agTop(k){return '<div class="ag-t"><span>iPatrimonio</span>'+(k?agO(k,'l Director','Oír al Director'):'')+'</div>'}
+function agDraw(){
+  var d=$('#ag');if(!d||!AG)return;var v=AG.v,h='',F=AGF[AG.f]||AGF.pdf,M=AGF[AG.m]||AGF.imagen,no=!CFG.agentes;
+  var err=AG.err?'<div class="ag-av" role="alert">'+esc(AG.err)+'</div>':'';
+  if(v==='formato'||v==='aviso'){
+    h=agTop(v==='formato'?(AG.f?'d-'+AG.f:'d-hola'):'')+'<div class="ag-c ce"><h1 tabindex="-1">¿Qué me vas a mandar?</h1><p>Soy el Director. Elegí una opción.</p>'+(no?'<div class="ag-av" role="status"><b>Todavía no estamos conectados.</b> Podés mirar la pantalla, pero por ahora cargá tus datos a mano.</div>':CFG.agentesPrueba?'<div class="ag-av" role="note"><b>Versión de prueba: mandá solo documentos inventados.</b> Google puede leer y usar lo que mandes.</div>':'')+err+'</div>'+
+     '<div class="ag-f" role="group" aria-label="Formato">'+[['pdf','PDF','Un documento'],['imagen','Imagen','Una foto'],['voz','Voz','Me lo contás hablando']].map(function(x){return '<button type="button" class="ag-b" data-act="agfmt" data-v="'+x[0]+'" aria-pressed="'+(AG.f===x[0])+'">'+AGI[x[0]]+'<span><b>'+x[1]+'</b>'+x[2]+'</span>'+AGI.ok+'</button>'}).join('')+'</div>'+
+     '<div class="ag-ab"><button type="button" class="ag-x" data-act="agsend"'+(AG.f&&!no?'':' disabled')+'>'+(AG.f?F.b:'Adjuntar')+'</button><div>'+(no?'Se va a prender cuando estemos conectados.':AG.f?'El Director espera '+F.un+'.':'Se prende cuando elijas arriba.')+'</div>'+
+     '<p class="ag-n">Lo que mandes lo lee una inteligencia artificial externa'+(CFG.agentesPrueba?' (Gemini, de Google)':'')+' para sacar los datos. iPatrimonio no guarda el archivo.</p><button type="button" class="ag-x l" data-act="agclose">Volver</button></div>'+
+     '<input type="file" id="ag-file" hidden accept="'+(AG.f==='imagen'?'image/*,application/pdf':'application/pdf,image/*')+'">';
+    if(v==='aviso')h+='<div class="ag-w"><div role="alertdialog" aria-modal="true" aria-label="El formato no coincide">'+agO(AG.m==='pdf'?'d-aviso-pdf':'d-aviso-imagen','l Director','Oír al Director')+'<h2 tabindex="-1">Dijiste '+F.n+' y mandaste '+M.un+', ¿lo cambio?</h2><p>Todavía no procesé nada. Espero tu respuesta.</p><div class="ag-r"><button type="button" class="ag-x r" data-act="agcambia">Sí, cambialo a '+M.n+'</button><button type="button" class="ag-x w" data-act="agotro">No, busco '+F.el+'</button></div></div></div>';
+  }else if(v==='voz'){
+    h=agTop('')+'<div class="ag-m'+(AG.mic?' on':'')+'">'+AGI.voz+(AG.mic?'Te escucho':'En pausa')+'</div><div class="ag-c ce"><h1 tabindex="-1">'+(AG.mic?'Te escucho':'¿Está bien así?')+'</h1><p>'+(AG.mic?'Hablá con calma. Por ejemplo: «Mi papá dejó un testamento y una casa en Luque».':AG.nomic||'Corregí lo que haga falta.')+'</p>'+err+
+     '<label for="ag-txt" class="ag-n">Esto es lo que entendí:</label><textarea id="ag-txt" maxlength="8000"'+(AG.mic?' readonly':'')+' placeholder="Acá aparece lo que decís. También podés escribirlo.">'+esc(AG.txt||'')+'</textarea></div>'+
+     '<div class="ag-r">'+(AG.mic?'<button type="button" class="ag-x" data-act="agmicoff">Ya terminé</button>':'<button type="button" class="ag-x" data-act="agtxt">Mandar al Director</button>'+(AG.nomic?'':'<button type="button" class="ag-x w" data-act="agmic">Seguir hablando</button>'))+'<button type="button" class="ag-x l" data-act="agvolver">Cancelar</button></div>';
+  }else if(v==='leyendo'){
+    h=agTop('')+'<div class="ag-c ce" role="status"><h1 tabindex="-1">Estoy leyendo '+F.tu+'</h1><p>Soy el Director. Tardo un ratito: no cierres esta pantalla.</p></div><div class="ag-ab"><button type="button" class="ag-x l" data-act="agvolver">Cancelar</button></div>';
+  }else if(v==='reparto'||v==='trabajando'){
+    var t=v==='trabajando',p=AG.plan,card=function(q,n,foto,cl,k,x){var st=AG['st_'+q];return '<div class="ag-k '+cl+(x.hay?'':' no')+'"><img src="'+foto+'" width="150" height="150" alt="Foto de '+n+'"><div><h2>'+n+'</h2><div>'+(x.hay?esc(x.tarea||'Tiene trabajo.'):'Esta vez no le toca nada.')+'</div>'+(t&&x.hay?'<b role="status">'+(st||'Trabajando…')+'</b>':'')+(x.hay?agO(k+(t?'-trabajando':'-reparto'),' '+n,'Escuchar'):'')+'</div></div>'};
+    h=agTop(t?'d-trabajando':'d-reparto')+'<div class="ag-c ce"><h1 tabindex="-1">'+(t?'Ya están trabajando':'Así reparto el trabajo')+'</h1><p>'+(t?'Te aviso cuando terminen o si falta un dato.':'Recibí '+F.tu+'. '+esc(p.resumen)+' ¿Empiezan?')+'</p>'+err+'</div><div class="ag-g">'+card('brick','Brick','/brick.jpg','br','b',p.brick)+card('legacy','Legacy','/legacy.jpg','','l',p.legacy)+'</div>'+
+     '<div class="ag-r">'+(t?'':'<button type="button" class="ag-x r" data-act="agok">Sí, que empiecen</button>')+'<button type="button" class="ag-x l" data-act="agvolver">Cancelar</button></div>';
+  }else if(v==='nada'){
+    h=agTop('')+'<div class="ag-c ce"><h1 tabindex="-1">No encontré datos para cargar</h1><p>'+esc(AG.plan.resumen)+'</p></div><div class="ag-r"><button type="button" class="ag-x" data-act="agvolver">Mandar otra cosa</button><button type="button" class="ag-x l" data-act="agclose">Volver</button></div>';
+  }else if(v==='listo'){
+    var si=AG.res.filter(function(r){return r.t==='si'}),pe=AG.res.filter(function(r){return r.t==='pe'}),ya=AG.res.filter(function(r){return r.t==='ya'}),de=AG.desh;
+    var li=function(r){return '<li'+(r.t==='pe'?' class="pe"':'')+'><div><b>'+esc(nameOf(r.it))+'</b><small>'+(r.t==='pe'?agFal(r.falta):r.t==='ya'?'Ya estaba cargado. No lo repetí.':esc(kdesc(r.k,r.it)))+(r.t!=='ya'&&r.notas.length?'<br>'+esc(r.notas.join(' ')):'')+'</small></div>'+(r.t==='pe'?'<button type="button" class="ag-y" data-act="agcomp" data-id="'+r.pid+'">Completar</button>':'')+'</li>'};
+    var bl=function(q,n,f){var l=AG.res.filter(function(r){return r.q===q});return l.length?'<div class="ag-c"><p class="gl-g"><img src="'+f+'" width="56" height="56" alt=""><b>'+n+'</b></p><ul class="ag-l">'+l.map(li).join('')+'</ul>'+(l.some(function(r){return r.k==='w'||r.k==='h'})?'<p class="ag-n">Los testamentos y los herederos los ves en La arquitectura legal, en Seguridad jurídica.</p>':'')+'</div>':''};
+    h=agTop(de?'':'d-listo')+'<div class="ag-c ce"><h1 tabindex="-1">'+(de?'Listo, lo deshice':si.length?'Listo, '+(si.length===1?'cargamos 1 dato':'cargamos '+si.length+' datos'):pe.length?'Falta que completes algo':'No hubo nada nuevo')+'</h1><p>'+(de?'Tu patrimonio quedó como estaba antes.':(si.length?'Revisá que esté bien. ':'')+(pe.length?(pe.length===1?'A 1 le falta un dato.':'A '+pe.length+' les falta un dato.'):''))+'</p>'+err+'</div>'+(de?'':bl('brick','Brick','/brick.jpg')+bl('legacy','Legacy','/legacy.jpg'))+
+     '<div class="ag-r"><button type="button" class="ag-x" data-act="agclose">Ver mi patrimonio</button>'+(!de&&(si.length||pe.length)?'<button type="button" class="ag-x w" data-act="agundo">Deshacer</button>':'')+'<button type="button" class="ag-x l" data-act="agvolver">Mandar otra cosa</button></div>';
+  }
+  d.innerHTML='<div class="ag-p">'+h+'</div>';if(v!==AG.dib){d.scrollTop=0;var f=d.querySelector('.ag-w h2,h1');AG.dib=v;if(f)f.focus({preventScroll:true})}
+  var fi=$('#ag-file');if(fi)fi.addEventListener('change',function(){var x=this.files[0];this.value='';if(x)agFile(x)});
+  var ta=$('#ag-txt');if(ta)ta.addEventListener('input',function(){AG.txt=this.value});
+}
+/* Archivo: se mira qué es de verdad por sus primeros bytes, no por el nombre */
+function agTipo(b){var s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);
+  if(s.indexOf('%PDF-')>-1)return 'application/pdf';if(b[0]===255&&b[1]===216)return 'image/jpeg';if(s.slice(1,4)==='PNG')return 'image/png';if(s.slice(0,4)==='GIF8')return 'image/gif';if(s.slice(0,4)==='RIFF'&&s.slice(8,12)==='WEBP')return 'image/webp';
+  if(s.slice(4,8)==='ftyp'&&/hei|hev|mif|avif/.test(s.slice(8,24)))return 'image/heic';return ''}
+function agB64(bl){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]||'')};r.onerror=no;r.readAsDataURL(bl)})}
+function agFoto(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),i=new Image();i.onload=function(){var k=Math.min(1,2200/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):no()},'image/jpeg',.88)};i.onerror=function(){URL.revokeObjectURL(u);no()};i.src=u})}
+function agFile(file){
+  var n=++AG.n;agIr({err:''});
+  new Response(file.slice(0,1024)).arrayBuffer().then(function(a){
+    if(!AG||AG.n!==n)return;var t=agTipo(new Uint8Array(a));
+    if(!t){agIr({err:'Ese archivo no es un PDF ni una imagen. Elegí otro.'});return}
+    var m=t==='application/pdf'?'pdf':'imagen';
+    if(m==='pdf'&&file.size>10485760){agIr({err:'El archivo es muy pesado. El máximo es 10 MB.'});return}
+    AG.file={b:file,t:t};
+    if(m!==AG.f)agIr({m:m,v:'aviso'});else agProc();
+  }).catch(function(){if(AG&&AG.n===n)agIr({err:'No pudimos abrir ese archivo. Probá con otro.'})});
+}
+/* Con el formato confirmado, recién ahí se manda al Director */
+function agProc(){
+  var n=++AG.n,x=AG.file;agIr({v:'leyendo',err:'',m:''});
+  var pr=x.t==='application/pdf'?Promise.resolve(x.b):(x.t==='image/heic'||x.b.size>2500000)?agFoto(x.b):Promise.resolve(x.b);
+  pr.then(agB64).then(function(d){if(AG&&AG.n===n)agDir({formato:AG.f,datos:d},n)},function(){if(AG&&AG.n===n)agIr({v:'formato',err:'No pudimos abrir esa foto. Sacale otra y probá de nuevo.'})});
+}
+function agDir(en,n){
+  AG.en=en;agIr({v:'leyendo',err:''});
+  api('POST','/api/agentes/director',en).then(function(p){if(!AG||AG.n!==n)return;agIr({plan:p,v:p.brick.hay||p.legacy.hay?'reparto':'nada'})},
+   function(e){if(!AG||AG.n!==n)return;if(e.status===409&&e.data&&e.data.formato){agIr({m:e.data.formato,v:'aviso'});return}agIr({v:en.formato==='voz'?'voz':'formato',err:e.message})});
+}
+function agOk(){
+  var n=++AG.n,p=AG.plan,qs=['brick','legacy'].filter(function(q){return p[q].hay}),mal=[],bien=[];
+  agIr({v:'trabajando',err:'',st_brick:'',st_legacy:''});
+  Promise.all(qs.map(function(q){return api('POST','/api/agentes/'+q,Object.assign({tarea:p[q].tarea},AG.en)).then(function(r){if(AG&&AG.n===n){AG['st_'+q]='Terminó';agDraw()}bien.push([q,r.items||[]])},function(e){if(AG&&AG.n===n){AG['st_'+q]='Tuvo un problema';agDraw()}mal.push([q,e.message])})})).then(function(){
+    if(!AG||AG.n!==n)return;
+    if(!bien.length){agIr({v:'reparto',err:mal[0][1]});return}
+    bien.sort(function(a,b){return a[0]<b[0]?-1:1});var res=agApply(bien);
+    if(!res){agIr({v:'formato',err:'Ese patrimonio ya no está disponible. No cargué nada.'});return}
+    agIr({res:res,desh:false,v:'listo',err:mal.length?(mal[0][0]==='brick'?'Brick':'Legacy')+' no pudo terminar: '+mal[0][1]:''});renderView();
+  });
+}
+function agNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+function agIgual(k,a,b){if(agNorm(nameOf(a))===agNorm(nameOf(b)))return true;return k==='a'&&!!(a.tit&&b.tit&&agNorm(a.tit.finca)&&agNorm(a.tit.finca)===agNorm(b.tit.finca)&&agNorm(a.tit.distrito)===agNorm(b.tit.distrito))}
+var AGN={brick:'Brick',legacy:'Legacy'};
+function agApply(bien){
+  if(S.pid!==AG.pid||!DB[AG.pid]||DB[AG.pid].baja)return null;
+  var p=P(),t0=Date.now(),i=0,res=[],F=AGF[AG.f],pre={a:'n',l:'n',y:'y',h:'h',w:'w'};
+  log('El Director leyó '+F.un+' y repartió el trabajo a '+bien.map(function(b){return AGN[b[0]]}).join(' y '));
+  bien.forEach(function(b){b[1].forEach(function(x){
+    var k=x.k,l,r;if(!pre[k])return;l=listFor(k);r={q:b[0],k:k,it:x.it,falta:x.falta.slice(),notas:x.notas||[]};
+    if(l.some(function(o){return agIgual(k,o,x.it)})||(p.agp||[]).some(function(o){return o.k===k&&agIgual(k,o.it,x.it)})){r.t='ya';res.push(r);return}
+    if(x.it.cur!==undefined&&x.it.cur&&!CURS[x.it.cur]){x.it.cur='';r.falta.push('moneda')}
+    if(k==='h'&&!r.falta.length){var su=0;heirs().forEach(function(o){su+=o.pct||0});if(su+x.it.pct>100.0001)r.falta.push('corregir el porcentaje (la suma pasa de 100 %)')}
+    var id=pre[k]+(t0+(i++));
+    if(r.falta.length){r.t='pe';r.pid='q'+id;(p.agp||(p.agp=[])).push({id:r.pid,name:nameOf(x.it),k:k,it:x.it,falta:r.falta,q:b[0]});log(AGN[b[0]]+' encontró «'+nameOf(x.it)+'», pero falta: '+r.falta.join(', '))}
+    else{x.it.id=id;l.push(x.it);r.t='si';r.id=id;log(AGN[b[0]]+' cargó '+LBL[k]+' «'+nameOf(x.it)+'»')}
+    res.push(r);
+  })});
+  saveData();return res;
+}
+function agUndo(){
+  var p=P(),n=0;if(S.pid!==AG.pid)return;
+  AG.res.forEach(function(r){
+    if(r.t==='si'){var l=listFor(r.k),i=l.findIndex(function(o){return o.id===r.id});if(i>-1){l.splice(i,1);n++}}
+    if(r.t==='pe'){var c=(p.agp||[]).length;p.agp=(p.agp||[]).filter(function(o){return o.id!==r.pid});if(p.agp.length<c)n++}
+  });
+  log('Deshizo lo que cargaron los agentes ('+n+(n===1?' dato':' datos')+')');saveData();agIr({desh:true,res:[],err:''});renderView();
+}
+/* Voz del usuario: el navegador la pasa a texto y el usuario la revisa antes de mandarla */
+function agMicOff(){if(AG&&AG.rec){var r=AG.rec;AG.rec=null;AG.mic=false;try{r.stop()}catch(x){}}}
+function agMic(){
+  var R=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!R){agIr({v:'voz',mic:false,nomic:'Este navegador no sabe escuchar. Escribilo acá, o abrí la app en Chrome.'});return}
+  var r=new R(),base=AG.txt?AG.txt.trim()+' ':'',fin='';r.lang='es-PY';r.continuous=true;r.interimResults=true;
+  r.onresult=function(e){if(!AG||AG.rec!==r)return;var f='',p='';for(var i=0;i<e.results.length;i++){if(e.results[i].isFinal)f+=e.results[i][0].transcript+' ';else p+=e.results[i][0].transcript}fin=f;AG.txt=(base+f+p).replace(/\s+/g,' ').slice(0,8000);var t=$('#ag-txt');if(t){t.value=AG.txt;t.scrollTop=t.scrollHeight}};
+  r.onerror=function(e){if(!AG||AG.rec!==r)return;AG.rec=null;var q=e.error;if(q==='no-speech'||q==='aborted'){agIr({mic:false});return}
+    agIr({mic:false,nomic:q==='not-allowed'||q==='service-not-allowed'?'No me diste permiso para usar el micrófono. Permitilo en el navegador, o escribilo acá.':'No pude escucharte. Escribilo acá.'})};
+  r.onend=function(){if(!AG||AG.rec!==r)return;AG.rec=null;agIr({mic:false})};
+  AG.rec=r;AG.mic=true;AG.nomic='';agIr({v:'voz',err:''});
+  try{r.start()}catch(x){AG.rec=null;agIr({mic:false,nomic:'No pude escucharte. Escribilo acá.'})}
+}
+function agAct(a,v,id){
+  if(a==='agopen'){agOpen();return}
+  if(a==='agnew'){var nm=$('#f-name');if(nm&&!nm.value.trim()){bad('name','Primero escribí el nombre.');nm.focus();return}S.agNew=1;$('#mf').requestSubmit();S.agNew=0;return}
+  if(a==='agcomp'){agComp(id);return}if(a==='agdesc'){agDesc(id);return}
+  if(!AG)return;
+  if(a==='agclose'){agClose();try{if(history.state&&history.state.ag)history.back()}catch(x){}return}
+  if(a==='agoir'){agOir(v);return}
+  if(a==='agfmt'){agIr({f:v,err:''});var b=document.querySelector('#ag [data-act=agfmt][data-v='+v+']');if(b)b.focus({preventScroll:true});return}
+  if(a==='agsend'){if(AG.f==='voz'){agCalla();AG.txt='';agMic()}else $('#ag-file').click();return}
+  if(a==='agcambia'){AG.f=AG.m;agProc();return}
+  if(a==='agotro'){AG.file=null;agIr({v:'formato',m:''});$('#ag-file').click();return}
+  if(a==='agmic'){agMic();return}if(a==='agmicoff'){agMicOff();agIr({mic:false});return}
+  if(a==='agtxt'){var t=(AG.txt||'').trim();if(t.length<3){agIr({err:'Todavía no hay nada escrito.'});return}agDir({formato:'voz',texto:t},++AG.n);return}
+  if(a==='agok'){agOk();return}if(a==='agundo'){agUndo();return}
+  if(a==='agvolver'){agMicOff();AG.n++;agIr({v:'formato',f:'',m:'',en:null,file:null,plan:null,err:'',txt:'',mic:false,nomic:''});return}
+}
+/* Testamentos: qué dejó escrito quién y dónde está guardado */
+function openTest(id,pre){
+  var it=id?tests().find(function(x){return x.id===id}):null,d=it||Object.assign({name:'',persona:'',fecha:'',donde:'',benef:'',deja:''},pre||{});
+  showModal((it?'Editar':'Nuevo')+' testamento','<div class="frm">'+ffld('name','Nombre',finp('name','text',d.name,'maxlength="80" placeholder="Ej.: Testamento de papá"'),'full')+
+   ffld('persona','¿De quién es?',finp('persona','text',d.persona,'maxlength="80"'))+ffld('fecha','Fecha (opcional)',finp('fecha','date',d.fecha))+
+   ffld('donde','¿Dónde está guardado? (opcional)',finp('donde','text',d.donde,'maxlength="120" placeholder="Ej.: Escribanía Gómez, Luque"'),'full')+
+   ffld('benef','¿A quiénes les deja? (opcional)',finp('benef','text',d.benef,'maxlength="200"'),'full')+
+   ffld('deja','¿Qué deja? (opcional)','<textarea class="inp" id="f-deja" maxlength="600" rows="4">'+esc(d.deja)+'</textarea>','full')+'</div>','Testamento');
+  $('#mf').addEventListener('submit',function(e){
+    e.preventDefault();clearErr();var ok=true;if(!gv('name'))ok=bad('name','Escribí un nombre.');if(!gv('persona'))ok=bad('persona','Escribí de quién es.');if(!ok)return;
+    var o={id:it?it.id:'w'+Date.now(),name:gv('name'),persona:gv('persona'),fecha:gv('fecha'),donde:gv('donde'),benef:gv('benef'),deja:gv('deja')};
+    if(it)tests()[tests().indexOf(it)]=o;else tests().push(o);
+    log((it?'Modificó':'Registró')+' el testamento «'+o.name+'»');closeModal();toast('Testamento guardado');renderView();
+  });
+}
+function testList(){return tests().length?'<ul class="ps-list">'+tests().map(function(x){return psRow({name:x.name,sub:'De '+esc(x.persona||'—')+(x.fecha?' · '+fdate(x.fecha):'')+(x.donde?' · Guardado en: '+esc(x.donde):'')+(x.benef?'<br>Les deja a: '+esc(x.benef):'')+(x.deja?'<br>'+esc(x.deja):''),acts:canW()?actBtns('w',x.id,x.name):''})}).join('')+'</ul>':''}
+
 /* ---------- Eventos ---------- */
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-act]'),a=t&&t.getAttribute('data-act');
@@ -3749,6 +3991,7 @@ document.addEventListener('click',function(e){
   var v=t.getAttribute('data-v'),k=t.getAttribute('data-k'),id=t.getAttribute('data-id');
   if(S.sup&&SUPNO[a]){toast('Como supervisor podés corregir los datos, pero no hacer esto por el usuario.');return}
   if((WR[a]||a==='delok')&&!canW()){toast('Tu rol no permite modificar datos');return}
+  if(a.slice(0,2)==='ag'){agAct(a,v,id);return}
   if(a==='mclose'){if(e.target===t)closeModal();return}
   if(a==='install'){e.preventDefault();openInstall();return}
   if(a==='modinst'){doInst(+v,t);return}

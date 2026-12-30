@@ -125,3 +125,11 @@ CREATE TABLE IF NOT EXISTS org_modulos (
   actualizado_por VARCHAR(200)  NULL,
   CONSTRAINT fk_om_org FOREIGN KEY (org_id) REFERENCES organizaciones(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Cuántas consultas hizo cada usuario a los agentes por día (tope de gasto). No guarda documentos ni respuestas.
+CREATE TABLE IF NOT EXISTS agentes_uso (
+  usuario_id    VARCHAR(40)   NOT NULL,
+  dia           CHAR(10)      NOT NULL,
+  n             INT           NOT NULL DEFAULT 0,
+  PRIMARY KEY (usuario_id, dia)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

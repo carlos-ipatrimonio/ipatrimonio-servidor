@@ -8,6 +8,7 @@ const zlib = require('zlib');
 const { createSeo } = require('./seo');
 const { traerBcp, BCP_URL } = require('./bcp');
 const { describir } = require('./cambios');
+const { createAgentes } = require('./agentes');
 
 const ROLES = ['Administrador', 'Analista', 'Lector', 'Auditor'];
 const WRITE_ROLES = new Set(['Administrador', 'Analista']);
@@ -54,7 +55,7 @@ const fail = (s, m, x) => { throw new HttpError(s, m, x); };
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
-  '.webmanifest': 'application/manifest+json' };
+  '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg' };
 
 function createApp(cfg, db, log = console) {
   const seo = createSeo(cfg);
@@ -72,6 +73,7 @@ function createApp(cfg, db, log = console) {
   // Cotización del BCP: se guarda 30 minutos para no consultar al banco en cada clic.
   const bcpCfg = Object.assign({ url: (cfg.env && cfg.env.BCP_URL) || BCP_URL }, cfg.bcp || {});
   let bcpCache = null;
+  const agentes = createAgentes(cfg.env, cfg.agentes, log);
   const domains = (cfg.allowedDomains || []).map(d => d.toLowerCase());
   // Supervisores: correos (variable SUPERVISORES) que pueden VER todas las cuentas y corregir sus datos.
   // Nunca actúan como el usuario: cada cambio queda en el historial a nombre del supervisor.
@@ -85,7 +87,7 @@ function createApp(cfg, db, log = console) {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'same-origin');
     res.setHeader('X-Frame-Options', 'DENY');
-    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(self), geolocation=()');
     if (secureCookie) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
     if (extra) Object.keys(extra).forEach(k => res.setHeader(k, extra[k]));
   }
@@ -213,6 +215,29 @@ function createApp(cfg, db, log = console) {
   function needWrite(u) { if (!WRITE_ROLES.has(u.role)) fail(403, 'Su rol no permite modificar datos.'); }
   function needAdmin(u) { if (u.role !== 'Administrador') fail(403, 'Solo un administrador puede hacer esto.'); }
 
+  // ---------- Agentes: Director, Brick y Legacy ----------
+  // Cada consulta cuesta dinero y el registro es abierto: hay un tope por persona y otro para toda la app, por día.
+  async function gastarConsulta(u) {
+    const dia = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10); // día de Paraguay (UTC-3)
+    const mio = await db.get('SELECT n FROM agentes_uso WHERE usuario_id=? AND dia=?', [u.id, dia]);
+    if (mio && Number(mio.n) >= agentes.cfg.porUsuario) fail(429, 'Hoy ya usaste los agentes muchas veces. Mañana podés seguir.');
+    const todos = await db.get('SELECT SUM(n) AS n FROM agentes_uso WHERE dia=?', [dia]);
+    if (todos && Number(todos.n) >= agentes.cfg.total) fail(429, 'Hoy los agentes ya trabajaron el máximo. Mañana siguen.');
+    const sumar = () => db.run('UPDATE agentes_uso SET n=n+1 WHERE usuario_id=? AND dia=?', [u.id, dia]);
+    if ((await sumar()).changes) return;
+    try { await db.run('INSERT INTO agentes_uso (usuario_id, dia, n) VALUES (?,?,1)', [u.id, dia]); } catch (e) { await sumar(); }
+  }
+  const agente = quien => async (req, res, b, u) => {
+    needWrite(u);
+    if (!agentes.cfg.activo) fail(503, 'Los agentes todavía no están conectados.', { conectado: false });
+    const en = agentes.entrada(b);
+    if (en.error) fail(en.status, en.error, en.formato ? { formato: en.formato } : undefined);
+    await gastarConsulta(u);
+    const r = await agentes.preguntar(quien, en, b.tarea);
+    if (r.error) fail(r.status, r.error);
+    return r.ok;
+  };
+
   // ---------- Tipos de cambio de la organización ----------
   const TC_FUENTES = ['BCP', 'Banco', 'Casa de cambios', 'Manual', 'Otra', 'Valor anterior'];
   const TC_AVISO = 7; // días por defecto para avisar que un tipo de cambio quedó viejo
@@ -275,7 +300,7 @@ function createApp(cfg, db, log = console) {
   }
 
   const routes = {
-    'GET /api/config': async () => ({ google: !!google, registro: allowSignup, solo: !!cfg.soloDiagnostico }),
+    'GET /api/config': async () => ({ google: !!google, registro: allowSignup, solo: !!cfg.soloDiagnostico, agentes: agentes.cfg.activo, agentesPrueba: agentes.cfg.prueba }),
 
     'POST /api/auth/register': async (req, res, b) => {
       if (!allowSignup) fail(403, 'El registro de cuentas nuevas está cerrado. Pida acceso a un administrador.');
@@ -561,6 +586,10 @@ function createApp(cfg, db, log = console) {
       return { ok: true };
     },
 
+    'POST /api/agentes/director': agente('director'),
+    'POST /api/agentes/brick': agente('brick'),
+    'POST /api/agentes/legacy': agente('legacy'),
+
     'POST /api/borrar-todo': async (req, res, b, u) => {
       needAdmin(u);
       if (String(b.confirmar || '').toUpperCase() !== 'BORRAR') fail(400, 'Escriba BORRAR para confirmar.');
@@ -645,6 +674,18 @@ function createApp(cfg, db, log = console) {
         'Cache-Control': isHtml || file.endsWith('sw.js') ? 'no-cache' : 'public, max-age=86400',
         'Content-Security-Policy': CSP_APP
       });
+      if (ext === '.mp3') { // Safari (iPhone) solo reproduce audio si el servidor sabe mandar una parte del archivo
+        res.setHeader('Accept-Ranges', 'bytes');
+        const g = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+        if (g && (g[1] || g[2])) {
+          const ini = g[1] ? +g[1] : Math.max(0, st.size - +g[2]), fin = g[1] && g[2] ? Math.min(+g[2], st.size - 1) : st.size - 1;
+          if (ini > fin) { res.setHeader('Content-Range', 'bytes */' + st.size); res.writeHead(416); return res.end(); }
+          res.setHeader('Content-Range', 'bytes ' + ini + '-' + fin + '/' + st.size); res.setHeader('Content-Length', fin - ini + 1);
+          res.writeHead(206);
+          return req.method === 'HEAD' ? res.end() : fs.createReadStream(file, { start: ini, end: fin }).pipe(res);
+        }
+        res.setHeader('Content-Length', st.size);
+      }
       res.writeHead(200);
       if (req.method === 'HEAD') return res.end();
       fs.createReadStream(file).pipe(res);

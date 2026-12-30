@@ -5,12 +5,13 @@ const LISTAS = {
   assets: 'el bien', liabs: 'la deuda', flows: 'el movimiento de caja', risks: 'el riesgo', reg: 'la regalía', heirs: 'al beneficiario',
   goals: 'la meta', road: 'el paso de la hoja de ruta', gov: 'el elemento de gobernanza', links: 'la relación de titularidad', ents: 'la entidad',
   pj: 'la persona jurídica', seg: 'el seguro o acción', obl: 'la obligación', figs: 'la figura jurídica', cobj: 'el objetivo propio',
-  taxops: 'la operación', nego: 'la propuesta a un acreedor', holds: 'el holding'
+  taxops: 'la operación', nego: 'la propuesta a un acreedor', holds: 'el holding', tests: 'el testamento', agp: 'el dato pendiente de los agentes'
 };
-const CLAVE = { a: 'assets', l: 'liabs', f: 'flows', r: 'risks', y: 'reg', h: 'heirs', g: 'goals', m: 'road', v: 'gov', j: 'pj', s: 'seg', o: 'obl', x: 'figs', c: 'cobj', t: 'taxops' };
+const CLAVE = { a: 'assets', l: 'liabs', f: 'flows', r: 'risks', y: 'reg', h: 'heirs', g: 'goals', m: 'road', v: 'gov', j: 'pj', s: 'seg', o: 'obl', x: 'figs', c: 'cobj', t: 'taxops', w: 'tests' };
 const CAMPOS = { name: 'nombre', value: 'monto', cur: 'moneda', pct: 'porcentaje', owner: 'titular', cat: 'categoría', country: 'país', lug: 'lugares y porcentajes',
   emo: 'valor emocional', balance: 'saldo', rate: 'tasa', end: 'vencimiento', creditor: 'acreedor', guarantee: 'garantía', amount: 'monto', type: 'tipo',
-  compra: 'valor de compra', anio: 'año de compra', renta: 'renta mensual', socs: 'sociedades', capital: 'capital', prima: 'prima', benef: 'beneficiario' };
+  compra: 'valor de compra', anio: 'año de compra', renta: 'renta mensual', socs: 'sociedades', capital: 'capital', prima: 'prima', benef: 'beneficiario',
+  persona: 'persona', donde: 'dónde está guardado', deja: 'qué deja' };
 const GENERAL = { name: 'el nombre del patrimonio', caso: 'el tipo de caso', objetivo: 'el objetivo principal', proposito: 'el propósito', fam: 'los datos familiares',
   plan: 'la proyección', estr: 'los ajustes de la estrategia', vehicles: 'los vehículos jurídicos', pais: 'el país', moneda: 'la moneda base' };
 const LUGAR = { per: 'a su nombre', soc: 'sociedad', fid: 'fideicomiso', suc: 'en sucesión' };
