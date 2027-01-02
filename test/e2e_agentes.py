@@ -30,7 +30,7 @@ errors = []
 def pagina(br, w, h, u=URL):
     cx = br.new_context(viewport={'width': w, 'height': h}, color_scheme='light', service_workers='block'); pg = cx.new_page()
     pg.on('console', lambda m: m.type == 'error' and 'status of 4' not in m.text and 'fonts.g' not in m.text + str(m.location) and errors.append(m.text)); pg.on('pageerror', lambda e: errors.append(str(e)))
-    pg.add_init_script("(()=>{const A=window.Audio;window.__dijo=[];window.Audio=function(u){const a=window.__au=new A(u);a.addEventListener('playing',()=>{__dijo.push(a.src.split('/').pop().replace('.mp3',''));a.playbackRate=window.__vel||1});return a};if(sessionStorage.voz==='no'){delete window.SpeechRecognition;window.SpeechRecognition=window.webkitSpeechRecognition=undefined}else{window.SpeechRecognition=function(){const t=this;t.start=()=>setTimeout(()=>t.onresult({results:[Object.assign([{transcript:'mi papá dejó una casa en Luque'}],{isFinal:true})]}),100);t.stop=()=>t.onend&&t.onend()}}})()")
+    pg.add_init_script("(()=>{const A=window.Audio;window.__dijo=[];window.Audio=function(u){const a=window.__au=new A(u);a.addEventListener('playing',()=>{__dijo.push(a.src.split('/').pop().split('.mp3')[0]);a.playbackRate=window.__vel||1});return a};if(sessionStorage.voz==='no'){delete window.SpeechRecognition;window.SpeechRecognition=window.webkitSpeechRecognition=undefined}else{window.SpeechRecognition=function(){const t=this;t.start=()=>setTimeout(()=>t.onresult({results:[Object.assign([{transcript:'mi papá dejó una casa en Luque'}],{isFinal:true})]}),100);t.stop=()=>t.onend&&t.onend()}}})()")
     pg.calls = []; pg.on('request', lambda r: '/api/agentes/' in r.url and pg.calls.append((r.url.split('/')[-1], json.loads(r.post_data)['formato'])))
     pg.goto(u); pg.wait_for_timeout(500); return pg
 def shot(pg, n):
@@ -89,10 +89,10 @@ def recorrido(br, w, h, n):
     A(pg, 'agclose').click(); pg.wait_for_timeout(300); check(not pg.locator('#ag').count() and pg.locator('main [data-act=agopen]:visible').count() == 1, 'vuelve a El diagnóstico, con el botón'); shot(pg, n + '-8-diagnostico')
     def pasar():
         pg.locator('main [data-act=agopen]:visible').click(); A(pg, 'agfmt', '[data-v=pdf]').click(); adjuntar(pg, pdf); A(pg, 'agok').click(); A(pg, 'agvolver').wait_for(); pg.locator('#ag h1:has-text("Listo"),#ag h1:has-text("No hubo")').wait_for()
-    pasar(); A(pg, 'agcomp').first.click(); pg.wait_for_timeout(300)
-    check(pg.input_value('#f-name') == 'Terreno en Areguá' and pg.input_value('#f-owner') == 'Ramón Benítez' and 'Falta: valor' in pg.locator('#mf').inner_text(), '«Completar» abre el formulario ya escrito'); shot(pg, n + '-9-completar')
+    pasar(); check(set(A(pg, 'agcomp').all_inner_texts()) == {'Editar'}, 'el botón de lo que falta dice Editar'); A(pg, 'agcomp').first.click(); pg.wait_for_timeout(300)
+    check(pg.input_value('#f-name') == 'Terreno en Areguá' and pg.input_value('#f-owner') == 'Ramón Benítez' and 'Falta: valor' in pg.locator('#mf').inner_text(), '«Editar» abre el formulario ya escrito'); shot(pg, n + '-9-completar')
     pg.fill('#f-value', '120000000'); pg.locator('#mf [type=submit]').click(); pg.wait_for_timeout(1200); d = datos(N)
-    check(len(d['assets']) == 2 and len(d['agp']) == 1, 'al guardar sale de pendientes'); check('Falta un dato para terminar' in pg.locator('main').inner_text() and pg.evaluate('document.documentElement.scrollWidth') <= w, 'el pendiente se ve en El diagnóstico'); shot(pg, n + '-10-pendiente')
+    check(len(d['assets']) == 2 and len(d['agp']) == 1, 'al guardar sale de pendientes'); check(pg.locator('.ag-pen [data-act=agcomp]').inner_text() == 'Editar' and 'Falta un dato para terminar' in pg.locator('main').inner_text() and pg.evaluate('document.documentElement.scrollWidth') <= w, 'el pendiente se ve en El diagnóstico'); shot(pg, n + '-10-pendiente')
     pasar(); x = pg.locator('#ag').inner_text(); check('No hubo nada nuevo' in x and x.count('No lo repetí') == 6, 'mandar lo mismo no duplica'); A(pg, 'agclose').click()
     pg.wait_for_timeout(900); d = datos(N); check(len(d['assets']) == 2 and len(d['heirs']) == 2 and len(d['tests']) == 1, 'sigue sin duplicados')
     # 8. testamento editable
@@ -116,6 +116,35 @@ try:
     pg.evaluate("sessionStorage.voz='no'"); pg.reload(); pg.wait_for_timeout(900); abrir(); A(pg, 'agfmt', '[data-v=voz]').click(); A(pg, 'agsend').click(); check('Este navegador no sabe escuchar' in pg.locator('#ag').inner_text() and pg.locator('#ag-txt').is_editable(), 'si el navegador no escucha, deja escribir')
     pg.go_back(); pg.wait_for_timeout(300); check(not pg.locator('#ag').count(), 'el botón Atrás cierra la pantalla')
     n0 = len(pg.evaluate('__dijo')); abrir(); pg.wait_for_timeout(300); A(pg, 'agvoz').click(); A(pg, 'agfmt', '[data-v=imagen]').click(); pg.wait_for_timeout(600); check(pg.evaluate('__au.paused') and len(pg.evaluate('__dijo')) == n0 + 1, 'si toca «Parar», no vuelven a hablar solos'); A(pg, 'agclose').click()
+    print('Manual'); abrir()
+    for w in (390, 800, 1366):
+        pg.set_viewport_size({'width': w, 'height': 844}); pg.wait_for_timeout(150); b = A(pg, 'agsend').bounding_box(); check(sin_desborde(pg) and A(pg, 'agfmt').count() == 4 and b['y'] + b['height'] <= 844, 'cuatro opciones y el botón a la vista en %d px' % w); shot(pg, 'Manual-0-%d' % w)
+    pg.set_viewport_size({'width': 390, 'height': 844}); A(pg, 'agfmt', '[data-v=manual]').click(); check(A(pg, 'agsend').inner_text() == 'Escribir', 'el botón cambia a Escribir'); pg.wait_for_timeout(500); A(pg, 'agsend').click(); pg.wait_for_timeout(400); k = pg.evaluate('__dijo'); check(k.count('d-manual') == 1, 'el Director lo dice una sola vez')
+    A(pg, 'agtxt').click(); check('Todavía no hay nada escrito' in pg.locator('#ag').inner_text(), 'vacío no se manda'); pg.fill('#ag-txt', 'Tengo una casa en Luque'); shot(pg, 'Manual-1'); m = len(pg.calls); A(pg, 'agtxt').click(); pg.locator('#ag h1', has_text='Así reparto').wait_for(); check(pg.calls[m:] == [('director', 'manual')] and 'Recibí lo que escribiste' in pg.locator('#ag').inner_text(), 'manda lo escrito al Director'); A(pg, 'agok').click(); pg.locator('#ag h1:has-text("No hubo"),#ag h1:has-text("Listo")').wait_for(); check(pg.calls[-1][1] == 'manual', 'y los agentes trabajan con eso'); A(pg, 'agclose').click()
+    print('Valor sentimental'); pg.evaluate("location.hash='diagnostico'"); pg.wait_for_timeout(300); pg.locator('main [data-act=new][data-k=a]:visible').first.click(); pg.wait_for_timeout(150)
+    check('vale para vos' not in pg.locator('#mf').inner_text() and pg.locator('#f-emov').is_visible(), 'el formulario dice Valor sentimental y deja escribirlo')
+    for k, v in (('name', 'Reloj del abuelo'), ('value', '3000000'), ('owner', 'Ana'), ('emov', '-5')): pg.fill('#f-' + k, v)
+    pg.locator('#mf [type=submit]').click(); check('mayor que cero' in pg.locator('#e-emov').inner_text(), 'no acepta un valor negativo'); pg.fill('#f-emov', '50000000'); pg.select_option('#f-emo', 'Alto'); pg.locator('#f-emov').scroll_into_view_if_needed(); shot(pg, 'Sent-1')
+    pg.locator('#mf [type=submit]').click(); pg.wait_for_timeout(1200); N = 'P Computadora'; x = [i for i in datos(N)['assets'] if i['name'] == 'Reloj del abuelo'][0]; check(x['emov'] == 50000000 and x['emo'] == 'Alto' and x['value'] == 3000000, 'se guarda en la base, aparte del valor en plata')
+    pg.locator('[data-act=glo][data-v=per]:visible').first.click(); pg.wait_for_timeout(300); t = pg.locator('.gl-pi').inner_text(); check('50.000.000 · Alto' in t and 'Valor sentimental' in t, 'se ve en la ficha del bien'); r = pg.locator('.gl-r', has_text='Reloj del abuelo'); r.scroll_into_view_if_needed(); shot(pg, 'Sent-2')
+    r.locator('[data-act=edit]').click(); pg.wait_for_timeout(150); check(pg.input_value('#f-emov') == '50000000', 'al corregir, el dato sigue ahí'); pg.fill('#f-emov', ''); pg.locator('#mf [type=submit]').click(); pg.wait_for_timeout(1200); check('emov' not in [i for i in datos(N)['assets'] if i['name'] == 'Reloj del abuelo'][0], 'y se puede borrar')
+    print('Botón fijo'); F = pg.locator('[data-act=agopen]:visible')
+    for w, h in ((390, 844), (1366, 820)):
+        pg.set_viewport_size({'width': w, 'height': h}); mal = []
+        for v in ('dashboard', 'diagnostico', 'objetivos', 'estructuracion', 'financiero', 'gobernanza', 'informes', 'altasbajas'):
+            pg.evaluate("v=>{location.hash=v}", v); pg.wait_for_timeout(350); pg.evaluate('scrollTo(0,0)'); n_ = F.count(); y0 = F.first.bounding_box()['y'] if n_ else -1; shot(pg, 'Fijo-%s-%d' % (v, w))
+            pg.evaluate('scrollTo(0,60)'); pg.wait_for_timeout(60); dy = pg.evaluate('scrollY'); y1 = F.first.bounding_box()['y'] if n_ else -1
+            if n_ != 1 or y0 > h or abs(y0 - dy - y1) > 1 or pg.evaluate('document.documentElement.scrollWidth') > w: mal.append((v, n_, y0, y1, dy))
+        check(not mal, 'hay un solo botón en cada una de las ocho pantallas, a la vista, y no flota (%d px) %s' % (w, mal or ''))
+    pg.evaluate("location.hash='altasbajas'"); pg.wait_for_timeout(300); F.click(); pg.wait_for_timeout(200); check(pg.locator('#ag h1').inner_text() == '¿Qué me vas a mandar?', 'abre los agentes desde otra pantalla'); A(pg, 'agclose').click(); pg.wait_for_timeout(300); check(pg.evaluate('location.hash') == '#altasbajas', '«Volver» deja donde estaba')
+    F.click(); A(pg, 'agfmt', '[data-v=pdf]').click(); adjuntar(pg, pdf); A(pg, 'agok').click(); pg.locator('#ag h1:has-text("No hubo"),#ag h1:has-text("Listo")').wait_for(); A(pg, 'agclose').click(); pg.wait_for_timeout(400); check(pg.evaluate('location.hash') == '#diagnostico' and not pg.locator('#ag').count(), '«Ver mi patrimonio» lleva a El diagnóstico')
+    print('Pantallas livianas'); TX = "()=>{const m=document.querySelector('main').cloneNode(true);m.querySelectorAll('.ali,.pl>summary,svg').forEach(e=>e.remove());return m.textContent.replace(/\\s+/g,' ').trim()}"
+    pg.set_viewport_size({'width': 390, 'height': 844})
+    for v in ('objetivos', 'financiero', 'gobernanza', 'altasbajas'):
+        pg.evaluate("v=>{location.hash=v}", v); pg.wait_for_timeout(350); a_, h_ = pg.evaluate(TX), pg.evaluate("document.querySelector('main').scrollHeight"); pg.locator('[data-act=vertodo]').click(); pg.wait_for_timeout(200)
+        b_, k_ = pg.evaluate(TX), pg.evaluate("document.querySelector('main').scrollHeight"); pg.locator('[data-act=vertodo]').click(); pg.wait_for_timeout(200); check(a_ == b_ and h_ < k_ * .75, '%s: mismos datos en menos espacio (%d en vez de %d)' % (v, h_, k_))
+    pg.evaluate("location.hash='objetivos'"); pg.wait_for_timeout(300); pg.locator('.card > .pl > summary').nth(1).click(); pg.wait_for_timeout(250); check(pg.locator('.card > .pl[open]').count() == 1, 'tocar un título abre sus datos')
+    pg.evaluate("location.hash='informes'"); pg.wait_for_timeout(300); pg.evaluate("location.hash='objetivos'"); pg.wait_for_timeout(300); check(pg.locator('.card > .pl[open]').count() == 1, 'y queda abierto al volver')
     print('Sin conectar')
     pg = pagina(br, 390, 844, SIN); cuenta(pg, 'Sinclave'); pg.fill('#f-name', 'P sin'); pg.locator('#mf [data-act=agnew]').click(); pg.wait_for_timeout(300); A(pg, 'agfmt', '[data-v=pdf]').click()
     check('Todavía no estamos conectados' in pg.locator('#ag').inner_text() and A(pg, 'agsend').is_disabled(), 'avisa que falta conectar y no deja mandar'); shot(pg, 'Sin-conectar')

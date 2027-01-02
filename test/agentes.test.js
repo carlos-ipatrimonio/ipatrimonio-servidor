@@ -78,6 +78,12 @@ test('la voz llega como texto y no puede cerrar su propia marca', async () => {
   assert.strictEqual(ia.estado.pedidos[0].b.messages[0].content[0].text.match(/<\/lo_que_dijo_el_usuario>/g).length, 1);
   assert.strictEqual((await req(con, j, 'POST', '/api/agentes/director', { formato: 'voz', texto: ' ' })).status, 400);
 });
+test('manual: lo escrito llega igual que la voz', async () => {
+  await db.run('DELETE FROM agentes_uso'); const j = await alta(con, 'escrito');
+  let r = await req(con, j, 'POST', '/api/agentes/director', { formato: 'manual', texto: 'Tengo una casa en Luque' });
+  assert.strictEqual(r.status, 200); assert.match(ia.estado.pedidos[0].b.messages[0].content[0].text, /Tengo una casa en Luque/);
+  r = await req(con, j, 'POST', '/api/agentes/brick', { formato: 'manual', texto: '' }); assert.strictEqual(r.status, 400); assert.match(r.body.error, /nada escrito/);
+});
 test('fallas de la IA: mensaje claro, sin mostrar la clave ni el documento', async () => {
   const j = await alta(con, 'seis'), pedir = () => req(con, j, 'POST', '/api/agentes/brick', { formato: 'pdf', datos: PDF });
   ia.estado.falla = { todos: { status: 401, cuerpo: { error: { type: 'authentication_error', message: 'invalid x-api-key' } } } };
@@ -131,6 +137,9 @@ test('el audio se entrega por partes (iPhone) y el micrófono está permitido so
   assert.strictEqual(r.status, 206); assert.strictEqual(r.headers.get('content-type'), 'audio/mpeg'); assert.strictEqual((await r.arrayBuffer()).byteLength, 2);
   r = await fetch(con.base + '/voces/d-hola.mp3', { headers: { range: 'bytes=999999999-' } }); assert.strictEqual(r.status, 416);
   r = await fetch(con.base + '/'); assert.match(r.headers.get('permissions-policy'), /microphone=\(self\)/);
+});
+test('la supervisión describe el valor sentimental', () => {
+  const b = { id: 'n1', name: 'Reloj' }; assert.ok(describir({ name: 'P', assets: [b] }, { name: 'P', assets: [Object.assign({ emov: 5000 }, b)] })[0].includes('valor sentimental: de vacío a'));
 });
 test('la supervisión describe los testamentos y los pendientes', () => {
   const x = describir({ name: 'P', tests: [], agp: [{ id: 'q1', name: 'Terreno' }] }, { name: 'P', tests: [{ id: 'w1', name: 'Testamento de Ramón' }], agp: [] });

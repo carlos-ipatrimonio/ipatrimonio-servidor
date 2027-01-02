@@ -6,11 +6,20 @@
 .app.simple #menufijo,.app.simple #menufijo-x{display:none}.app.simple .head .chip{display:none}.app.simple .top{flex-wrap:nowrap}@media (max-width:359px){.app.simple .avatar{display:none}.app.simple .top{gap:6px}.top-b{font-size:18px}}
 .mas-d>summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0}.mas-d>.frm{margin-top:8px}
 .brk{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:17px}
+/* Bloques que se abren al tocar el título */
+.ali{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--muted)}
+.pl{min-width:0}.pl>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px}.pl>summary::-webkit-details-marker{display:none}
+.pl>summary::after{content:'▾';flex:none;color:var(--gold);font-size:24px;line-height:1}.pl[open]>summary::after{content:'▴'}.pl>summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.pl>summary b{display:block;font-size:18px;line-height:1.25}.pl>summary small{display:block;font-size:14px;color:var(--muted);margin-top:2px}.pl[open]>.pl-c{padding-top:12px}
+.card.plc{display:block;align-self:start;width:100%;box-sizing:border-box;padding-top:8px;padding-bottom:8px}.card.plc:has(>.pl[open]){padding-bottom:18px}.stage-c>.pl>.pl-c{display:flex;flex-wrap:wrap;gap:16px 24px}.stage-c>.pl>.pl-c>*{flex:1 1 260px;min-width:0}
+.pl-i>summary,.pl-t>summary,.pl-n>summary{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 16px}.pl-n{grid-column:1/-1}.pl-n>.pl-c{display:grid;gap:14px}.exp-s.plc{padding-top:4px;padding-bottom:4px}
 /* Agentes: Director, Brick y Legacy */
 .ag-in{box-sizing:border-box;min-height:74px;border:2px solid #a03f26;border-radius:10px;padding:10px 20px 10px 14px;background:#f9ead6;color:#2b1712;font-family:var(--font-body);text-align:left;cursor:pointer;display:flex;align-items:center;gap:14px}
 .ag-in:hover{background:#f3dcc4}.ag-in b{display:block;font-size:18px;line-height:1.2;font-weight:700}.ag-in small{display:block;font-size:16px;line-height:1.25;margin-top:2px}
 .ag-fs{flex:none;display:flex}.ag-fs img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #fff;box-sizing:border-box}.ag-fs img+img{margin-left:-16px}
 .gl-ac{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}.gl-ac .btn-pri{min-height:56px}
+.ag-es{padding:16px max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px))}.ag-es:has(+.view [data-act=agopen]){display:none}
+@media (max-width:760px){.ag-es{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.ag-es .ag-in{width:100%}}@media print{.ag-es{display:none}}
 .ag-pen{margin:18px 0;border:2px solid #d9a441;border-radius:14px;background:#fdf6e6;color:#2b1712;padding:14px 16px}.ag-pen ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
 .ag-pen li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.ag-pen li span{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}.ag-pen .tools{margin:0}
 .ag-nw{margin-top:18px;display:grid;gap:8px;justify-items:start}
@@ -22,8 +31,8 @@
 .ag h1{margin:0;font:800 34px/1.08 var(--font-body);letter-spacing:-.02em;color:inherit}.ag h2{margin:0;font:800 28px/1.15 var(--font-body);letter-spacing:-.01em;color:inherit}.ag p{margin:0}
 .ag-c{width:100%;max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 .ag-f{width:100%;max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.ag-b{position:relative;min-height:112px;border:3px solid #dccfc7;border-radius:24px;padding:0 20px;background:#f6f1ed;color:#2b1712;text-align:left;display:flex;align-items:center;gap:18px;font-size:18px}
-.ag-b svg{flex:none;width:50px;height:50px}.ag-b .ok{display:none;width:34px;height:34px;margin-left:auto}.ag-b b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+.ag-b{position:relative;min-height:84px;border:3px solid #dccfc7;border-radius:24px;padding:0 20px;background:#f6f1ed;color:#2b1712;text-align:left;display:flex;align-items:center;gap:18px;font-size:18px}
+.ag-b svg{flex:none;width:44px;height:44px}.ag-b .ok{display:none;width:34px;height:34px;margin-left:auto}.ag-b b{display:block;font-size:26px;line-height:1.1;font-weight:800}
 .ag-b[aria-pressed=true]{background:#a03f26;border-color:#a03f26;color:#fff}.ag-b[aria-pressed=true] .ok{display:block}
 .ag-ab{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .ag-x{width:min(100%,420px);min-height:74px;border:0;border-radius:999px;padding:0 28px;background:#2b1712;color:#fff;font-size:23px;font-weight:800}
@@ -37,6 +46,7 @@
 .ag-m{width:min(56vw,220px);height:min(56vw,220px);border-radius:50%;background:#a03f26;color:#fff;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:24px;font-weight:800}.ag-m svg{width:90px;height:90px}
 .ag-m.on{animation:agl 1.6s ease-in-out infinite}@keyframes agl{50%{box-shadow:0 0 0 16px rgba(160,63,38,.16)}}@media (prefers-reduced-motion:reduce){.ag-m.on{animation:none}}
 .ag textarea{width:100%;min-height:130px;border:3px solid #dccfc7;border-radius:18px;padding:14px 16px;font:500 18px/1.4 var(--font-body);color:#2b1712;background:#fff}
+.ag textarea.gr{min-height:220px}
 .ag-r{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.ag-r .ag-x{width:auto;flex:1 1 220px;max-width:420px}
 .ag-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ag-l li{border-radius:18px;background:#f6f1ed;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
 .ag-l li>div{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}.ag-l b{font-size:19px}.ag-l small{display:block;font-size:16px;color:#5d4a43}.ag-l li.pe{background:#fdf6e6;border:2px solid #d9a441}
@@ -999,7 +1009,7 @@ function renderShell(){
   '<button class="btn btn-icon" data-act="theme" aria-label="Cambiar tema claro u oscuro">'+ic('sun')+'</button>')+
   '<div class="bell" style="position:relative"><button class="btn btn-icon bell" data-act="bell" aria-label="Notificaciones">'+ic('bell')+'<span class="badge" id="nb"></span></button><div class="drop right" id="ndrop" hidden></div></div>'+
   '<div class="avatar" title="'+esc(S.user.name+' · '+S.user.email+' · '+S.user.role)+'">'+esc(initials(S.user.name))+'</div></header>'+
-  demoBar()+'<main class="view" id="view"></main><footer class="mcf2"><img src="/multicont.png" width="40" height="40" alt="Logo de Multicont"><b>Un producto de Multicont</b></footer></div></div><div id="overlay"></div>';
+  demoBar()+agFijo()+'<main class="view" id="view"></main><footer class="mcf2"><img src="/multicont.png" width="40" height="40" alt="Logo de Multicont"><b>Un producto de Multicont</b></footer></div></div><div id="overlay"></div>';
   if($('#psel'))$('#psel').addEventListener('change',function(e){S.pid=e.target.value;S.sel=null;S.aq='';S.lq='';S.acat='todos';renderView()});
   $('#cursel').addEventListener('change',function(e){S.cur=e.target.value;renderView()});
   if($('#gs')){$('#gs').addEventListener('input',function(){doSearch()});$('#gs').addEventListener('focus',function(){doSearch()})}
@@ -1041,9 +1051,46 @@ function renderView(){
   if(S.view==='financiero'&&S.ftab==='proy'&&!locked(S.view)){drawProj();}
   if(S.view==='informes'&&S.itab==='evo'){drawEvo();}
   drawDash();
-  document.title='iPatrimonio';applyLocks();
+  document.title='iPatrimonio';applyLocks();alivia();
   window.scrollTo(0,0);
 }
+/* Pantallas más livianas: en los módulos cargados cada bloque muestra solo su título y se abre al tocarlo.
+   No se quita ningún dato. «Ver todo» vuelve a la pantalla completa; lo que se abre queda abierto al guardar un cambio.
+   Corre al final de renderView, con los gráficos ya dibujados a su ancho real. El supervisor ve todo, como antes. */
+var ALIV={objetivos:1,estructuracion:1,financiero:1,gobernanza:1,informes:1,altasbajas:1};
+try{S.verTodo=localStorage.getItem('ipatrimonio.vertodo')==='1'}catch(x){}
+function plegar(nodos,tit,pista,clave,cls){
+  var d=document.createElement('details');d.className='pl '+(cls||'');var A=S.abr||(S.abr={}),k=S.view+'|'+clave;d.open=!!A[k];
+  d.innerHTML='<summary><span><b>'+esc(tit)+'</b>'+(pista?'<small>'+esc(pista)+'</small>':'')+'</span></summary><div class="pl-c"></div>';
+  nodos[0].parentNode.insertBefore(d,nodos[0]);nodos.forEach(function(n){d.lastChild.appendChild(n)});
+  d.addEventListener('toggle',function(){A[k]=d.open;if(d.open&&d.querySelector('svg'))window.dispatchEvent(new Event('resize'))}); // los gráficos se redibujan con el ancho que les toca
+  return d;
+}
+function plegarCaja(c,tit,pista,clave){if(tit.el)tit.el.hidden=true;c.classList.add('plc');plegar([].slice.call(c.childNodes),tit.t,pista,clave)}
+function alivia(){
+  var v=$('#view');if(!simple()||!ALIV[S.view]||locked(S.view)||!v.querySelector('.card,.chips'))return;
+  var cab=v.querySelector('.head'),b=document.createElement('div');b.className='ali';
+  b.innerHTML='<button type="button" class="btn" data-act="vertodo" aria-pressed="'+!!S.verTodo+'">'+(S.verTodo?'Ver menos':'Ver todo abierto')+'</button>'+(S.verTodo?'':'<span>Tocá un título para ver sus datos.</span>');
+  if(cab)cab.after(b);if(S.verTodo)return;
+  var cel=window.innerWidth<=760,top=[].slice.call(v.children),on=v.querySelector('.chips .on'),tab=on?on.textContent.trim():'',lim=function(t){return t.trim().replace(/\s+/g,' ')};
+  var st=v.querySelector('.stage-c');if(st){var su=st.querySelector('.st-r .sub');plegarCaja(st,{t:'Datos de la etapa anterior y cierre'},su?lim(su.textContent):'','etapa')}
+  top.forEach(function(e){
+    if(e.classList.contains('intro'))plegar([e],'¿Para qué sirve esta pantalla?','','intro','pl-i');
+    if(cel&&e.classList.contains('chips')&&e.children.length>3){var o=e.querySelector('.on');plegar([e],o?'Estás en: '+o.textContent.trim():'Elegí una parte','Tocá para ver las otras '+(e.children.length-(o?1:0))+' partes','partes','pl-t').open=false}
+  });
+  if($('#tablero'))return; // la pestaña de gráficos queda a la vista
+  var g4=v.querySelector(':scope > .grid.g4');
+  if(cel&&g4&&g4.children.length>2){var rs=[].slice.call(g4.children,1);plegar(rs,'Ver '+rs.length+' números más','','numeros|'+tab,'pl-n')}
+  var cs=[].filter.call(v.querySelectorAll('.card:not(.kpi):not(.stage-c)'),function(c){return !c.parentNode.closest('.card,details')});
+  cs.forEach(function(c,i){
+    var h=c.querySelector('h2,.dh,h3');if(!h)return;var t=lim(h.textContent);
+    if(i||g4||(cel&&cs.length>1&&!c.querySelector('.exp-s')&&c.offsetHeight>900))plegarCaja(c,{t:t,el:h},'',tab+'|'+t);
+    else c.querySelectorAll('.exp-s').forEach(function(x){var q=x.querySelector('.tools b');if(q)plegarCaja(x,{t:q.textContent,el:q},'',tab+'|'+q.textContent)});
+  });
+  if(!v.querySelector('.pl:not(.pl-t):not(.pl-i)'))b.remove(); // no hay nada que abrir
+}
+window.addEventListener('beforeprint',function(){document.querySelectorAll('#view .pl:not([open])').forEach(function(d){d.open=true;d.dataset.imp=1})});
+window.addEventListener('afterprint',function(){document.querySelectorAll('#view .pl[data-imp]').forEach(function(d){d.open=false;delete d.dataset.imp})});
 function head(t,sub,extra){return '<div class="head"><div>'+(EB[t]&&!soloDiag()?'<div class="eyebrow">'+EB[t]+'</div>':'')+'<h1>'+esc(t)+'</h1><div class="sub">'+sub+'</div></div>'+(extra||'')+'</div>'}
 function sub(){return '<span>'+esc(P().name)+'</span><span class="chip">Caso '+esc(P().caso.toLowerCase())+'</span><span>Valores al '+hoyTxt()+'</span>'}
 var DISC='<div class="foot">Los cálculos y estimaciones son orientativos y no constituyen asesoramiento legal, tributario ni financiero. Los tipos de cambio son de ejemplo y se editan desde el ícono de moneda.</div>';
@@ -2005,7 +2052,7 @@ function vArq(){
   var tabs=[DTAB,['map','Mapa de titularidad'],['mul','Multiempresa'],['veh','Vehículos jurídicos'],['imp','Impacto tributario'],['suc','Sucesión y beneficiarios'],['seg','Seguridad jurídica'],['abm','Altas, bajas y modificaciones']];
   if(!tabs.some(function(x){return x[0]===S.stab}))S.stab='map';
   var h=head('La arquitectura legal',sub())+stageCard('estructuracion');
-  h+='<div class="note">Es el diseño técnico de los vehículos y contratos que sostendrán el nuevo orden. Evaluá los vehículos y su costo fiscal antes de ejecutar, para que el costo no supere el beneficio.</div>';
+  h+='<div class="note intro">Es el diseño técnico de los vehículos y contratos que sostendrán el nuevo orden. Evaluá los vehículos y su costo fiscal antes de ejecutar, para que el costo no supere el beneficio.</div>';
   h+=tabsHtml('stab',tabs,S.stab);
   h+=S.stab==='dash'?vDashMod('estructuracion'):S.stab==='abm'?abmFull('estructuracion'):S.stab==='mul'?vMulti():S.stab==='veh'?figCarry()+vVeh():S.stab==='imp'?vTax():S.stab==='suc'?vHeirs():S.stab==='seg'?vSegTab():vMap();
   return h+abmCard('estructuracion')+partNav(2)+DISC;
@@ -2095,7 +2142,7 @@ function openTax(id){
 function vFin(){
   var tabs=[DTAB,['proy','Proyecciones auditables'],['far','Flujo de activos y riesgos'],['acre','Acreedores y negociación'],['rep','Simulador de reperfilamiento'],['abm','Altas, bajas y modificaciones']];
   var h=head('El plan financiero',sub())+stageCard('financiero');
-  h+='<div class="note">Si hay deudas, esta parte define cómo se pagarán sin asfixiar la operación: propuestas concretas a cada acreedor y proyecciones que muestren que el plan es realista y cumplible.</div>';
+  h+='<div class="note intro">Si hay deudas, esta parte define cómo se pagarán sin asfixiar la operación: propuestas concretas a cada acreedor y proyecciones que muestren que el plan es realista y cumplible.</div>';
   h+=tabsHtml('ftab',tabs,S.ftab);
   h+=S.ftab==='dash'?vDashMod('financiero'):S.ftab==='abm'?abmFull('financiero'):S.ftab==='far'?vFAR():S.ftab==='acre'?vCred():S.ftab==='rep'?vDebt():vProj()+vDiv();
   return h+abmCard('financiero')+partNav(3)+DISC;
@@ -2171,7 +2218,7 @@ function vTimeline(ms){
 /* ---------- Globos: dónde está cada bien ----------
    Un bien puede estar a la vez a nombre de una persona, en una sociedad, en un fideicomiso y en sucesión.
    a.lug=[{t:'per'|'soc'|'fid'|'suc', n:nombre, p:porcentaje}] suma 100. Sin a.lug, se deduce del titular.
-   a.emo es el valor emocional. P().holds=[{id,name,socs:[nombres]}] dice qué sociedades forman cada holding;
+   a.emov es el valor sentimental en plata (en la moneda del bien, no suma al total) y a.emo su nivel. P().holds=[{id,name,socs:[nombres]}] dice qué sociedades forman cada holding;
    si nunca se armó uno, se toma de las entidades ya cargadas. El total suma cada bien una sola vez. */
 var EMOS=['Bajo','Medio','Alto','Altísimo'];
 var LUGT={per:'A nombre de una persona',soc:'Sociedad',fid:'Fideicomiso',suc:'En sucesión'};
@@ -2206,7 +2253,7 @@ function glPills(a,solo){
 }
 function glBien(a,solo){
   return '<div class="gl-r"><div class="gl-h"><b>'+esc(a.name)+'</b><span>Vale <b>'+full(aval(a))+'</b></span></div><div class="gl-ts">'+glPills(a,solo)+'</div>'+
-   '<div class="gl-h"><span><span class="gl-c" aria-hidden="true">♥</span> Valor emocional: <b>'+esc(a.emo||'sin anotar')+'</b></span>'+(canW()?'<span class="acts"><button class="btn btn-sm" data-act="edit" data-k="a" data-id="'+esc(a.id)+'">Corregir</button><button class="btn btn-sm" data-act="del" data-k="a" data-id="'+esc(a.id)+'">Borrar</button></span>':'')+'</div></div>';
+   '<div class="gl-h"><span><span class="gl-c" aria-hidden="true">♥</span> Valor sentimental: <b>'+(a.emov>0?full(cv(a.emov,a.cur))+(a.emo?' · '+esc(a.emo):''):esc(a.emo||'sin anotar'))+'</b></span>'+(canW()?'<span class="acts"><button class="btn btn-sm" data-act="edit" data-k="a" data-id="'+esc(a.id)+'">Corregir</button><button class="btn btn-sm" data-act="del" data-k="a" data-id="'+esc(a.id)+'">Borrar</button></span>':'')+'</div></div>';
 }
 function glNota(t,p,x){return '<div class="gl-r"><b class="gl-n">'+t+'</b><div class="gl-ts">'+p+'</div>'+(x?'<div>'+x+'</div>':'')+'</div>'}
 function gloData(){
@@ -2234,7 +2281,7 @@ function gloPanel(d){
     if(d.fid.length)x+=glNota('Lo que está en el fideicomiso',glPill('fid','Sigue en el fideicomiso'),nom(d.fid)+'.');
     return ['Si te pasa algo','Mirá qué pasa a sucesión y qué sigue donde está.',(x||V)+'<p class="gl-v">Es una orientación. Confirmalo con un abogado.</p>'];
   }
-  return ['Entreverado','Cada bien está repartido en más de un lugar.',L(d.cru)||'<p class="gl-v">Ningún bien está repartido. Para repartir uno, tocá «Corregir» en el bien y anotá cada parte.</p>'];
+  return ['Trust y ONGs','Cada bien está repartido en más de un lugar.',L(d.cru)||'<p class="gl-v">Ningún bien está repartido. Para repartir uno, tocá «Corregir» en el bien y anotá cada parte.</p>'];
 }
 function vGlobos(){
   var d=gloData();if(S.glo==='cru'&&!S.gloOpen&&!d.cru.length&&d.per.length)S.glo='per'; // sin cruces, empieza por lo que sí hay
@@ -2245,7 +2292,7 @@ function vGlobos(){
   return '<div class="card gl"><div class="gl-top"><div><h3>Así está tu patrimonio</h3><p><b class="gl-tot">Total: '+kpi(tot().A)+'</b> '+pl(n,'bien','bienes')+'. Cada uno se cuenta una sola vez.</p></div><div class="gl-ac">'+add+agBtn()+'</div></div>'+agPen()+
    '<p class="gl-g"><img src="/legacy.jpg" width="56" height="56" alt="Legacy">Soy Legacy. Tocá un globo y te muestro qué hay adentro.</p>'+
    '<div class="gl-w"><div><div class="gl-m">'+b('soc','soc','Sociedad',pl(d.soc.length,'bien','bienes'))+b('hol','hol','Holding',pl(d.nh,'sociedad','sociedades'))+b('fid','fid','Fideicomiso',pl(d.fid.length,'bien','bienes'))+
-   b('cru','cru','Entreverado',pl(d.cru.length,'bien','bienes'),'<svg width="92" height="58" viewBox="0 0 104 66" aria-hidden="true"><circle cx="31" cy="25" r="23" fill="#a9452a"/><circle cx="73" cy="25" r="23" fill="#4a2018" fill-opacity=".85"/><circle cx="52" cy="42" r="23" fill="#f0c98d" fill-opacity=".85"/></svg>')+'</div>'+
+   b('cru','cru','Trust y ONGs',pl(d.cru.length,'bien','bienes'),'<svg width="92" height="58" viewBox="0 0 104 66" aria-hidden="true"><circle cx="31" cy="25" r="23" fill="#a9452a"/><circle cx="73" cy="25" r="23" fill="#4a2018" fill-opacity=".85"/><circle cx="52" cy="42" r="23" fill="#f0c98d" fill-opacity=".85"/></svg>')+'</div>'+
    '<div class="gl-ls">'+bt('per','Solo a tu nombre:<br>'+pl(d.per.length,'bien','bienes'))+bt('si','Si te pasa algo')+'</div></div>'+
    '<div class="gl-p'+(S.gloOpen?' open':'')+'"><div class="gl-pi" role="region" aria-label="'+q[0]+'"><h3>'+q[0]+'</h3><p>'+q[1]+'</p>'+q[2]+'<button type="button" class="btn gl-x" data-act="gloclose">Volver a los globos</button></div></div></div></div>';
 }
@@ -2592,7 +2639,7 @@ function vMulti(){
   var all=elist(),act=all.filter(function(e){return !e.baja}),t=tot(),own=0,ps={},cs={};
   act.forEach(function(e){own+=eOwn(e);ps[e.pais]=1;cs[e.cur]=1});
   var h=toolbar(addBtn('e','Nueva entidad'));
-  h+='<div class="note">Registre el consorcio, las empresas, sucursales, unidades de negocio y agencias, con su país, ciudad y moneda. Los activos se asignan a cada entidad por el nombre del titular, así que el titular de un activo debe coincidir con el nombre de la entidad.</div>';
+  h+='<div class="note intro">Registre el consorcio, las empresas, sucursales, unidades de negocio y agencias, con su país, ciudad y moneda. Los activos se asignan a cada entidad por el nombre del titular, así que el titular de un activo debe coincidir con el nombre de la entidad.</div>';
   h+='<div class="grid g4">'+tile('Entidades activas',String(act.length),(all.length-act.length)+' dadas de baja',true)+tile('Países',String(Object.keys(ps).length),'Con al menos una entidad activa')+tile('Monedas funcionales',String(Object.keys(cs).length),Object.keys(cs).join(' · ')||'—')+tile('Activos en entidades',kpi(own),(t.A?nf(own/t.A*100,1):'0')+' % del total de activos')+'</div>';
   var views=[['arb','Estructura'],['pais','Por país'],['cont','Por continente'],['cur','Por moneda']];
   h+=tabsHtml('mview',views,S.mview);
@@ -2661,7 +2708,7 @@ function vAltas(){
   var ev=LOG.filter(function(l){var a=ALTA_RX.test(l.x),b=BAJA_RX.test(l.x);return f==='altas'?a:f==='bajas'?b:(a||b)});
   var h=head('Altas y bajas','<span>Patrimonios, entidades, activos y pasivos</span><span>Valores al '+hoyTxt()+'</span>','<div class="tools"><button class="btn btn-pri" data-act="nav" data-v="dashboard">'+ic('dashboard')+' Volver al panel de control</button></div>');
   h+=toolbar('<button class="btn btn-pri" data-act="patnew">'+ic('plus')+' Nuevo patrimonio</button><button class="btn btn-pri" data-act="new" data-k="e">'+ic('plus')+' Nueva entidad</button><button class="btn btn-pri" data-act="new" data-k="a">'+ic('plus')+' Nuevo activo</button><button class="btn btn-pri" data-act="new" data-k="l">'+ic('plus')+' Nuevo pasivo</button>');
-  h+='<div class="note">Desde aquí se da de alta y de baja cada elemento. La baja de un patrimonio o de una entidad es reversible: se conserva el registro y se puede reactivar. Eliminar es definitivo. Cada módulo tiene además su propia tarjeta de altas, bajas y modificaciones, y aquí abajo se ven todas las bajas de los módulos juntas.</div>';
+  h+='<div class="note intro">Desde aquí se da de alta y de baja cada elemento. La baja de un patrimonio o de una entidad es reversible: se conserva el registro y se puede reactivar. Eliminar es definitivo. Cada módulo tiene además su propia tarjeta de altas, bajas y modificaciones, y aquí abajo se ven todas las bajas de los módulos juntas.</div>';
   h+='<div class="grid g4">'+tile('Patrimonios activos',String(pa.length),pb+' de baja',true)+tile('Entidades activas',String(ea.length),eb+' de baja en este patrimonio')+tile('Activos registrados',String(P().assets.length),'En el patrimonio en uso')+tile('Pasivos registrados',String(P().liabs.length),'En el patrimonio en uso')+'</div>';
   var pr=pk.map(function(k){var d=DB[k],b=d.baja;
     return '<tr style="'+(b?'opacity:.65':'')+'"><td><b>'+esc(d.name)+'</b><span class="t2">'+esc(d.caso)+' · '+esc(d.pais||'Paraguay')+' · '+esc(d.moneda||'PYG')+'</span></td><td class="num">'+(d.alta?fdate(d.alta):'—')+'</td><td class="num">'+(b?fdate(b.fecha):'—')+'</td><td>'+(b?esc(b.motivo):'—')+'</td><td>'+(b?pillh('mute','De baja'):pillh('good','Activo'))+'</td><td><div class="acts">'+
@@ -2821,7 +2868,7 @@ function rucOk(v){var m=String(v).match(/^(\d+)-(\d)$/);return !!m&&rucDv(m[1])=
 function vTit(){
   var inm=P().assets.filter(function(a){return a.cat==='inmueble'});
   var h=toolbar('<button class="btn btn-pri" data-act="new" data-k="a">'+ic('plus')+' Nuevo inmueble</button>');
-  h+='<div class="note">Cargá aquí el número de finca, las cuentas corrientes catastrales y el RUC del titular de cada inmueble, tal como figuran en el título. Podés pegar el texto del título y la app completa los campos que reconoce. Estos datos pasan a La estrategia, a La arquitectura legal y al expediente de La gobernanza.</div>';
+  h+='<div class="note intro">Cargá aquí el número de finca, las cuentas corrientes catastrales y el RUC del titular de cada inmueble, tal como figuran en el título. Podés pegar el texto del título y la app completa los campos que reconoce. Estos datos pasan a La estrategia, a La arquitectura legal y al expediente de La gobernanza.</div>';
   if(!inm.length)return h+'<div class="card"><div class="empty-st">Todavía no hay inmuebles. Usá «Nuevo inmueble» para cargar el primero con su finca, cuenta catastral y RUC.</div></div>';
   var ok=inm.filter(function(a){var T=a.tit||{};return T.finca&&T.cta&&T.run}).length;
   h+='<div class="grid g4">'+tile('Inmuebles',String(inm.length),'Registrados en el diagnóstico',true)+tile('Con finca, catastro y RUC',ok+' de '+inm.length,ok===inm.length?'Completo':'Faltan datos')+tile('Cuentas catastrales',String(inm.reduce(function(s,a){return s+((a.tit&&a.tit.cta)?a.tit.cta.split(',').filter(function(x){return x.trim()}).length:0)},0)),'Sumando todos los inmuebles')+tile('RUC verificados',String(inm.filter(function(a){return a.tit&&a.tit.run&&rucOk(a.tit.run)}).length),'Dígito verificador correcto')+'</div>';
@@ -2869,7 +2916,7 @@ function vFlujoE(){
     return '<tr><td>'+esc(a.name)+'<span class="t2">'+esc(CATA[a.cat].n)+(a.anio?' · comprado en '+a.anio:'')+'</span></td><td class="r num">'+(a.compra?sym(a.cur)+' '+nf(a.compra):'—')+'</td><td class="r num">'+sym(a.cur)+' '+nf(a.value)+'</td><td class="r num">'+pctx(g)+'</td><td class="r num">'+(ga==null?'—':full(ga))+'</td><td class="r num">'+(ra==null?'—':full(ra))+'</td><td class="r num">'+pctx(r)+'</td><td class="r num"><b>'+pctx(tr)+'</b></td><td>'+(g==null?'<button class="btn btn-sm" data-act="edit" data-k="a" data-id="'+a.id+'">Cargar compra</button>':'')+'</td></tr>';
   }).join('');
   var wg=sA?sG/sA:null,wr=sRv?sR/sRv:null;
-  var h='<div class="note">La estrategia toma los datos del diagnóstico: bienes, valores de compra, rentas, gastos y deudas. Todo se recalcula al cambiar el diagnóstico.</div>';
+  var h='<div class="note intro">La estrategia toma los datos del diagnóstico: bienes, valores de compra, rentas, gastos y deudas. Todo se recalcula al cambiar el diagnóstico.</div>';
   h+='<div class="grid g4">'+tile('Patrimonio neto',kpi(t.N),'Activos '+kpi(t.A)+' menos pasivos '+kpi(t.L),true)+tile('Gasto real mensual',kpi(gm.t),'Gastos '+kpi(gm.g)+' + cuotas de deuda '+kpi(gm.d))+tile('Plusvalía anual',wg==null?'—':kpi(sG),'Revalorización de '+pctx(wg)+' por año')+tile('Rentabilidad anual',wr==null?'—':kpi(sR),'Renta neta de '+pctx(wr)+' sobre el valor')+'</div>';
   var ok=t.Q>=need,ef=ok?pillh('good','Cubierto'):pillh('bad','Insuficiente');
   h+='<div class="card"><h2>Plusvalía y rentabilidad por bien</h2><div class="tbl-wrap"><table style="min-width:960px"><thead><tr><th>Bien</th><th class="r">Valor de compra</th><th class="r">Valor actual</th><th class="r">Plusvalía anual</th><th class="r">Plusvalía en '+sym(S.cur)+'</th><th class="r">Renta neta anual</th><th class="r">Rentabilidad</th><th class="r">Rendimiento total</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="sub" style="font-size:12px;color:var(--muted);margin-top:8px">Plusvalía anual = (valor actual ÷ valor de compra) elevado a 1 ÷ años de tenencia, menos 1. Rentabilidad = renta neta anual ÷ valor actual. Rendimiento total = plusvalía + rentabilidad. Los montos en '+sym(S.cur)+' aplican el porcentaje de titularidad.</div></div>'+
@@ -3039,7 +3086,8 @@ function openForm(kind,id,pre){
   var curSel=function(v){return '<select class="inp" id="f-cur">'+curOpts().map(function(o){return '<option value="'+o[0]+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select>'};
   var f,T=(isA&&d.tit)||{};
   if(isA){f=fld('name','Nombre',inp('name','text',d.name,'maxlength="80"'),'full')+fld('cat','¿Qué es?','<select class="inp" id="f-cat">'+opt(CATA,d.cat)+'</select>')+fld('cur','Moneda',curSel(d.cur))+fld('value','¿Cuánto vale en plata?',inp('value','number',d.value,'min="0" step="any"'))+fld('pct','Titularidad (%)',inp('pct','number',d.pct,'min="0" max="100" step="any"'))+fld('owner','¿A nombre de quién está?',inp('owner','text',d.owner||(simple()&&!S.demo&&!it?S.user.name:''),'maxlength="80"'))+fld('country','País',inp('country','text',d.country,'maxlength="60"'))+
-   fld('emo','¿Cuánto vale para vos?',fsel('emo',[['','Sin anotar']].concat(EMOS.map(function(x){return [x,x]})),d.emo||''))+
+   fld('emov','Valor sentimental (en plata)',inp('emov','number',d.emov==null?'':d.emov,'min="0" step="any" inputmode="decimal" aria-describedby="f-emovh"')+'<small class="mut" id="f-emovh">Cuánto vale para tu corazón. Va en la misma moneda y no se suma a tu patrimonio.</small>')+
+   fld('emo','Nivel del valor sentimental',fsel('emo',[['','Sin anotar']].concat(EMOS.map(function(x){return [x,x]})),d.emo||''))+
    lugHtml(d)+
    prodHtml(d)+
    '<div class="full" id="cribox"><div class="dh" style="margin-top:4px">Datos de la criptomoneda</div>'+
@@ -3080,7 +3128,7 @@ function openForm(kind,id,pre){
       if(!(o.value>0))bad('value','Ingresá un valor mayor que cero.');
       if(!(o.pct>=0&&o.pct<=100))bad('pct','Ingresá un porcentaje entre 0 y 100.');
       if(!o.owner)bad('owner','Indicá quién es el titular.');
-      if(g('emo'))o.emo=g('emo');var lr=lugRead(bad);if(lr)o.lug=lr;
+      if(g('emo'))o.emo=g('emo');if(g('emov')!==''||$('#f-emov').validity.badInput){o.emov=parseFloat(g('emov'));if(!(o.emov>0))bad('emov','Escribí un valor mayor que cero, o dejalo vacío.')}var lr=lugRead(bad);if(lr)o.lug=lr;
       var pq=prodRead(bad);o.prod=pq.prod;o.renta=pq.renta;o.compra=pq.compra;o.anio=pq.anio;if(pq.cot)o.cot=pq.cot;if(pq.desvm)o.desvm=pq.desvm;
       var feOn=$('#f-prodon').checked,feRows=feOn?feRead(bad):null,feAntes=it?flows().filter(function(f){return f.aid===it.id}).map(function(f){return f.id}):[];
       if(!ok&&$('#prodbox')&&$('#prodbox').querySelector('.err:not(:empty)')){var fe=$('#prodbox').querySelector('.err:not(:empty)');try{fe.scrollIntoView({block:'center'})}catch(x){}}
@@ -3792,18 +3840,20 @@ function abmFull(mod){
    el Director lee y reparte → el usuario da el OK → Brick y Legacy cargan → resultado, con «Deshacer».
    Lo que falta no se inventa: queda en P().agp hasta que el usuario lo complete. Servidor: src/agentes.js */
 var AG=null,AGA=null;
-var AGF={pdf:{n:'PDF',un:'un PDF',el:'el PDF',tu:'tu PDF',b:'Adjuntar PDF'},imagen:{n:'imagen',un:'una imagen',el:'la imagen',tu:'tu imagen',b:'Adjuntar imagen'},voz:{n:'voz',un:'tu voz',el:'el audio',tu:'lo que me contaste',b:'Grabar mi voz'}};
+var AGF={pdf:{n:'PDF',un:'un PDF',el:'el PDF',tu:'tu PDF',b:'Adjuntar PDF'},imagen:{n:'imagen',un:'una imagen',el:'la imagen',tu:'tu imagen',b:'Adjuntar imagen'},voz:{n:'voz',un:'tu voz',el:'el audio',tu:'lo que me contaste',b:'Grabar mi voz'},manual:{n:'manual',un:'un texto escrito',el:'el texto',tu:'lo que escribiste',b:'Escribir'}};
 var AGSVG='<svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-var AGI={pdf:AGSVG+'<path d="M11 5h19l10 10v30H11zM30 5v10h10M18 26h15M18 34h15"/></svg>',imagen:AGSVG+'<rect x="5" y="9" width="40" height="32" rx="5"/><circle cx="16" cy="19" r="3.5"/><path d="M6 36l12-10 8 7 9-10 10 9"/></svg>',voz:AGSVG+'<rect x="17" y="4" width="16" height="26" rx="8"/><path d="M9 23c0 9 7 15 16 15s16-6 16-15M25 38v8M17 46h16"/></svg>',
+var AGI={manual:AGSVG+'<path d="M8 42l3-11L34 8l8 8-23 23zM29 13l8 8M26 43h16"/></svg>',pdf:AGSVG+'<path d="M11 5h19l10 10v30H11zM30 5v10h10M18 26h15M18 34h15"/></svg>',imagen:AGSVG+'<rect x="5" y="9" width="40" height="32" rx="5"/><circle cx="16" cy="19" r="3.5"/><path d="M6 36l12-10 8 7 9-10 10 9"/></svg>',voz:AGSVG+'<rect x="17" y="4" width="16" height="26" rx="8"/><path d="M9 23c0 9 7 15 16 15s16-6 16-15M25 38v8M17 46h16"/></svg>',
  ok:'<svg class="ok" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18l8 8L28 9"/></svg>',
  oir:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h4l5-4.500v14l-5-4.500H4zM17 9c1.500 1.800 1.500 4.200 0 6M19.800 6.500c3 3.300 3 7.700 0 11"/></svg>'};
 function tests(){return P().tests||(P().tests=[])}
-function agBtn(){return canW()&&!S.sup?'<button type="button" class="ag-in" data-act="agopen"><span class="ag-fs"><img src="/brick.jpg" width="46" height="46" alt=""><img src="/legacy.jpg" width="46" height="46" alt=""></span><span><b>Cargar datos con agentes</b><small>Con un PDF, una foto o tu voz</small></span></button>':''}
-function agBtnNew(){return S.demo||S.sup?'':'<div class="ag-nw"><b>¿Tenés los papeles a mano?</b>'+'<button type="button" class="ag-in" data-act="agnew"><span class="ag-fs"><img src="/brick.jpg" width="46" height="46" alt=""><img src="/legacy.jpg" width="46" height="46" alt=""></span><span><b>Cargar datos con agentes</b><small>Con un PDF, una foto o tu voz</small></span></button></div>'}
+function agBtn(){return canW()&&!S.sup?'<button type="button" class="ag-in" data-act="agopen"><span class="ag-fs"><img src="/brick.jpg" width="46" height="46" alt=""><img src="/legacy.jpg" width="46" height="46" alt=""></span><span><b>Cargar datos con agentes</b><small>Con un PDF, una foto, tu voz o por escrito</small></span></button>':''}
+function agBtnNew(){return S.demo||S.sup?'':'<div class="ag-nw"><b>¿Tenés los papeles a mano?</b>'+'<button type="button" class="ag-in" data-act="agnew"><span class="ag-fs"><img src="/brick.jpg" width="46" height="46" alt=""><img src="/legacy.jpg" width="46" height="46" alt=""></span><span><b>Cargar datos con agentes</b><small>Con un PDF, una foto, tu voz o por escrito</small></span></button></div>'}
+/* Botón fijo arriba de cada pantalla. Donde la pantalla ya trae el suyo (El diagnóstico), este se esconde solo. */
+function agFijo(){var b=agBtn();return b?'<div class="ag-es">'+b+'</div>':''}
 /* Pendientes: lo que los agentes encontraron pero le falta un dato */
 function agPen(){
   var l=P().agp||[];if(!l.length)return '';
-  return '<div class="ag-pen"><b>'+(l.length===1?'Falta un dato para terminar de cargar esto:':'Faltan datos para terminar de cargar esto:')+'</b><ul>'+l.map(function(x){return '<li><span><b>'+esc(nameOf(x.it))+'</b>. '+agFal(x.falta)+'</span>'+(canW()?'<div class="tools"><button type="button" class="btn btn-pri" data-act="agcomp" data-id="'+esc(x.id)+'">Completar</button><button type="button" class="btn" data-act="agdesc" data-id="'+esc(x.id)+'">Descartar</button></div>':'')+'</li>'}).join('')+'</ul></div>';
+  return '<div class="ag-pen"><b>'+(l.length===1?'Falta un dato para terminar de cargar esto:':'Faltan datos para terminar de cargar esto:')+'</b><ul>'+l.map(function(x){return '<li><span><b>'+esc(nameOf(x.it))+'</b>. '+agFal(x.falta)+'</span>'+(canW()?'<div class="tools"><button type="button" class="btn btn-pri" data-act="agcomp" data-id="'+esc(x.id)+'">Editar</button><button type="button" class="btn" data-act="agdesc" data-id="'+esc(x.id)+'">Descartar</button></div>':'')+'</li>'}).join('')+'</ul></div>';
 }
 function agFal(f){return 'Falta: '+esc((f||[]).join(', '))+'.'}
 function agComp(id){
@@ -3821,13 +3871,14 @@ function agSuena(l){agCalla();AG.cola=l.slice();agSigue()}
 function agSigue(){
   if(!AG)return;var k=AG.cola.shift();AG.son=k||'';agSon();if(!k)return;
   var a=AGA||(AGA=new Audio()),pasa=function(){if(AG&&AG.son===k)agSigue()};
-  a.onended=a.onerror=pasa;a.src='/voces/'+k+'.mp3';
+  a.onended=a.onerror=pasa;a.src='/voces/'+k+'.mp3?v=2';
   var p=a.play();if(p)p.catch(function(e){if(e&&e.name==='NotAllowedError'&&AG&&AG.son===k){agCalla();agSon()}}); // el navegador no dejó: queda el botón «Oír»
 }
 /* Qué dicen en cada pantalla, en orden: Director, Brick, Legacy */
 function agDice(){
   var v=AG.v,p=AG.plan,h=function(f){return ['d-'+f].concat(p.brick.hay?['b-'+f]:[],p.legacy.hay?['l-'+f]:[])},t=function(q){return AG.res.some(function(x){return x.q===q&&x.t!=='ya'})};
   if(v==='formato')return [AG.f?'d-'+AG.f:'d-hola'];
+  if(v==='manual')return ['d-manual'];
   if(v==='aviso')return [AG.m==='pdf'?'d-aviso-pdf':'d-aviso-imagen'];
   if(v==='reparto'||v==='trabajando')return h(v);
   if(v==='listo'&&!AG.desh)return ['d-listo'].concat(t('brick')?['b-listo']:[],t('legacy')?['l-listo']:[]);
@@ -3836,6 +3887,7 @@ function agDice(){
 function agAuto(){
   var k=[AG.v,AG.f,AG.m,AG.desh?1:0].join('|');if(k===AG.dijo)return;AG.dijo=k;
   var l=AG.mudo||AG.err||CFG.agentes===false?[]:agDice();
+  if(AG.v==='manual'&&AG.son==='d-manual')return; // ya lo está diciendo
   if((AG.v==='leyendo'||AG.v==='listo')&&!AG.desh&&AG.son){AG.cola=l;return} // termina la frase que está diciendo y después sigue
   agSuena(l);
 }
@@ -3868,11 +3920,15 @@ function agDraw(){
   var err=AG.err?'<div class="ag-av" role="alert">'+esc(AG.err)+'</div>':'';
   if(v==='formato'||v==='aviso'){
     h=agTop(v==='formato')+'<div class="ag-c ce"><h1 tabindex="-1">¿Qué me vas a mandar?</h1><p>Soy el Director. Elegí una opción.</p>'+(no?'<div class="ag-av" role="status"><b>Todavía no estamos conectados.</b> Podés mirar la pantalla, pero por ahora cargá tus datos a mano.</div>':CFG.agentesPrueba?'<div class="ag-av" role="note"><b>Versión de prueba: mandá solo documentos inventados.</b> Google puede leer y usar lo que mandes.</div>':'')+err+'</div>'+
-     '<div class="ag-f" role="group" aria-label="Formato">'+[['pdf','PDF','Un documento'],['imagen','Imagen','Una foto'],['voz','Voz','Me lo contás hablando']].map(function(x){return '<button type="button" class="ag-b" data-act="agfmt" data-v="'+x[0]+'" aria-pressed="'+(AG.f===x[0])+'">'+AGI[x[0]]+'<span><b>'+x[1]+'</b>'+x[2]+'</span>'+AGI.ok+'</button>'}).join('')+'</div>'+
+     '<div class="ag-f" role="group" aria-label="Formato">'+[['pdf','PDF','Un documento'],['imagen','Imagen','Una foto'],['voz','Voz','Me lo contás hablando'],['manual','Manual','Me lo escribís']].map(function(x){return '<button type="button" class="ag-b" data-act="agfmt" data-v="'+x[0]+'" aria-pressed="'+(AG.f===x[0])+'">'+AGI[x[0]]+'<span><b>'+x[1]+'</b>'+x[2]+'</span>'+AGI.ok+'</button>'}).join('')+'</div>'+
      '<div class="ag-ab"><button type="button" class="ag-x" data-act="agsend"'+(AG.f&&!no?'':' disabled')+'>'+(AG.f?F.b:'Adjuntar')+'</button><div>'+(no?'Se va a prender cuando estemos conectados.':AG.f?'El Director espera '+F.un+'.':'Se prende cuando elijas arriba.')+'</div>'+
      '<p class="ag-n">Lo que mandes lo lee una inteligencia artificial externa'+(CFG.agentesPrueba?' (Gemini, de Google)':'')+' para sacar los datos. iPatrimonio no guarda el archivo.</p><button type="button" class="ag-x l" data-act="agclose">Volver</button></div>'+
      '<input type="file" id="ag-file" hidden accept="'+(AG.f==='imagen'?'image/*,application/pdf':'application/pdf,image/*')+'">';
     if(v==='aviso')h+='<div class="ag-w"><div role="alertdialog" aria-modal="true" aria-label="El formato no coincide">'+agV()+'<h2 tabindex="-1">Dijiste '+F.n+' y mandaste '+M.un+', ¿lo cambio?</h2><p>Todavía no procesé nada. Espero tu respuesta.</p><div class="ag-r"><button type="button" class="ag-x r" data-act="agcambia">Sí, cambialo a '+M.n+'</button><button type="button" class="ag-x w" data-act="agotro">No, busco '+F.el+'</button></div></div></div>';
+  }else if(v==='manual'){
+    h=agTop(1)+'<div class="ag-c ce"><h1 tabindex="-1">Escribime lo que tenés</h1><p>Con tus palabras. Por ejemplo: «Tengo una casa en Luque que vale 500 millones de guaraníes, a nombre de Juan Pérez».</p>'+err+
+     '<label for="ag-txt" class="ag-n">Tu texto:</label><textarea id="ag-txt" class="gr" maxlength="8000" placeholder="Escribí acá.">'+esc(AG.txt||'')+'</textarea></div>'+
+     '<div class="ag-r"><button type="button" class="ag-x" data-act="agtxt">Mandar al Director</button><button type="button" class="ag-x l" data-act="agvolver">Cancelar</button></div>';
   }else if(v==='voz'){
     h=agTop('')+'<div class="ag-m'+(AG.mic?' on':'')+'">'+AGI.voz+(AG.mic?'Te escucho':'En pausa')+'</div><div class="ag-c ce"><h1 tabindex="-1">'+(AG.mic?'Te escucho':'¿Está bien así?')+'</h1><p>'+(AG.mic?'Hablá con calma. Por ejemplo: «Mi papá dejó un testamento y una casa en Luque».':AG.nomic||'Corregí lo que haga falta.')+'</p>'+err+
      '<label for="ag-txt" class="ag-n">Esto es lo que entendí:</label><textarea id="ag-txt" maxlength="8000"'+(AG.mic?' readonly':'')+' placeholder="Acá aparece lo que decís. También podés escribirlo.">'+esc(AG.txt||'')+'</textarea></div>'+
@@ -3887,7 +3943,7 @@ function agDraw(){
     h=agTop('')+'<div class="ag-c ce"><h1 tabindex="-1">No encontré datos para cargar</h1><p>'+esc(AG.plan.resumen)+'</p></div><div class="ag-r"><button type="button" class="ag-x" data-act="agvolver">Mandar otra cosa</button><button type="button" class="ag-x l" data-act="agclose">Volver</button></div>';
   }else if(v==='listo'){
     var si=AG.res.filter(function(r){return r.t==='si'}),pe=AG.res.filter(function(r){return r.t==='pe'}),ya=AG.res.filter(function(r){return r.t==='ya'}),de=AG.desh;
-    var li=function(r){return '<li'+(r.t==='pe'?' class="pe"':'')+'><div><b>'+esc(nameOf(r.it))+'</b><small>'+(r.t==='pe'?agFal(r.falta):r.t==='ya'?'Ya estaba cargado. No lo repetí.':esc(kdesc(r.k,r.it)))+(r.t!=='ya'&&r.notas.length?'<br>'+esc(r.notas.join(' ')):'')+'</small></div>'+(r.t==='pe'?'<button type="button" class="ag-y" data-act="agcomp" data-id="'+r.pid+'">Completar</button>':'')+'</li>'};
+    var li=function(r){return '<li'+(r.t==='pe'?' class="pe"':'')+'><div><b>'+esc(nameOf(r.it))+'</b><small>'+(r.t==='pe'?agFal(r.falta):r.t==='ya'?'Ya estaba cargado. No lo repetí.':esc(kdesc(r.k,r.it)))+(r.t!=='ya'&&r.notas.length?'<br>'+esc(r.notas.join(' ')):'')+'</small></div>'+(r.t==='pe'?'<button type="button" class="ag-y" data-act="agcomp" data-id="'+r.pid+'">Editar</button>':'')+'</li>'};
     var bl=function(q,n,f){var l=AG.res.filter(function(r){return r.q===q});return l.length?'<div class="ag-c" data-ha="'+q.charAt(0)+'"><p class="gl-g"><img src="'+f+'" width="56" height="56" alt=""><b>'+n+'</b></p><ul class="ag-l">'+l.map(li).join('')+'</ul>'+(l.some(function(r){return r.k==='w'||r.k==='h'})?'<p class="ag-n">Los testamentos y los herederos los ves en La arquitectura legal, en Seguridad jurídica.</p>':'')+'</div>':''};
     h=agTop(!de)+'<div class="ag-c ce"><h1 tabindex="-1">'+(de?'Listo, lo deshice':si.length?'Listo, '+(si.length===1?'cargamos 1 dato':'cargamos '+si.length+' datos'):pe.length?'Falta que completes algo':'No hubo nada nuevo')+'</h1><p>'+(de?'Tu patrimonio quedó como estaba antes.':(si.length?'Revisá que esté bien. ':'')+(pe.length?(pe.length===1?'A 1 le falta un dato.':'A '+pe.length+' les falta un dato.'):''))+'</p>'+err+'</div>'+(de?'':bl('brick','Brick','/brick.jpg')+bl('legacy','Legacy','/legacy.jpg'))+
      '<div class="ag-r"><button type="button" class="ag-x" data-act="agclose">Ver mi patrimonio</button>'+(!de&&(si.length||pe.length)?'<button type="button" class="ag-x w" data-act="agundo">Deshacer</button>':'')+'<button type="button" class="ag-x l" data-act="agvolver">Mandar otra cosa</button></div>';
@@ -3922,7 +3978,7 @@ function agProc(){
 function agDir(en,n){
   AG.en=en;agIr({v:'leyendo',err:''});
   api('POST','/api/agentes/director',en).then(function(p){if(!AG||AG.n!==n)return;agIr({plan:p,v:p.brick.hay||p.legacy.hay?'reparto':'nada'})},
-   function(e){if(!AG||AG.n!==n)return;if(e.status===409&&e.data&&e.data.formato){agIr({m:e.data.formato,v:'aviso'});return}agIr({v:en.formato==='voz'?'voz':'formato',err:e.message})});
+   function(e){if(!AG||AG.n!==n)return;if(e.status===409&&e.data&&e.data.formato){agIr({m:e.data.formato,v:'aviso'});return}agIr({v:en.texto!==undefined?en.formato:'formato',err:e.message})});
 }
 function agOk(){
   var n=++AG.n,p=AG.plan,qs=['brick','legacy'].filter(function(q){return p[q].hay}),mal=[],bien=[];
@@ -3980,14 +4036,14 @@ function agAct(a,v,id){
   if(a==='agnew'){var nm=$('#f-name');if(nm&&!nm.value.trim()){bad('name','Primero escribí el nombre.');nm.focus();return}S.agNew=1;$('#mf').requestSubmit();S.agNew=0;return}
   if(a==='agcomp'){agComp(id);return}if(a==='agdesc'){agDesc(id);return}
   if(!AG)return;
-  if(a==='agclose'){agClose();try{if(history.state&&history.state.ag)history.back()}catch(x){}return}
+  if(a==='agclose'){var ir=AG.v==='listo'&&S.view!=='diagnostico';agClose();if(ir){location.hash='diagnostico';return}try{if(history.state&&history.state.ag)history.back()}catch(x){}return}
   if(a==='agoir'){agOir(v);return}if(a==='agvoz'){agVoz();return}
   if(a==='agfmt'){agIr({f:v,err:''});var b=document.querySelector('#ag [data-act=agfmt][data-v='+v+']');if(b)b.focus({preventScroll:true});return}
-  if(a==='agsend'){if(AG.f==='voz'){agCalla();AG.txt='';agMic()}else $('#ag-file').click();return}
+  if(a==='agsend'){if(AG.f==='voz'){agCalla();AG.txt='';agMic()}else if(AG.f==='manual'){AG.txt='';agIr({v:'manual',err:''});$('#ag-txt').focus({preventScroll:true})}else $('#ag-file').click();return}
   if(a==='agcambia'){AG.f=AG.m;agProc();return}
   if(a==='agotro'){AG.file=null;agIr({v:'formato',m:''});$('#ag-file').click();return}
   if(a==='agmic'){agMic();return}if(a==='agmicoff'){agMicOff();agIr({mic:false});return}
-  if(a==='agtxt'){var t=(AG.txt||'').trim();if(t.length<3){agIr({err:'Todavía no hay nada escrito.'});return}agDir({formato:'voz',texto:t},++AG.n);return}
+  if(a==='agtxt'){var t=(AG.txt||'').trim();if(t.length<3){agIr({err:'Todavía no hay nada escrito.'});return}agDir({formato:AG.f,texto:t},++AG.n);return}
   if(a==='agok'){agOk();return}if(a==='agundo'){agUndo();return}
   if(a==='agvolver'){agMicOff();AG.n++;agIr({v:'formato',f:'',m:'',en:null,file:null,plan:null,err:'',txt:'',mic:false,nomic:''});return}
 }
@@ -4018,6 +4074,7 @@ document.addEventListener('click',function(e){
   if(S.sup&&SUPNO[a]){toast('Como supervisor podés corregir los datos, pero no hacer esto por el usuario.');return}
   if((WR[a]||a==='delok')&&!canW()){toast('Tu rol no permite modificar datos');return}
   if(a.slice(0,2)==='ag'){agAct(a,v,id);return}
+  if(a==='vertodo'){S.verTodo=!S.verTodo;try{localStorage.setItem('ipatrimonio.vertodo',S.verTodo?'1':'0')}catch(x){}renderView();var vt=document.querySelector('[data-act=vertodo]');if(vt)vt.focus({preventScroll:true});return}
   if(a==='mclose'){if(e.target===t)closeModal();return}
   if(a==='install'){e.preventDefault();openInstall();return}
   if(a==='modinst'){doInst(+v,t);return}
@@ -4796,7 +4853,7 @@ function tourShow(){
   if(st.menu){if(!menuAbierto()){openMenu();TOURMENU=true}}
   else if(TOURMENU){TOURMENU=false;if(menuAbierto())closeMenu()}
   document.querySelectorAll('.tour-hl').forEach(function(x){x.classList.remove('tour-hl')});
-  var el=null;if(st.sel){el=document.querySelector(st.sel);if(el){var dd=el.closest('details');if(dd&&!dd.open){dd.open=true;S.dashDet=true;if(dd.id==='dashdet')drawEvo()}}if(el&&!el.getClientRects().length)el=null;if(!el&&st.alt){el=document.querySelector(st.alt);if(el&&!el.getClientRects().length)el=null}}
+  var el=null;if(st.sel){el=document.querySelector(st.sel);if(el){var dd=el.closest('details');if(dd&&!dd.open){dd.open=true;S.dashDet=true;if(dd.id==='dashdet')drawEvo()}for(var d2=dd;d2;d2=d2.parentNode.closest('details'))d2.open=true;}if(el&&!el.getClientRects().length)el=null;if(!el&&st.alt){el=document.querySelector(st.alt);if(el&&!el.getClientRects().length)el=null}}
   if(el){el.classList.add('tour-hl');
     if(el.closest('.side')){try{el.scrollIntoView({block:'nearest'})}catch(x){}}
     else{var tp=$('.top'),hh=tp&&getComputedStyle(tp).position==='sticky'?tp.getBoundingClientRect().height:0;

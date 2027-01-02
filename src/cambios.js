@@ -9,7 +9,7 @@ const LISTAS = {
 };
 const CLAVE = { a: 'assets', l: 'liabs', f: 'flows', r: 'risks', y: 'reg', h: 'heirs', g: 'goals', m: 'road', v: 'gov', j: 'pj', s: 'seg', o: 'obl', x: 'figs', c: 'cobj', t: 'taxops', w: 'tests' };
 const CAMPOS = { name: 'nombre', value: 'monto', cur: 'moneda', pct: 'porcentaje', owner: 'titular', cat: 'categoría', country: 'país', lug: 'lugares y porcentajes',
-  emo: 'valor emocional', balance: 'saldo', rate: 'tasa', end: 'vencimiento', creditor: 'acreedor', guarantee: 'garantía', amount: 'monto', type: 'tipo',
+  emo: 'nivel del valor sentimental', emov: 'valor sentimental', balance: 'saldo', rate: 'tasa', end: 'vencimiento', creditor: 'acreedor', guarantee: 'garantía', amount: 'monto', type: 'tipo',
   compra: 'valor de compra', anio: 'año de compra', renta: 'renta mensual', socs: 'sociedades', capital: 'capital', prima: 'prima', benef: 'beneficiario',
   persona: 'persona', donde: 'dónde está guardado', deja: 'qué deja' };
 const GENERAL = { name: 'el nombre del patrimonio', caso: 'el tipo de caso', objetivo: 'el objetivo principal', proposito: 'el propósito', fam: 'los datos familiares',

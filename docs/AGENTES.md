@@ -17,7 +17,7 @@ Si más adelante el proyecto de Google tiene facturación activa, agregue `GEMIN
 La clave nunca va en GitHub, en un archivo de la carpeta ni en un chat.
 
 ## Cómo trabajan
-1. El usuario elige PDF, imagen o voz. Recién ahí se prende el botón.
+1. El usuario elige PDF, imagen, voz o manual (lo escribe). Recién ahí se prende el botón.
 2. Si llega otro formato, la app pregunta «Dijiste PDF y mandaste una imagen, ¿lo cambio?» y no manda nada hasta la respuesta. El servidor lo vuelve a comprobar.
 3. El Director lee y reparte. No carga nada.
 4. Con el OK del usuario, Brick (bienes, deudas, regalías de recursos naturales) y Legacy (testamentos, herederos, obras, regalías de autor y marca) sacan los datos.

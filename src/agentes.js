@@ -14,7 +14,7 @@ const MAX_TEXTO = 8000;
 const MAX_PAGINAS = 60;
 const MAX_ITEMS = 40;
 
-const NOMBRE = { pdf: 'PDF', imagen: 'una imagen', voz: 'tu voz' };
+const NOMBRE = { pdf: 'PDF', imagen: 'una imagen', voz: 'tu voz', manual: 'un texto escrito' };
 const CATA = ['inmueble', 'vehiculo', 'cuenta', 'inversion', 'empresa', 'cripto', 'joya', 'otro'];
 const CATL = ['prestamo', 'hipoteca', 'deuda', 'obligacion'];
 const RELS = ['Cónyuge', 'Hijo/a', 'Nieto/a', 'Padre o madre', 'Hermano/a', 'Otro'];
@@ -197,10 +197,10 @@ function createAgentes(env, opc, log) {
     const c = (j.candidates || [])[0] || {}, t = ((c.content && c.content.parts) || []).filter(p => p && typeof p.text === 'string' && !p.thought).map(p => p.text).join('');
     return { stop_reason: c.finishReason === 'MAX_TOKENS' ? 'max_tokens' : c.finishReason === 'STOP' || !c.finishReason ? 'end_turn' : 'refusal', content: t ? [{ type: 'text', text: t }] : [] };
   }
-  // entrada: { formato, mime, datos (base64) } o { formato:'voz', texto }.  Devuelve { ok } o { error, status }.
+  // entrada: { formato, mime, datos (base64) } o { formato:'voz' o 'manual', texto }.  Devuelve { ok } o { error, status }.
   async function preguntar(quien, entrada, tarea) {
     const A = AGENTES[quien], hoy = new Date().toISOString().slice(0, 10);
-    const material = entrada.formato === 'voz' ? { type: 'text', text: '<lo_que_dijo_el_usuario>\n' + entrada.texto.replace(/<\/?lo_que_dijo_el_usuario>/g, '') + '\n</lo_que_dijo_el_usuario>' }
+    const material = entrada.texto !== undefined ? { type: 'text', text: '<lo_que_dijo_el_usuario>\n' + entrada.texto.replace(/<\/?lo_que_dijo_el_usuario>/g, '') + '\n</lo_que_dijo_el_usuario>' }
       : { type: entrada.formato === 'pdf' ? 'document' : 'image', source: { type: 'base64', media_type: entrada.mime, data: entrada.datos } };
     const pedido = 'Hoy es ' + hoy + '. ' + (quien === 'director' ? 'Decime qué hay y repartí el trabajo.' : 'Sacá los datos que te tocan.' + (tarea ? ' El Director anotó para vos: «' + txt(tarea, 300) + '». Es una guía: revisá todo el documento igual.' : ''));
     let r, j;
@@ -233,11 +233,11 @@ function createAgentes(env, opc, log) {
   // Revisa lo que llegó ANTES de gastar nada. Si el formato no coincide, no se procesa.
   function entrada(b) {
     const formato = b && b.formato;
-    if (!NOMBRE[formato]) return { status: 400, error: 'Elegí primero qué vas a mandar: PDF, imagen o voz.' };
-    if (formato === 'voz') {
+    if (!NOMBRE[formato]) return { status: 400, error: 'Elegí primero qué vas a mandar: PDF, imagen, voz o manual.' };
+    if (formato === 'voz' || formato === 'manual') {
       const texto = String(b.texto || '').replace(/\u0000/g, '').trim();
-      if (texto.length < 3) return { status: 400, error: 'No escuché nada. Probá de nuevo.' };
-      if (texto.length > MAX_TEXTO) return { status: 413, error: 'Es muy largo. Contalo en partes más cortas.' };
+      if (texto.length < 3) return { status: 400, error: formato === 'voz' ? 'No escuché nada. Probá de nuevo.' : 'Todavía no hay nada escrito.' };
+      if (texto.length > MAX_TEXTO) return { status: 413, error: 'Es muy largo. Mandalo en partes más cortas.' };
       return { formato, texto };
     }
     const datos = String(b.datos || '');
