@@ -233,7 +233,7 @@ function createAgentes(env, opc, log) {
   // Revisa lo que llegó ANTES de gastar nada. Si el formato no coincide, no se procesa.
   function entrada(b) {
     const formato = b && b.formato;
-    if (!NOMBRE[formato]) return { status: 400, error: 'Elegí primero qué vas a mandar: PDF, imagen, voz o manual.' };
+    if (!NOMBRE[formato]) return { status: 400, error: 'Elegí primero qué vas a mandar: manual, PDF, imagen o voz.' };
     if (formato === 'voz' || formato === 'manual') {
       const texto = String(b.texto || '').replace(/\u0000/g, '').trim();
       if (texto.length < 3) return { status: 400, error: formato === 'voz' ? 'No escuché nada. Probá de nuevo.' : 'Todavía no hay nada escrito.' };

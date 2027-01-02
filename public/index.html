@@ -3846,8 +3846,8 @@ var AGI={manual:AGSVG+'<path d="M8 42l3-11L34 8l8 8-23 23zM29 13l8 8M26 43h16"/>
  ok:'<svg class="ok" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18l8 8L28 9"/></svg>',
  oir:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h4l5-4.500v14l-5-4.500H4zM17 9c1.500 1.800 1.500 4.200 0 6M19.800 6.500c3 3.300 3 7.700 0 11"/></svg>'};
 function tests(){return P().tests||(P().tests=[])}
-function agBtn(){return canW()&&!S.sup?'<button type="button" class="ag-in" data-act="agopen"><span class="ag-fs"><img src="/brick.jpg" width="46" height="46" alt=""><img src="/legacy.jpg" width="46" height="46" alt=""></span><span><b>Cargar datos con agentes</b><small>Con un PDF, una foto, tu voz o por escrito</small></span></button>':''}
-function agBtnNew(){return S.demo||S.sup?'':'<div class="ag-nw"><b>¿Tenés los papeles a mano?</b>'+'<button type="button" class="ag-in" data-act="agnew"><span class="ag-fs"><img src="/brick.jpg" width="46" height="46" alt=""><img src="/legacy.jpg" width="46" height="46" alt=""></span><span><b>Cargar datos con agentes</b><small>Con un PDF, una foto, tu voz o por escrito</small></span></button></div>'}
+function agBtn(){return canW()&&!S.sup?'<button type="button" class="ag-in" data-act="agopen"><span class="ag-fs"><img src="/brick.jpg" width="46" height="46" alt=""><img src="/legacy.jpg" width="46" height="46" alt=""></span><span><b>Cargar datos con agentes</b><small>Por escrito, con un PDF, una foto o tu voz</small></span></button>':''}
+function agBtnNew(){return S.demo||S.sup?'':'<div class="ag-nw"><b>¿Tenés los papeles a mano?</b>'+'<button type="button" class="ag-in" data-act="agnew"><span class="ag-fs"><img src="/brick.jpg" width="46" height="46" alt=""><img src="/legacy.jpg" width="46" height="46" alt=""></span><span><b>Cargar datos con agentes</b><small>Por escrito, con un PDF, una foto o tu voz</small></span></button></div>'}
 /* Botón fijo arriba de cada pantalla. Donde la pantalla ya trae el suyo (El diagnóstico), este se esconde solo. */
 function agFijo(){var b=agBtn();return b?'<div class="ag-es">'+b+'</div>':''}
 /* Pendientes: lo que los agentes encontraron pero le falta un dato */
@@ -3871,7 +3871,7 @@ function agSuena(l){agCalla();AG.cola=l.slice();agSigue()}
 function agSigue(){
   if(!AG)return;var k=AG.cola.shift();AG.son=k||'';agSon();if(!k)return;
   var a=AGA||(AGA=new Audio()),pasa=function(){if(AG&&AG.son===k)agSigue()};
-  a.onended=a.onerror=pasa;a.src='/voces/'+k+'.mp3?v=2';
+  a.onended=a.onerror=pasa;a.src='/voces/'+k+'.mp3?v=3';
   var p=a.play();if(p)p.catch(function(e){if(e&&e.name==='NotAllowedError'&&AG&&AG.son===k){agCalla();agSon()}}); // el navegador no dejó: queda el botón «Oír»
 }
 /* Qué dicen en cada pantalla, en orden: Director, Brick, Legacy */
@@ -3920,7 +3920,7 @@ function agDraw(){
   var err=AG.err?'<div class="ag-av" role="alert">'+esc(AG.err)+'</div>':'';
   if(v==='formato'||v==='aviso'){
     h=agTop(v==='formato')+'<div class="ag-c ce"><h1 tabindex="-1">¿Qué me vas a mandar?</h1><p>Soy el Director. Elegí una opción.</p>'+(no?'<div class="ag-av" role="status"><b>Todavía no estamos conectados.</b> Podés mirar la pantalla, pero por ahora cargá tus datos a mano.</div>':CFG.agentesPrueba?'<div class="ag-av" role="note"><b>Versión de prueba: mandá solo documentos inventados.</b> Google puede leer y usar lo que mandes.</div>':'')+err+'</div>'+
-     '<div class="ag-f" role="group" aria-label="Formato">'+[['pdf','PDF','Un documento'],['imagen','Imagen','Una foto'],['voz','Voz','Me lo contás hablando'],['manual','Manual','Me lo escribís']].map(function(x){return '<button type="button" class="ag-b" data-act="agfmt" data-v="'+x[0]+'" aria-pressed="'+(AG.f===x[0])+'">'+AGI[x[0]]+'<span><b>'+x[1]+'</b>'+x[2]+'</span>'+AGI.ok+'</button>'}).join('')+'</div>'+
+     '<div class="ag-f" role="group" aria-label="Formato">'+[['manual','Manual','Me lo escribís'],['pdf','PDF','Un documento'],['imagen','Imagen','Una foto'],['voz','Voz','Me lo contás hablando']].map(function(x){return '<button type="button" class="ag-b" data-act="agfmt" data-v="'+x[0]+'" aria-pressed="'+(AG.f===x[0])+'">'+AGI[x[0]]+'<span><b>'+x[1]+'</b>'+x[2]+'</span>'+AGI.ok+'</button>'}).join('')+'</div>'+
      '<div class="ag-ab"><button type="button" class="ag-x" data-act="agsend"'+(AG.f&&!no?'':' disabled')+'>'+(AG.f?F.b:'Adjuntar')+'</button><div>'+(no?'Se va a prender cuando estemos conectados.':AG.f?'El Director espera '+F.un+'.':'Se prende cuando elijas arriba.')+'</div>'+
      '<p class="ag-n">Lo que mandes lo lee una inteligencia artificial externa'+(CFG.agentesPrueba?' (Gemini, de Google)':'')+' para sacar los datos. iPatrimonio no guarda el archivo.</p><button type="button" class="ag-x l" data-act="agclose">Volver</button></div>'+
      '<input type="file" id="ag-file" hidden accept="'+(AG.f==='imagen'?'image/*,application/pdf':'application/pdf,image/*')+'">';
